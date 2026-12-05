@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Omar Agustín Hernández González · Administración y gestión empresarial</title>
+  <meta name="description" content="Material académico, presentaciones, cursos y talleres del profesor Omar Agustín Hernández González, de libre acceso.">
+  <!-- Pide a los buscadores no guardar copias del sitio -->
+  <meta name="robots" content="noarchive">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css?v=1">
+</head>
+<body>
+  <a class="skip-link" href="#contenido">Saltar al contenido</a>
+
+  <!-- ===================== ENCABEZADO ===================== -->
+  <header class="header" id="header">
+    <div class="container header__inner">
+      <a href="#inicio" class="logo">
+        <span class="logo__mark" aria-hidden="true">OH</span>
+        <span class="logo__text">Omar Hernández</span>
+      </a>
+
+      <button class="menu-toggle" id="menuToggle" aria-expanded="false" aria-controls="nav">
+        <span class="menu-toggle__icon" aria-hidden="true"></span>
+        <span class="menu-toggle__label">Menú</span>
+      </button>
+
+      <nav class="nav" id="nav" aria-label="Navegación principal">
+        <ul>
+          <li><a href="#biblioteca">Biblioteca</a></li>
+          <li><a href="#materias">Materias</a></li>
+          <li><a href="#proyectos">Proyectos</a></li>
+          <li><a href="#videos">Videos y enlaces</a></li>
+          <li><a href="#sobre-mi">Sobre mí</a></li>
+          <li><a href="#contacto">Contacto</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="contenido">
+
+    <!-- ===================== INICIO ===================== -->
+    <section class="hero" id="inicio">
+      <div class="container">
+        <p class="label">Profesor · Empresario · Consultor</p>
+        <h1>Omar Agustín<br>Hernández González</h1>
+        <p class="hero__lead">
+          Material académico actualizado y de fuentes confiables sobre
+          <strong>administración y gestión empresarial</strong>, de libre acceso para alumnos y colegas.
+        </p>
+        <div class="hero__actions">
+          <a href="#biblioteca" class="btn btn--dark">Buscar material</a>
+          <a href="#materias" class="btn btn--line">Ver materias</a>
+        </div>
+
+        <!-- Accesos directos: lo que más buscan los visitantes, a un toque -->
+        <ul class="shortcuts" aria-label="Accesos rápidos">
+          <li><a href="#biblioteca" data-quick="libro"><span>Libros y documentos</span><span aria-hidden="true">→</span></a></li>
+          <li><a href="#biblioteca" data-quick="presentacion"><span>Presentaciones</span><span aria-hidden="true">→</span></a></li>
+          <li><a href="#biblioteca" data-quick="curso"><span>Cursos y talleres</span><span aria-hidden="true">→</span></a></li>
+          <li><a href="#proyectos"><span>Proyectos y trabajos</span><span aria-hidden="true">→</span></a></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ===================== BIBLIOTECA ===================== -->
+    <section class="section" id="biblioteca">
+      <div class="container">
+        <div class="section__head">
+          <p class="label">01 · Biblioteca</p>
+          <h2>Todo el material, en un solo lugar.</h2>
+          <p class="section__sub">Busca por título o tema y descarga con un solo clic. Sin registros, sin anuncios y sin enlaces intermedios.</p>
+        </div>
+
+        <div class="finder">
+          <label class="search">
+            <span class="sr-only">Buscar material</span>
+            <svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="m20 20-3.5-3.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+            <input type="search" id="search" placeholder="Ej. finanzas, liderazgo, plan de negocios" autocomplete="off">
+          </label>
+
+          <div class="chips" role="group" aria-label="Filtrar por tipo">
+            <button class="chip is-active" data-type="todos" aria-pressed="true">Todo</button>
+            <button class="chip" data-type="libro" aria-pressed="false">Libros</button>
+            <button class="chip" data-type="presentacion" aria-pressed="false">Presentaciones</button>
+            <button class="chip" data-type="curso" aria-pressed="false">Cursos</button>
+            <button class="chip" data-type="taller" aria-pressed="false">Talleres</button>
+          </div>
+        </div>
+
+        <p class="count" id="count" aria-live="polite"></p>
+        <ul class="files" id="files"></ul>
+        <p class="empty" id="empty" hidden>No encontramos material con esa búsqueda. Prueba con otra palabra.</p>
+
+        <p class="note">
+          <strong>Nota:</strong> los libros y documentos son una recopilación de material que también se encuentra
+          disponible públicamente en internet. Consulta el <a href="#aviso">aviso de derechos de autor</a>.
+        </p>
+      </div>
+    </section>
+
+    <!-- ===================== MATERIAS ===================== -->
+    <section class="section section--gray" id="materias">
+      <div class="container">
+        <div class="section__head">
+          <p class="label">02 · Materias</p>
+          <h2>Materias que he impartido.</h2>
+          <p class="section__sub">Toca una materia para ver solo su material en la biblioteca.</p>
+        </div>
+
+        <!-- Se genera desde js/datos.js -->
+        <ul class="subjects" id="subjects"></ul>
+      </div>
+    </section>
+
+    <!-- ===================== PROYECTOS ===================== -->
+    <section class="section" id="proyectos">
+      <div class="container">
+        <div class="section__head">
+          <p class="label">03 · Proyectos y trabajos</p>
+          <h2>Lo que se está haciendo.</h2>
+          <p class="section__sub">Trabajos y proyectos desarrollados con alumnos e instituciones.</p>
+        </div>
+
+        <!-- Se genera desde js/datos.js -->
+        <div class="projects" id="projects"></div>
+      </div>
+    </section>
+
+    <!-- ===================== VIDEOS Y ENLACES ===================== -->
+    <section class="section section--gray" id="videos">
+      <div class="container">
+        <div class="section__head">
+          <p class="label">04 · Videos y enlaces</p>
+          <h2>Recursos externos recomendados.</h2>
+          <p class="section__sub">Videos y sitios de fuentes confiables. Se abren en una pestaña nueva.</p>
+        </div>
+
+        <!-- Se genera desde js/datos.js -->
+        <ul class="links" id="links"></ul>
+      </div>
+    </section>
+
+    <!-- ===================== SOBRE MÍ ===================== -->
+    <section class="section" id="sobre-mi">
+      <div class="container about">
+        <div class="section__head">
+          <p class="label">05 · Sobre mí</p>
+          <h2>Docencia con experiencia real.</h2>
+        </div>
+        <div class="about__text">
+          <p>
+            Soy profesor de <strong>administración y gestión empresarial</strong> con más de 15 años de práctica docente
+            en nivel superior y posgrado. También soy empresario y consultor independiente, por lo que llevo al aula
+            casos y herramientas que se usan en las empresas.
+          </p>
+          <p>
+            Este sitio nace de una necesidad: mucho del material académico que circula está desactualizado.
+            Aquí comparto recursos revisados y de fuentes fidedignas, de forma gratuita y sencilla.
+          </p>
+          <ul class="facts">
+            <li><strong>15+</strong><span>años de docencia</span></li>
+            <li><strong>Licenciatura y posgrado</strong><span>niveles en los que imparto</span></li>
+            <li><strong>Cada 4 meses</strong><span>se actualiza el material</span></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== AVISO ===================== -->
+    <section class="section section--gray" id="aviso">
+      <div class="container">
+        <div class="section__head">
+          <p class="label">06 · Aviso</p>
+          <h2>Derechos de autor y uso del contenido.</h2>
+        </div>
+        <div class="accordion narrow">
+          <details>
+            <summary>Sobre los libros y documentos</summary>
+            <p>
+              Los libros y documentos de la biblioteca son una recopilación con fines educativos y sin fines de lucro
+              de material que también se encuentra disponible públicamente en internet. Los derechos pertenecen a sus
+              respectivos autores y editoriales. Si eres titular de algún contenido y deseas que se retire, escríbenos
+              desde el formulario de contacto y lo retiraremos a la brevedad.
+            </p>
+          </details>
+          <details>
+            <summary>Sobre opiniones y contenidos</summary>
+            <p>
+              El material tiene un propósito académico. Las opiniones, casos y ejemplos se presentan para su análisis
+              y discusión en clase, y no buscan ofender a ninguna persona, institución o grupo.
+            </p>
+          </details>
+          <details>
+            <summary>Uso permitido</summary>
+            <p>
+              Puedes descargar y usar el material para estudiar o enseñar, citando la fuente.
+              No está permitido venderlo ni publicarlo como propio.
+            </p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== CONTACTO ===================== -->
+    <section class="section" id="contacto">
+      <div class="container contact">
+        <div class="section__head">
+          <p class="label">07 · Contacto</p>
+          <h2>¿Dudas o sugerencias?</h2>
+          <p class="section__sub">
+            Tu opinión ayuda a mejorar este sitio: dime si algo no se entiende, si falta material o si un archivo no abre.
+          </p>
+        </div>
+
+        <form class="form" id="contactForm" novalidate>
+          <div class="field">
+            <label for="nombre">Nombre</label>
+            <input id="nombre" name="nombre" type="text" autocomplete="name" required>
+            <small class="error" aria-live="polite"></small>
+          </div>
+          <div class="field">
+            <label for="correo">Correo electrónico</label>
+            <input id="correo" name="correo" type="email" autocomplete="email" required>
+            <small class="error" aria-live="polite"></small>
+          </div>
+          <div class="field">
+            <label for="motivo">Motivo</label>
+            <select id="motivo" name="motivo" required>
+              <option value="">Elige una opción</option>
+              <option>Duda sobre una materia</option>
+              <option>Solicitar material</option>
+              <option>Reportar un archivo que no funciona</option>
+              <option>Sugerencia para el sitio</option>
+              <option>Retiro de contenido (derechos de autor)</option>
+            </select>
+            <small class="error" aria-live="polite"></small>
+          </div>
+          <div class="field">
+            <label for="mensaje">Mensaje</label>
+            <textarea id="mensaje" name="mensaje" rows="5" required></textarea>
+            <small class="error" aria-live="polite"></small>
+          </div>
+
+          <!-- Antibots: campo trampa invisible para personas -->
+          <div class="hp" aria-hidden="true">
+            <label for="sitio">No llenes este campo</label>
+            <input id="sitio" name="sitio" type="text" tabindex="-1" autocomplete="off">
+          </div>
+
+          <!-- Antibots: pregunta sencilla -->
+          <div class="field">
+            <label for="check" id="checkLabel">Verificación</label>
+            <input id="check" name="check" type="text" inputmode="numeric" required>
+            <small class="error" aria-live="polite"></small>
+          </div>
+
+          <button type="submit" class="btn btn--dark btn--block">Enviar mensaje</button>
+          <p class="form__ok" id="formOk" role="status" hidden>Gracias, tu mensaje fue enviado.</p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===================== PIE ===================== -->
+  <footer class="footer">
+    <div class="container footer__inner">
+      <p>© <span id="year"></span> Omar Agustín Hernández González</p>
+      <p>Última actualización: <span id="updated"></span></p>
+      <a href="#inicio">Volver arriba ↑</a>
+    </div>
+  </footer>
+
+  <!-- Primero los datos (lo que se edita cada 4 meses), luego la lógica -->
+  <script src="js/datos.js?v=1"></script>
+  <script src="js/main.js?v=1"></script>
+</body>
+</html>
