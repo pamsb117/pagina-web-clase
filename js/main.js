@@ -139,22 +139,18 @@
   renderFiles();
 
   /* =========================================================
-     FORMULARIO con validación y protección básica antibots
+     FORMULARIO: abre la app de correo del visitante con el
+     mensaje ya escrito, dirigido al correo de SITIO.correo
      ========================================================= */
   const form = $('#contactForm');
-  const check = $('#check');
-  const a = 2 + Math.floor(Math.random() * 7);
-  const b = 1 + Math.floor(Math.random() * 8);
-  $('#checkLabel').textContent = `Verificación: ¿cuánto es ${a} + ${b}?`;
-  const startedAt = Date.now();
+  const ok = $('#formOk');
+  const fail = $('#formFail');
+  const correo = (SITIO.correo || '').trim();
 
-  const emailRe = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
   const rules = {
     nombre: (v) => v.trim().length >= 3 || 'Escribe tu nombre.',
-    correo: (v) => emailRe.test(v.trim()) || 'Escribe un correo válido.',
     motivo: (v) => v !== '' || 'Elige un motivo.',
-    mensaje: (v) => v.trim().length >= 10 || 'Escribe un mensaje de al menos 10 caracteres.',
-    check: (v) => Number(v.trim()) === a + b || 'La respuesta no es correcta.'
+    mensaje: (v) => v.trim().length >= 10 || 'Escribe un mensaje de al menos 10 caracteres.'
   };
 
   function show(field, msg) {
@@ -175,58 +171,44 @@
     field.addEventListener('input', () => { if (field.closest('.field').classList.contains('has-error')) validate(field); });
   });
 
-  const ok = $('#formOk');
-  const fail = $('#formFail');
-  const submitBtn = $('button[type="submit"]', form);
+  // Dirección visible por si el visitante no tiene app de correo
+  const mailLink = $('#mailLink');
+  mailLink.textContent = correo;
+  mailLink.href = 'mailto:' + correo;
 
-  function done(success, msg) {
-    submitBtn.disabled = false;
-    submitBtn.textContent = 'Enviar mensaje';
-    if (success) {
-      form.reset();
-      ok.hidden = false;
-      setTimeout(() => { ok.hidden = true; }, 8000);
-    } else {
-      fail.textContent = msg;
-      fail.hidden = false;
+  $('#copyMail').addEventListener('click', async (e) => {
+    const btn = e.currentTarget;
+    try {
+      await navigator.clipboard.writeText(correo);
+      btn.textContent = 'Copiado ✓';
+    } catch (err) {
+      btn.textContent = 'Mantén presionado el correo para copiarlo';
     }
-  }
+    setTimeout(() => { btn.textContent = 'Copiar'; }, 2500);
+  });
 
-  form.addEventListener('submit', async (e) => {
+  form.addEventListener('submit', (e) => {
     e.preventDefault();
     ok.hidden = true;
     fail.hidden = true;
     const invalid = Object.keys(rules).map((n) => form.elements[n]).filter((f) => !validate(f));
     if (invalid.length) { invalid[0].focus(); return; }
 
-    // Señales de bot: llenó el campo trampa o envió en menos de 3 segundos.
-    // Al bot se le muestra "enviado" para que no lo reintente, pero no se manda nada.
-    if (form.elements._gotcha.value !== '' || Date.now() - startedAt < 3000) { done(true); return; }
-
-    const id = (SITIO.formspreeId || '').trim();
-    if (!id) {
-      done(false, 'El formulario aún no está disponible. Intenta más tarde.');
+    if (!correo) {
+      fail.textContent = 'El contacto aún no está disponible. Intenta más tarde.';
+      fail.hidden = false;
       return;
     }
 
-    const data = new FormData(form);
-    data.delete('check');
-    data.append('_subject', 'Sitio web: ' + data.get('motivo'));
-    data.set('_replyto', data.get('correo'));
+    const nombre = form.elements.nombre.value.trim();
+    const motivo = form.elements.motivo.value;
+    const asunto = 'Sitio web: ' + motivo;
+    const cuerpo = form.elements.mensaje.value.trim() + '\n\n— ' + nombre;
 
-    submitBtn.disabled = true;
-    submitBtn.textContent = 'Enviando…';
+    window.location.href = 'mailto:' + correo +
+      '?subject=' + encodeURIComponent(asunto) +
+      '&body=' + encodeURIComponent(cuerpo);
 
-    try {
-      const res = await fetch('https://formspree.io/f/' + encodeURIComponent(id), {
-        method: 'POST',
-        body: data,
-        headers: { Accept: 'application/json' }
-      });
-      if (res.ok) { done(true); return; }
-      done(false, 'No se pudo enviar el mensaje. Revisa los datos e inténtalo de nuevo.');
-    } catch (err) {
-      done(false, 'No hay conexión. Revisa tu internet e inténtalo de nuevo.');
-    }
+    ok.hidden = false;
   });
 })();

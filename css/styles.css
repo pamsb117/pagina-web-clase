@@ -13,7 +13,6 @@
   --gray-100: #F4F4F4;
   --white: #FFFFFF;
   --error: #B42318;
-  --ok: #1E6B3A;
 
   --font: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   --radius: 10px;
@@ -224,10 +223,12 @@ button { font: inherit; cursor: pointer; color: inherit; }
 .field input:focus, .field select:focus, .field textarea:focus { outline: 0; border-color: var(--black); }
 .field.has-error input, .field.has-error select, .field.has-error textarea { border-color: var(--error); }
 .error { color: var(--error); font-size: .875rem; min-height: 1em; }
-.hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
-.form__ok { margin: 0; padding: 14px 16px; border-radius: var(--radius); background: #EAF5EE; color: var(--ok); font-weight: 600; }
+.form__hint { margin: -6px 0 0; font-size: .875rem; color: var(--gray-500); text-align: center; }
+.form__ok { margin: 0; padding: 14px 16px; border-radius: var(--radius); background: var(--gray-100); }
+.form__ok p { margin: 0; }
+.mail-copy { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin-top: 6px !important; font-weight: 600; word-break: break-all; }
+.copy-btn { min-height: 36px; padding: 0 14px; border-radius: 999px; border: 1.5px solid var(--black); background: var(--white); font-size: .875rem; font-weight: 600; }
 .form__fail { margin: 0; padding: 14px 16px; border-radius: var(--radius); background: #FDECEA; color: var(--error); font-weight: 600; }
-.btn:disabled { opacity: .6; cursor: wait; }
 
 /* ---------- Pie ---------- */
 .footer { background: var(--black); color: #BDBDBD; padding: 28px 0; font-size: .9375rem; }
