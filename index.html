@@ -12,7 +12,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/styles.css?v=7">
+  <link rel="stylesheet" href="css/styles.css?v=10">
   <script>document.documentElement.classList.add('js');</script>
 </head>
 <body>
@@ -30,6 +30,7 @@
       <symbol id="i-video" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m10 9 5 3-5 3V9Z"/></symbol>
       <symbol id="i-sitio" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.7 5.6 3.7 9s-1.2 6.4-3.7 9c-2.5-2.6-3.7-5.6-3.7-9S9.5 5.6 12 3Z"/></symbol>
       <symbol id="i-revista" viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6V3Z"/><path d="M15 3v4h4M9 11h7M9 14.5h7M9 18h4"/></symbol>
+      <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
       <symbol id="i-flecha" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
       <symbol id="i-externo" viewBox="0 0 24 24"><path d="M7 17 17 7M9 7h8v8"/></symbol>
       <symbol id="i-descarga" viewBox="0 0 24 24"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></symbol>
@@ -182,6 +183,14 @@
 
         <p class="count" id="count" aria-live="polite"></p>
         <ul class="files" id="files"></ul>
+
+        <!-- Desplegar / contraer la lista -->
+        <div class="more" id="moreWrap" hidden>
+          <button type="button" class="btn btn--outline more__btn" id="moreBtn" aria-controls="files" aria-expanded="false">
+            <span class="more__label">Ver todo el material</span>
+            <svg class="ico more__ico" aria-hidden="true"><use href="#i-chevron"/></svg>
+          </button>
+        </div>
         <p class="empty" id="empty" hidden>No encontramos material con esa búsqueda. Prueba con otra palabra.</p>
 
         <a class="btn btn--outline btn--block drive-all" id="driveAll" href="#" target="_blank" rel="noopener noreferrer" hidden>
@@ -411,6 +420,6 @@
 
   <!-- Primero los datos (lo que se edita cada 4 meses), luego la lógica -->
   <script src="js/datos.js?v=5"></script>
-  <script src="js/main.js?v=5"></script>
+  <script src="js/main.js?v=8"></script>
 </body>
 </html>
