@@ -12,6 +12,22 @@
   // Quita acentos para que "planeacion" encuentre "planeación"
   const norm = (t) => String(t).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
 
+  /* Convierte un enlace de Google Drive en descarga directa.
+     - Archivo (…/file/d/ID/view o …?id=ID) → descarga directa
+     - Documentos, hojas o presentaciones de Google → se exportan a PDF
+     - Carpetas y otros enlaces se dejan igual                         */
+  function enlace(url) {
+    url = (url || '').trim();
+    if (!url) return '';
+    let m = url.match(/docs\.google\.com\/(document|spreadsheets|presentation)\/d\/([\w-]+)/);
+    if (m) return `https://docs.google.com/${m[1]}/d/${m[2]}/export?format=pdf`;
+    if (/drive\.google\.com\/(drive\/)?(u\/\d+\/)?folders\//.test(url)) return url;
+    m = url.match(/drive\.google\.com\/file\/d\/([\w-]+)/) || url.match(/drive\.google\.com\/(?:open|uc)\?(?:.*&)?id=([\w-]+)/);
+    if (m) return `https://drive.google.com/uc?export=download&id=${m[1]}`;
+    return url;
+  }
+  const esCarpeta = (url) => /\/folders\//.test(url || '');
+
   const TIPOS = { libro: 'Libro', presentacion: 'Presentación', curso: 'Curso', taller: 'Taller' };
   const materiaPorId = Object.fromEntries(MATERIAS.map((m) => [m.id, m]));
 
@@ -59,12 +75,14 @@
           <span class="file__badge">${esc(f.formato)}</span>
           <span class="file__title">${esc(f.titulo)}</span>
           <span class="file__meta">${esc(TIPOS[f.tipo] || '')}${materia ? ' · ' + esc(materia.nombre) : ''}${f.peso ? ' · ' + esc(f.peso) : ''}</span>
-          <a class="file__dl" href="${esc(f.url)}" target="_blank" rel="noopener noreferrer">Descargar <span aria-hidden="true">↓</span></a>
+          ${f.url
+            ? `<a class="file__dl" href="${esc(enlace(f.url))}" target="_blank" rel="noopener noreferrer">${esCarpeta(f.url) ? 'Abrir carpeta <span aria-hidden="true">↗</span>' : 'Descargar <span aria-hidden="true">↓</span>'}</a>`
+            : '<span class="file__dl file__dl--soon">Próximamente</span>'}
         </li>`;
     }).join('');
 
     empty.hidden = items.length > 0;
-    let txt = `Mostrando ${items.length} de ${ARCHIVOS.length} archivos`;
+    let txt = `Mostrando ${items.length} de ${ARCHIVOS.length} recursos`;
     if (state.materia && materiaPorId[state.materia]) {
       txt += ` de <strong>${esc(materiaPorId[state.materia].nombre)}</strong> · <button type="button" id="clearMateria">Ver todas las materias</button>`;
     }
@@ -97,15 +115,23 @@
     setTipo(a.dataset.quick);
   }));
 
+  /* ---------- Botón a la carpeta general de Drive ---------- */
+  const driveAll = $('#driveAll');
+  if (SITIO.driveBiblioteca) {
+    driveAll.href = SITIO.driveBiblioteca.trim();
+    driveAll.hidden = false;
+  }
+
   /* ---------- Materias ---------- */
   $('#subjects').innerHTML = MATERIAS.map((m) => {
     const n = ARCHIVOS.filter((f) => f.materia === m.id).length;
     return `
-      <li>
+      <li class="subject-item">
         <button class="subject" type="button" data-materia="${esc(m.id)}">
           <span><strong>${esc(m.nombre)}</strong><small>${esc(m.nivel)}</small></span>
-          <span class="subject__n">${n} ${n === 1 ? 'archivo' : 'archivos'} →</span>
+          <span class="subject__n">${n} ${n === 1 ? 'recurso' : 'recursos'} →</span>
         </button>
+        ${m.drive ? `<a class="subject__drive" href="${esc(m.drive)}" target="_blank" rel="noopener noreferrer">Abrir carpeta en Drive ↗</a>` : ''}
       </li>`;
   }).join('');
 
@@ -123,11 +149,11 @@
       <span class="project__period">${esc(p.periodo)}</span>
       <h3>${esc(p.titulo)}</h3>
       <p>${esc(p.descripcion)}</p>
-      ${p.url ? `<a href="${esc(p.url)}" target="_blank" rel="noopener noreferrer">Ver proyecto →</a>` : ''}
+      ${p.url ? `<a href="${esc(enlace(p.url))}" target="_blank" rel="noopener noreferrer">Ver proyectos →</a>` : '<span class="project__soon">Próximamente</span>'}
     </article>`).join('');
 
   /* ---------- Videos y enlaces ---------- */
-  $('#links').innerHTML = ENLACES.map((l) => `
+  $('#links').innerHTML = ENLACES.filter((l) => l.url).map((l) => `
     <li>
       <a href="${esc(l.url)}" target="_blank" rel="noopener noreferrer">
         <span class="links__type">${esc(l.tipo)}</span>

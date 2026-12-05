@@ -11,7 +11,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/styles.css?v=3">
+  <link rel="stylesheet" href="css/styles.css?v=4">
 </head>
 <body>
   <a class="skip-link" href="#contenido">Saltar al contenido</a>
@@ -74,7 +74,7 @@
         <div class="section__head">
           <p class="label">01 · Biblioteca</p>
           <h2>Todo el material, en un solo lugar.</h2>
-          <p class="section__sub">Busca por título o tema y descarga con un solo clic. Sin registros, sin anuncios y sin enlaces intermedios.</p>
+          <p class="section__sub">Busca por tema y descarga con un solo clic desde Google Drive. Sin registros, sin anuncios y sin enlaces intermedios.</p>
         </div>
 
         <div class="finder">
@@ -96,6 +96,8 @@
         <p class="count" id="count" aria-live="polite"></p>
         <ul class="files" id="files"></ul>
         <p class="empty" id="empty" hidden>No encontramos material con esa búsqueda. Prueba con otra palabra.</p>
+
+        <a class="btn btn--line btn--block drive-all" id="driveAll" href="#" target="_blank" rel="noopener noreferrer" hidden>Ver toda la biblioteca en Google Drive ↗</a>
 
         <p class="note">
           <strong>Nota:</strong> los libros y documentos son una recopilación de material que también se encuentra
@@ -124,7 +126,7 @@
         <div class="section__head">
           <p class="label">03 · Proyectos y trabajos</p>
           <h2>Lo que se está haciendo.</h2>
-          <p class="section__sub">Trabajos y proyectos desarrollados con alumnos e instituciones.</p>
+          <p class="section__sub">Trabajos y proyectos desarrollados con alumnos e instituciones. Se publican en cada actualización.</p>
         </div>
 
         <!-- Se genera desde js/datos.js -->
@@ -265,7 +267,7 @@
   </footer>
 
   <!-- Primero los datos (lo que se edita cada 4 meses), luego la lógica -->
-  <script src="js/datos.js?v=3"></script>
-  <script src="js/main.js?v=3"></script>
+  <script src="js/datos.js?v=4"></script>
+  <script src="js/main.js?v=4"></script>
 </body>
 </html>

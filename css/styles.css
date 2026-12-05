@@ -158,6 +158,9 @@ button { font: inherit; cursor: pointer; color: inherit; }
   border-radius: 999px; background: var(--black); color: var(--white); text-decoration: none; font-weight: 600; font-size: .9375rem;
 }
 .file__dl:hover { background: var(--gray-700); }
+.file__dl--soon, .file__dl--soon:hover { background: var(--gray-100); color: var(--gray-500); cursor: default; }
+.drive-all { margin-top: 20px; }
+.drive-all[hidden] { display: none; }
 .empty { padding: 32px 0; text-align: center; color: var(--gray-500); }
 .note { margin-top: 24px; padding: 16px; border-left: 3px solid var(--black); background: var(--gray-100); font-size: .9375rem; color: var(--gray-700); }
 
@@ -172,6 +175,8 @@ button { font: inherit; cursor: pointer; color: inherit; }
 .subject strong { display: block; font-size: 1.0625rem; }
 .subject small { color: var(--gray-500); font-size: .875rem; }
 .subject__n { flex: none; font-size: .875rem; color: var(--gray-500); white-space: nowrap; }
+.subject-item { display: grid; gap: 6px; }
+.subject__drive { font-size: .875rem; font-weight: 600; padding: 2px 4px; }
 
 /* ---------- Proyectos ---------- */
 .projects { display: grid; gap: 14px; }
@@ -180,6 +185,7 @@ button { font: inherit; cursor: pointer; color: inherit; }
 .project h3 { font-size: 1.1875rem; margin: .5rem 0 .5rem; }
 .project p { color: var(--gray-700); }
 .project a { font-weight: 600; }
+.project__soon { font-size: .875rem; font-weight: 600; color: var(--gray-500); }
 
 /* ---------- Enlaces ---------- */
 .links { display: grid; gap: 10px; }

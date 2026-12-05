@@ -22,15 +22,22 @@ Todo se hace en `js/datos.js`:
 
 El buscador, los filtros y el conteo por materia se actualizan solos.
 
-## Dónde guardar los archivos (más de 20 GB, gratis)
+## Conectar los archivos con Google Drive
 
-No conviene subir los libros a este repositorio, porque GitHub limita el tamaño. Opciones gratuitas que no cobran después:
+La biblioteca ya está lista para Drive. Por ahora todos los botones dicen «Próximamente».
 
-- **Internet Archive (archive.org):** gratis, sin límite práctico de espacio y pensado para bibliotecas.
-- **Zenodo (zenodo.org):** gratis, académico, hasta 50 GB por publicación y con DOI.
-- **Google Drive:** 15 GB gratis; usa el enlace «Cualquier persona con el enlace».
+1. Sube los archivos a Google Drive, de preferencia en una carpeta por materia.
+2. Clic derecho sobre el archivo o carpeta → **Compartir** → en «Acceso general» elige **Cualquier persona con el enlace** → **Copiar enlace**.
+3. En `js/datos.js`, pega el enlace entre las comillas:
+   - `url: ''` de cada recurso en `ARCHIVOS` → el botón cambia a **Descargar** (archivo) o **Abrir carpeta** (carpeta).
+   - `drive: ''` de cada materia en `MATERIAS` → aparece «Abrir carpeta en Drive» debajo de la materia.
+   - `driveBiblioteca: ''` en `SITIO` → aparece el botón «Ver toda la biblioteca en Google Drive».
 
-Copia el enlace directo de cada archivo en el campo `url` de `js/datos.js`.
+Se pega el enlace tal como lo da Drive; la página lo convierte sola en descarga directa. Los documentos, hojas y presentaciones de Google se descargan como PDF.
+
+Notas:
+- La cuenta gratuita de Google tiene 15 GB. Para más de 20 GB, se puede usar Google One o repartir el material en varias cuentas.
+- En archivos de más de 100 MB, Google muestra un aviso de «no se pudo analizar en busca de virus» antes de descargar. Es normal.
 
 ## Formulario de contacto
 
