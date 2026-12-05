@@ -175,21 +175,58 @@
     field.addEventListener('input', () => { if (field.closest('.field').classList.contains('has-error')) validate(field); });
   });
 
-  form.addEventListener('submit', (e) => {
+  const ok = $('#formOk');
+  const fail = $('#formFail');
+  const submitBtn = $('button[type="submit"]', form);
+
+  function done(success, msg) {
+    submitBtn.disabled = false;
+    submitBtn.textContent = 'Enviar mensaje';
+    if (success) {
+      form.reset();
+      ok.hidden = false;
+      setTimeout(() => { ok.hidden = true; }, 8000);
+    } else {
+      fail.textContent = msg;
+      fail.hidden = false;
+    }
+  }
+
+  form.addEventListener('submit', async (e) => {
     e.preventDefault();
+    ok.hidden = true;
+    fail.hidden = true;
     const invalid = Object.keys(rules).map((n) => form.elements[n]).filter((f) => !validate(f));
     if (invalid.length) { invalid[0].focus(); return; }
 
-    // Señales de bot: llenó el campo trampa o envió en menos de 3 segundos
-    const isBot = form.elements.sitio.value !== '' || Date.now() - startedAt < 3000;
+    // Señales de bot: llenó el campo trampa o envió en menos de 3 segundos.
+    // Al bot se le muestra "enviado" para que no lo reintente, pero no se manda nada.
+    if (form.elements._gotcha.value !== '' || Date.now() - startedAt < 3000) { done(true); return; }
 
-    /* EDITAR: conecta aquí el envío real, por ejemplo con Formspree (gratis):
-       fetch('https://formspree.io/f/TU_ID', { method: 'POST', body: new FormData(form), headers: { Accept: 'application/json' } })
-    */
-    if (!isBot) { /* enviar */ }
+    const id = (SITIO.formspreeId || '').trim();
+    if (!id) {
+      done(false, 'El formulario aún no está disponible. Intenta más tarde.');
+      return;
+    }
 
-    form.reset();
-    $('#formOk').hidden = false;
-    setTimeout(() => { $('#formOk').hidden = true; }, 6000);
+    const data = new FormData(form);
+    data.delete('check');
+    data.append('_subject', 'Sitio web: ' + data.get('motivo'));
+    data.set('_replyto', data.get('correo'));
+
+    submitBtn.disabled = true;
+    submitBtn.textContent = 'Enviando…';
+
+    try {
+      const res = await fetch('https://formspree.io/f/' + encodeURIComponent(id), {
+        method: 'POST',
+        body: data,
+        headers: { Accept: 'application/json' }
+      });
+      if (res.ok) { done(true); return; }
+      done(false, 'No se pudo enviar el mensaje. Revisa los datos e inténtalo de nuevo.');
+    } catch (err) {
+      done(false, 'No hay conexión. Revisa tu internet e inténtalo de nuevo.');
+    }
   });
 })();

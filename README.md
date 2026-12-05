@@ -32,11 +32,22 @@ No conviene subir los libros a este repositorio, porque GitHub limita el tamaño
 
 Copia el enlace directo de cada archivo en el campo `url` de `js/datos.js`.
 
+## Activar el formulario de contacto (Formspree, gratis)
+
+1. Crea una cuenta en https://formspree.io con el correo donde el profe quiere recibir los mensajes.
+2. Crea un formulario nuevo («New form»). Formspree te da un enlace como `https://formspree.io/f/xyzabcde`.
+3. En `js/datos.js`, pega solo las letras finales en `formspreeId: 'xyzabcde'`.
+4. Envía un mensaje de prueba desde la página y confírmalo en el correo que te mande Formspree (solo la primera vez).
+
+El plan gratuito recibe hasta 50 mensajes al mes. Mientras `formspreeId` esté vacío, el formulario avisa que aún no está disponible.
+
 ## Protección antibots
 
-- El formulario tiene un campo trampa invisible, una suma de verificación y bloquea envíos hechos en menos de 3 segundos.
+- Campo trampa invisible (`_gotcha`): Formspree descarta los envíos que lo llenan.
+- Suma de verificación aleatoria antes de enviar.
+- Se ignoran los envíos hechos en menos de 3 segundos.
+- Formspree aplica además su propio filtro de spam.
 - La lista de descargas se genera con JavaScript, lo que frena a los bots más simples.
-- Para una protección más fuerte (captcha real), conecta el formulario a Formspree o usa Cloudflare Turnstile. Ambos son gratuitos.
 
 ## Probar en local
 

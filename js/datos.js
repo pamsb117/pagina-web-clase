@@ -9,7 +9,12 @@
 
 const SITIO = {
   // EDITAR: periodo de la última actualización
-  actualizado: 'Diciembre 2026'
+  actualizado: 'Diciembre 2026',
+
+  // EDITAR: ID del formulario de Formspree (las letras después de /f/).
+  // Ejemplo: si tu enlace es https://formspree.io/f/xyzabcde, escribe 'xyzabcde'.
+  // Mientras esté vacío, el formulario avisa que aún no está disponible.
+  formspreeId: ''
 };
 
 /* ---------- MATERIAS ----------

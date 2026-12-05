@@ -11,7 +11,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/styles.css?v=1">
+  <link rel="stylesheet" href="css/styles.css?v=2">
 </head>
 <body>
   <a class="skip-link" href="#contenido">Saltar al contenido</a>
@@ -247,10 +247,10 @@
             <small class="error" aria-live="polite"></small>
           </div>
 
-          <!-- Antibots: campo trampa invisible para personas -->
+          <!-- Antibots: campo trampa invisible para personas (Formspree descarta los envíos que lo llenan) -->
           <div class="hp" aria-hidden="true">
-            <label for="sitio">No llenes este campo</label>
-            <input id="sitio" name="sitio" type="text" tabindex="-1" autocomplete="off">
+            <label for="gotcha">No llenes este campo</label>
+            <input id="gotcha" name="_gotcha" type="text" tabindex="-1" autocomplete="off">
           </div>
 
           <!-- Antibots: pregunta sencilla -->
@@ -261,7 +261,8 @@
           </div>
 
           <button type="submit" class="btn btn--dark btn--block">Enviar mensaje</button>
-          <p class="form__ok" id="formOk" role="status" hidden>Gracias, tu mensaje fue enviado.</p>
+          <p class="form__ok" id="formOk" role="status" hidden>Gracias, tu mensaje fue enviado. Te responderé pronto.</p>
+          <p class="form__fail" id="formFail" role="alert" hidden></p>
         </form>
       </div>
     </section>
@@ -277,7 +278,7 @@
   </footer>
 
   <!-- Primero los datos (lo que se edita cada 4 meses), luego la lógica -->
-  <script src="js/datos.js?v=1"></script>
-  <script src="js/main.js?v=1"></script>
+  <script src="js/datos.js?v=2"></script>
+  <script src="js/main.js?v=2"></script>
 </body>
 </html>

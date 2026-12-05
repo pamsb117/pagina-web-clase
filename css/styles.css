@@ -226,6 +226,8 @@ button { font: inherit; cursor: pointer; color: inherit; }
 .error { color: var(--error); font-size: .875rem; min-height: 1em; }
 .hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
 .form__ok { margin: 0; padding: 14px 16px; border-radius: var(--radius); background: #EAF5EE; color: var(--ok); font-weight: 600; }
+.form__fail { margin: 0; padding: 14px 16px; border-radius: var(--radius); background: #FDECEA; color: var(--error); font-weight: 600; }
+.btn:disabled { opacity: .6; cursor: wait; }
 
 /* ---------- Pie ---------- */
 .footer { background: var(--black); color: #BDBDBD; padding: 28px 0; font-size: .9375rem; }
