@@ -160,7 +160,10 @@ body.menu-open { overflow: hidden; }
   mask-image: radial-gradient(ellipse at 80% 0%, #000 0%, transparent 70%);
   -webkit-mask-image: radial-gradient(ellipse at 80% 0%, #000 0%, transparent 70%);
 }
-.hero__inner { position: relative; }
+.hero__inner { position: relative; display: grid; }
+.hero__avatar { display: block; width: 84px; height: 84px; margin-bottom: 24px; }
+.hero__avatar img { width: 100%; height: 100%; object-fit: cover; border-radius: 50%; border: 2px solid rgba(245, 244, 240, .85); box-shadow: 0 0 0 6px rgba(245, 244, 240, .08); }
+.hero__photo { display: none; margin: 0; }
 .hero__title {
   font-family: var(--serif); color: var(--on-dark);
   font-size: clamp(2.875rem, 12vw, 6.5rem); line-height: .98; letter-spacing: -0.015em;
@@ -322,6 +325,9 @@ body.menu-open { overflow: hidden; }
 
 /* ---------- Sobre mí ---------- */
 .about { display: grid; gap: 36px; }
+.about__side { display: grid; gap: 32px; align-content: start; }
+.about__photo { display: block; }
+.about__photo img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; object-position: center 20%; border-radius: var(--radius); background: var(--tint); }
 .quote { margin: 0; padding: 32px 0 0; border-top: 2px solid var(--navy); }
 .quote blockquote { margin: 0 0 18px; font-family: var(--serif); font-size: clamp(1.875rem, 6vw, 2.75rem); line-height: 1.15; color: var(--ink); }
 .quote figcaption { font-size: .875rem; color: var(--muted); }
@@ -415,7 +421,7 @@ body.menu-open { overflow: hidden; }
 @media (min-width: 720px) {
   .container { padding: 0 36px; }
   .hero { padding: 96px 0 88px; }
-  .hero__actions { flex-direction: row; }
+  .hero__actions { flex-direction: row; flex-wrap: wrap; }
   .creds { grid-template-columns: repeat(3, 1fr); border-top: 0; }
   .creds > div { flex-direction: column; justify-content: flex-start; gap: 6px; padding: 22px 24px 0 0; border-bottom: 0; border-top: 1px solid var(--line-dark); margin-right: 24px; }
   .creds dd { text-align: left; }
@@ -439,6 +445,30 @@ body.menu-open { overflow: hidden; }
 /* =========================================================
    Escritorio
    ========================================================= */
+@media (min-width: 900px) {
+  .hero__inner { grid-template-columns: minmax(0, 1.35fr) minmax(0, .85fr); column-gap: 56px; align-items: end; }
+  .hero__content { align-self: center; }
+  .hero__avatar { display: none; }
+  .hero__title { font-size: clamp(3.25rem, 5.6vw, 5.25rem); }
+  .hero__photo { display: block; position: relative; align-self: center; }
+  .hero__photo img {
+    display: block; width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; object-position: center 15%;
+    border-radius: var(--radius); background: #EDEDEB;
+    box-shadow: 0 30px 60px -30px rgba(0, 0, 0, .6);
+  }
+  .hero__photo figcaption {
+    position: absolute; left: 16px; right: 16px; bottom: 16px;
+    display: flex; flex-direction: column; gap: 2px; padding: 14px 16px;
+    background: rgba(11, 20, 36, .82); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+    border: 1px solid rgba(245, 244, 240, .12); border-radius: var(--radius-sm);
+  }
+  .hero__photo figcaption strong { font-weight: 600; font-size: .875rem; color: var(--on-dark); }
+  .hero__photo figcaption span { font-size: .75rem; color: var(--on-dark-muted); }
+  .hero__actions { margin-bottom: 0; }
+  .creds { grid-column: 1 / -1; margin-top: 64px; }
+  .about__photo { display: none; }
+}
+
 @media (min-width: 1024px) {
   .menu-toggle { display: none; }
   .nav { position: static; inset: auto; height: auto; padding: 0; background: none; opacity: 1; visibility: visible; transform: none; overflow: visible; }

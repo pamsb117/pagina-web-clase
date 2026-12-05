@@ -9,6 +9,7 @@ index.html     → estructura de la página
 css/styles.css → diseño
 js/datos.js    → ⭐ materias, archivos, proyectos y enlaces (lo único que se edita)
 js/main.js     → buscador, filtros, menú y formulario
+img/           → foto del profe
 ```
 
 ## Actualizar el material cada 4 meses
@@ -21,6 +22,15 @@ Todo se hace en `js/datos.js`:
 4. Borra las líneas que dicen `(ejemplo)`.
 
 El buscador, los filtros y el conteo por materia se actualizan solos.
+
+## Foto del profe
+
+Está en la carpeta `img/` en dos tamaños, cada uno en JPG y WebP (formato más ligero):
+
+- `omar-hernandez.jpg` / `.webp`: retrato de la portada (escritorio) y de «Sobre mí» (celular).
+- `omar-hernandez-avatar.jpg` / `.webp`: retrato circular de la portada en celular.
+
+Para cambiarla, reemplaza esos archivos por otros con el mismo nombre (retrato vertical de unos 900 px de ancho y avatar cuadrado de 320 px).
 
 ## Conectar los archivos con Google Drive
 

@@ -12,7 +12,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/styles.css?v=6">
+  <link rel="stylesheet" href="css/styles.css?v=7">
   <script>document.documentElement.classList.add('js');</script>
 </head>
 <body>
@@ -73,6 +73,12 @@
     <!-- ===================== PORTADA ===================== -->
     <section class="hero" id="inicio">
       <div class="container hero__inner">
+        <div class="hero__content">
+        <!-- Retrato pequeño (solo en celular) -->
+        <picture class="hero__avatar">
+          <source srcset="img/omar-hernandez-avatar.webp" type="image/webp">
+          <img src="img/omar-hernandez-avatar.jpg" alt="Omar Agustín Hernández González" width="320" height="320">
+        </picture>
         <p class="eyebrow eyebrow--light">Profesor · Empresario · Consultor</p>
         <h1 class="hero__title">
           Omar Agustín<br>
@@ -89,6 +95,19 @@
           </a>
           <a href="#materias" class="btn btn--ghost-light">Ver materias</a>
         </div>
+        </div>
+
+        <!-- Retrato grande (tableta y escritorio) -->
+        <figure class="hero__photo">
+          <picture>
+            <source srcset="img/omar-hernandez.webp" type="image/webp">
+            <img src="img/omar-hernandez.jpg" alt="Omar Agustín Hernández González, profesor de administración y gestión empresarial" width="900" height="1002" fetchpriority="high">
+          </picture>
+          <figcaption>
+            <strong>Omar Agustín Hernández González</strong>
+            <span>Profesor · Empresario · Consultor</span>
+          </figcaption>
+        </figure>
 
         <dl class="creds">
           <div><dt>15+</dt><dd>años de docencia</dd></div>
@@ -235,12 +254,19 @@
         </header>
 
         <div class="about">
+          <div class="about__side">
+          <!-- Retrato (solo en celular y tableta; en escritorio ya está en la portada) -->
+          <picture class="about__photo reveal">
+            <source srcset="img/omar-hernandez.webp" type="image/webp">
+            <img src="img/omar-hernandez.jpg" alt="Retrato de Omar Agustín Hernández González" width="900" height="1002" loading="lazy">
+          </picture>
           <figure class="quote reveal">
             <blockquote>
               “…tener un enfoque académico totalmente real y confiable para la gente.”
             </blockquote>
             <figcaption>— Omar Agustín Hernández González</figcaption>
           </figure>
+          </div>
 
           <div class="about__text reveal">
             <p>
