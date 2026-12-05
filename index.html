@@ -2,68 +2,134 @@
 <html lang="es">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>Omar Agustín Hernández González · Administración y gestión empresarial</title>
   <meta name="description" content="Material académico, presentaciones, cursos y talleres del profesor Omar Agustín Hernández González, de libre acceso.">
+  <meta name="theme-color" content="#0E0E0E">
   <!-- Pide a los buscadores no guardar copias del sitio -->
   <meta name="robots" content="noarchive">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/styles.css?v=4">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css?v=5">
+  <script>document.documentElement.classList.add('js');</script>
 </head>
 <body>
   <a class="skip-link" href="#contenido">Saltar al contenido</a>
 
+  <!-- Íconos (se reutilizan en toda la página) -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <symbol id="i-libro" viewBox="0 0 24 24"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5v-15Z"/><path d="M4 20.5A2.5 2.5 0 0 1 6.5 18H20v3H6.5A2.5 2.5 0 0 1 4 20.5Z"/><path d="M8 7h8M8 10.5h5"/></symbol>
+      <symbol id="i-presentacion" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="1.5"/><path d="M12 16v4M8 20h8M7.5 12.5l3-3 2 2 4-4"/></symbol>
+      <symbol id="i-curso" viewBox="0 0 24 24"><path d="m2.5 9 9.5-5 9.5 5-9.5 5-9.5-5Z"/><path d="M6.5 11v5c0 1.4 2.5 3 5.5 3s5.5-1.6 5.5-3v-5M21.5 9v6"/></symbol>
+      <symbol id="i-taller" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><circle cx="17" cy="9.5" r="2.2"/><path d="M3.5 19c.6-3 2.8-5 5.5-5s4.9 2 5.5 5M14.8 14.6c.7-.4 1.4-.6 2.2-.6 2.2 0 3.8 1.6 4.3 4"/></symbol>
+      <symbol id="i-carpeta" viewBox="0 0 24 24"><path d="M3 6.5A1.5 1.5 0 0 1 4.5 5h4.2l2 2.2h8.8A1.5 1.5 0 0 1 21 8.7v9.8a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 18.5v-12Z"/></symbol>
+      <symbol id="i-proyecto" viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="1.5"/><path d="M8.5 7V5.5A1.5 1.5 0 0 1 10 4h4a1.5 1.5 0 0 1 1.5 1.5V7M3 12.5h18"/></symbol>
+      <symbol id="i-video" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m10 9 5 3-5 3V9Z"/></symbol>
+      <symbol id="i-sitio" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.7 5.6 3.7 9s-1.2 6.4-3.7 9c-2.5-2.6-3.7-5.6-3.7-9S9.5 5.6 12 3Z"/></symbol>
+      <symbol id="i-revista" viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6V3Z"/><path d="M15 3v4h4M9 11h7M9 14.5h7M9 18h4"/></symbol>
+      <symbol id="i-flecha" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+      <symbol id="i-externo" viewBox="0 0 24 24"><path d="M7 17 17 7M9 7h8v8"/></symbol>
+      <symbol id="i-descarga" viewBox="0 0 24 24"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></symbol>
+      <symbol id="i-buscar" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></symbol>
+      <symbol id="i-correo" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 6.5 8.5 6.5 8.5-6.5"/></symbol>
+      <symbol id="i-reloj" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+      <symbol id="i-escudo" viewBox="0 0 24 24"><path d="M12 3 4.5 6v5.5c0 4.6 3.2 8.3 7.5 9.5 4.3-1.2 7.5-4.9 7.5-9.5V6L12 3Z"/><path d="m9 12 2.2 2.2L15.5 10"/></symbol>
+    </defs>
+  </svg>
+
   <!-- ===================== ENCABEZADO ===================== -->
   <header class="header" id="header">
     <div class="container header__inner">
-      <a href="#inicio" class="logo">
-        <span class="logo__mark" aria-hidden="true">OH</span>
-        <span class="logo__text">Omar Hernández</span>
+      <a href="#inicio" class="brand" aria-label="Inicio">
+        <span class="brand__mark" aria-hidden="true">OH</span>
+        <span class="brand__text">
+          <strong>Omar Hernández</strong>
+          <small>Administración y gestión</small>
+        </span>
       </a>
-
-      <button class="menu-toggle" id="menuToggle" aria-expanded="false" aria-controls="nav">
-        <span class="menu-toggle__icon" aria-hidden="true"></span>
-        <span class="menu-toggle__label">Menú</span>
-      </button>
 
       <nav class="nav" id="nav" aria-label="Navegación principal">
         <ul>
           <li><a href="#biblioteca">Biblioteca</a></li>
           <li><a href="#materias">Materias</a></li>
           <li><a href="#proyectos">Proyectos</a></li>
-          <li><a href="#videos">Videos y enlaces</a></li>
+          <li><a href="#videos">Enlaces</a></li>
           <li><a href="#sobre-mi">Sobre mí</a></li>
-          <li><a href="#contacto">Contacto</a></li>
+          <li class="nav__cta"><a href="#contacto">Contacto</a></li>
         </ul>
       </nav>
+
+      <button class="menu-toggle" id="menuToggle" aria-expanded="false" aria-controls="nav" aria-label="Abrir menú">
+        <span class="menu-toggle__icon" aria-hidden="true"></span>
+      </button>
     </div>
   </header>
 
   <main id="contenido">
 
-    <!-- ===================== INICIO ===================== -->
+    <!-- ===================== PORTADA ===================== -->
     <section class="hero" id="inicio">
-      <div class="container">
-        <p class="label">Profesor · Empresario · Consultor</p>
-        <h1>Omar Agustín<br>Hernández González</h1>
+      <div class="container hero__inner">
+        <p class="eyebrow eyebrow--light">Profesor · Empresario · Consultor</p>
+        <h1 class="hero__title">
+          Omar Agustín<br>
+          <em>Hernández González</em>
+        </h1>
         <p class="hero__lead">
-          Material académico actualizado y de fuentes confiables sobre
-          <strong>administración y gestión empresarial</strong>, de libre acceso para alumnos y colegas.
+          Material académico actualizado y de fuentes confiables sobre administración y gestión
+          empresarial, de libre acceso para alumnos y colegas.
         </p>
         <div class="hero__actions">
-          <a href="#biblioteca" class="btn btn--dark">Buscar material</a>
-          <a href="#materias" class="btn btn--line">Ver materias</a>
+          <a href="#biblioteca" class="btn btn--light">
+            Explorar la biblioteca
+            <svg class="ico" aria-hidden="true"><use href="#i-flecha"/></svg>
+          </a>
+          <a href="#materias" class="btn btn--ghost-light">Ver materias</a>
         </div>
 
-        <!-- Accesos directos: lo que más buscan los visitantes, a un toque -->
-        <ul class="shortcuts" aria-label="Accesos rápidos">
-          <li><a href="#biblioteca" data-quick="libro"><span>Libros y documentos</span><span aria-hidden="true">→</span></a></li>
-          <li><a href="#biblioteca" data-quick="presentacion"><span>Presentaciones</span><span aria-hidden="true">→</span></a></li>
-          <li><a href="#biblioteca" data-quick="curso"><span>Cursos y talleres</span><span aria-hidden="true">→</span></a></li>
-          <li><a href="#proyectos"><span>Proyectos y trabajos</span><span aria-hidden="true">→</span></a></li>
+        <dl class="creds">
+          <div><dt>15+</dt><dd>años de docencia</dd></div>
+          <div><dt>Licenciatura <span>y</span> posgrado</dt><dd>niveles que imparte</dd></div>
+          <div><dt>Empresa <span>y</span> aula</dt><dd>experiencia como consultor</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <!-- Accesos directos -->
+    <section class="quick" aria-label="Accesos rápidos">
+      <div class="container">
+        <ul class="quick__grid">
+          <li>
+            <a href="#biblioteca" class="quick__item" data-quick="libro">
+              <svg class="ico ico--lg" aria-hidden="true"><use href="#i-libro"/></svg>
+              <span class="quick__text"><strong>Libros y lecturas</strong><small data-count="libro"></small></span>
+              <svg class="ico quick__arrow" aria-hidden="true"><use href="#i-flecha"/></svg>
+            </a>
+          </li>
+          <li>
+            <a href="#biblioteca" class="quick__item" data-quick="presentacion">
+              <svg class="ico ico--lg" aria-hidden="true"><use href="#i-presentacion"/></svg>
+              <span class="quick__text"><strong>Presentaciones</strong><small data-count="presentacion"></small></span>
+              <svg class="ico quick__arrow" aria-hidden="true"><use href="#i-flecha"/></svg>
+            </a>
+          </li>
+          <li>
+            <a href="#biblioteca" class="quick__item" data-quick="curso">
+              <svg class="ico ico--lg" aria-hidden="true"><use href="#i-curso"/></svg>
+              <span class="quick__text"><strong>Cursos</strong><small data-count="curso"></small></span>
+              <svg class="ico quick__arrow" aria-hidden="true"><use href="#i-flecha"/></svg>
+            </a>
+          </li>
+          <li>
+            <a href="#biblioteca" class="quick__item" data-quick="taller">
+              <svg class="ico ico--lg" aria-hidden="true"><use href="#i-taller"/></svg>
+              <span class="quick__text"><strong>Talleres</strong><small data-count="taller"></small></span>
+              <svg class="ico quick__arrow" aria-hidden="true"><use href="#i-flecha"/></svg>
+            </a>
+          </li>
         </ul>
       </div>
     </section>
@@ -71,19 +137,21 @@
     <!-- ===================== BIBLIOTECA ===================== -->
     <section class="section" id="biblioteca">
       <div class="container">
-        <div class="section__head">
-          <p class="label">01 · Biblioteca</p>
-          <h2>Todo el material, en un solo lugar.</h2>
-          <p class="section__sub">Busca por tema y descarga con un solo clic desde Google Drive. Sin registros, sin anuncios y sin enlaces intermedios.</p>
-        </div>
+        <header class="section__head reveal">
+          <span class="section__num">01</span>
+          <div>
+            <p class="eyebrow">Biblioteca</p>
+            <h2>Todo el material, <em>en un solo lugar.</em></h2>
+            <p class="section__sub">Busca por tema y descarga con un clic desde Google Drive. Sin registros, sin anuncios y sin enlaces intermedios.</p>
+          </div>
+        </header>
 
-        <div class="finder">
+        <div class="finder" id="finder">
           <label class="search">
             <span class="sr-only">Buscar material</span>
-            <svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="m20 20-3.5-3.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
-            <input type="search" id="search" placeholder="Ej. finanzas, liderazgo, plan de negocios" autocomplete="off">
+            <svg class="ico" aria-hidden="true"><use href="#i-buscar"/></svg>
+            <input type="search" id="search" placeholder="Buscar: finanzas, liderazgo, plan de negocios…" autocomplete="off" enterkeyhint="search">
           </label>
-
           <div class="chips" role="group" aria-label="Filtrar por tipo">
             <button class="chip is-active" data-type="todos" aria-pressed="true">Todo</button>
             <button class="chip" data-type="libro" aria-pressed="false">Libros</button>
@@ -97,91 +165,115 @@
         <ul class="files" id="files"></ul>
         <p class="empty" id="empty" hidden>No encontramos material con esa búsqueda. Prueba con otra palabra.</p>
 
-        <a class="btn btn--line btn--block drive-all" id="driveAll" href="#" target="_blank" rel="noopener noreferrer" hidden>Ver toda la biblioteca en Google Drive ↗</a>
+        <a class="btn btn--outline btn--block drive-all" id="driveAll" href="#" target="_blank" rel="noopener noreferrer" hidden>
+          <svg class="ico" aria-hidden="true"><use href="#i-carpeta"/></svg>
+          Ver toda la biblioteca en Google Drive
+        </a>
 
-        <p class="note">
-          <strong>Nota:</strong> los libros y documentos son una recopilación de material que también se encuentra
-          disponible públicamente en internet. Consulta el <a href="#aviso">aviso de derechos de autor</a>.
-        </p>
+        <aside class="note">
+          <svg class="ico" aria-hidden="true"><use href="#i-escudo"/></svg>
+          <p>Los libros y documentos son una recopilación de material que también se encuentra disponible
+          públicamente en internet. Consulta el <a href="#aviso">aviso de derechos de autor</a>.</p>
+        </aside>
       </div>
     </section>
 
     <!-- ===================== MATERIAS ===================== -->
-    <section class="section section--gray" id="materias">
+    <section class="section section--tint" id="materias">
       <div class="container">
-        <div class="section__head">
-          <p class="label">02 · Materias</p>
-          <h2>Materias que he impartido.</h2>
-          <p class="section__sub">Toca una materia para ver solo su material en la biblioteca.</p>
-        </div>
-
-        <!-- Se genera desde js/datos.js -->
-        <ul class="subjects" id="subjects"></ul>
+        <header class="section__head reveal">
+          <span class="section__num">02</span>
+          <div>
+            <p class="eyebrow">Materias</p>
+            <h2>Materias que <em>he impartido.</em></h2>
+            <p class="section__sub">Elige una materia para ver solo su material en la biblioteca.</p>
+          </div>
+        </header>
+        <ol class="subjects" id="subjects"></ol>
       </div>
     </section>
 
     <!-- ===================== PROYECTOS ===================== -->
     <section class="section" id="proyectos">
       <div class="container">
-        <div class="section__head">
-          <p class="label">03 · Proyectos y trabajos</p>
-          <h2>Lo que se está haciendo.</h2>
-          <p class="section__sub">Trabajos y proyectos desarrollados con alumnos e instituciones. Se publican en cada actualización.</p>
-        </div>
-
-        <!-- Se genera desde js/datos.js -->
+        <header class="section__head reveal">
+          <span class="section__num">03</span>
+          <div>
+            <p class="eyebrow">Proyectos y trabajos</p>
+            <h2>Lo que <em>se está haciendo.</em></h2>
+            <p class="section__sub">Trabajos y proyectos desarrollados con alumnos e instituciones. Se publican en cada actualización.</p>
+          </div>
+        </header>
         <div class="projects" id="projects"></div>
       </div>
     </section>
 
     <!-- ===================== VIDEOS Y ENLACES ===================== -->
-    <section class="section section--gray" id="videos">
+    <section class="section section--tint" id="videos">
       <div class="container">
-        <div class="section__head">
-          <p class="label">04 · Videos y enlaces</p>
-          <h2>Recursos externos recomendados.</h2>
-          <p class="section__sub">Videos y sitios de fuentes confiables. Se abren en una pestaña nueva.</p>
-        </div>
-
-        <!-- Se genera desde js/datos.js -->
+        <header class="section__head reveal">
+          <span class="section__num">04</span>
+          <div>
+            <p class="eyebrow">Videos y enlaces</p>
+            <h2>Fuentes <em>recomendadas.</em></h2>
+            <p class="section__sub">Videos y sitios confiables para profundizar. Se abren en una pestaña nueva.</p>
+          </div>
+        </header>
         <ul class="links" id="links"></ul>
       </div>
     </section>
 
     <!-- ===================== SOBRE MÍ ===================== -->
     <section class="section" id="sobre-mi">
-      <div class="container about">
-        <div class="section__head">
-          <p class="label">05 · Sobre mí</p>
-          <h2>Docencia con experiencia real.</h2>
-        </div>
-        <div class="about__text">
-          <p>
-            Soy profesor de <strong>administración y gestión empresarial</strong> con más de 15 años de práctica docente
-            en nivel superior y posgrado. También soy empresario y consultor independiente, por lo que llevo al aula
-            casos y herramientas que se usan en las empresas.
-          </p>
-          <p>
-            Este sitio nace de una necesidad: mucho del material académico que circula está desactualizado.
-            Aquí comparto recursos revisados y de fuentes fidedignas, de forma gratuita y sencilla.
-          </p>
-          <ul class="facts">
-            <li><strong>15+</strong><span>años de docencia</span></li>
-            <li><strong>Licenciatura y posgrado</strong><span>niveles en los que imparto</span></li>
-            <li><strong>Cada 4 meses</strong><span>se actualiza el material</span></li>
-          </ul>
+      <div class="container">
+        <header class="section__head reveal">
+          <span class="section__num">05</span>
+          <div>
+            <p class="eyebrow">Sobre mí</p>
+            <h2>Docencia con <em>experiencia real.</em></h2>
+          </div>
+        </header>
+
+        <div class="about">
+          <figure class="quote reveal">
+            <blockquote>
+              “…tener un enfoque académico totalmente real y confiable para la gente.”
+            </blockquote>
+            <figcaption>— Omar Agustín Hernández González</figcaption>
+          </figure>
+
+          <div class="about__text reveal">
+            <p>
+              Soy profesor de <strong>administración y gestión empresarial</strong> con más de 15 años de práctica docente
+              en nivel superior y posgrado. También soy empresario y consultor independiente, por lo que llevo al aula
+              casos y herramientas que se usan en las empresas.
+            </p>
+            <p>
+              Este sitio nace de una necesidad: mucho del material académico que circula está desactualizado.
+              Aquí comparto recursos revisados y de fuentes fidedignas, de forma gratuita y sencilla.
+            </p>
+            <dl class="facts">
+              <div><dt>Área</dt><dd>Administración y gestión empresarial</dd></div>
+              <div><dt>Niveles</dt><dd>Licenciatura y posgrado</dd></div>
+              <div><dt>Perfil</dt><dd>Profesor, empresario y consultor</dd></div>
+              <div><dt>Actualización</dt><dd>Cada cuatro meses</dd></div>
+            </dl>
+          </div>
         </div>
       </div>
     </section>
 
     <!-- ===================== AVISO ===================== -->
-    <section class="section section--gray" id="aviso">
+    <section class="section section--tint" id="aviso">
       <div class="container">
-        <div class="section__head">
-          <p class="label">06 · Aviso</p>
-          <h2>Derechos de autor y uso del contenido.</h2>
-        </div>
-        <div class="accordion narrow">
+        <header class="section__head reveal">
+          <span class="section__num">06</span>
+          <div>
+            <p class="eyebrow">Aviso</p>
+            <h2>Derechos de autor <em>y uso del contenido.</em></h2>
+          </div>
+        </header>
+        <div class="accordion reveal">
           <details>
             <summary>Sobre los libros y documentos</summary>
             <p>
@@ -210,20 +302,24 @@
     </section>
 
     <!-- ===================== CONTACTO ===================== -->
-    <section class="section" id="contacto">
+    <section class="section section--dark" id="contacto">
       <div class="container contact">
-        <div class="section__head">
-          <p class="label">07 · Contacto</p>
-          <h2>¿Dudas o sugerencias?</h2>
+        <div class="contact__intro reveal">
+          <p class="eyebrow eyebrow--light">07 · Contacto</p>
+          <h2>¿Dudas o <em>sugerencias?</em></h2>
           <p class="section__sub">
             Tu opinión ayuda a mejorar este sitio: dime si algo no se entiende, si falta material o si un archivo no abre.
           </p>
+          <ul class="contact__points">
+            <li><svg class="ico" aria-hidden="true"><use href="#i-correo"/></svg>Se abre tu app de correo con el mensaje listo.</li>
+            <li><svg class="ico" aria-hidden="true"><use href="#i-reloj"/></svg>El material se actualiza cada cuatro meses.</li>
+          </ul>
         </div>
 
-        <form class="form" id="contactForm" novalidate>
+        <form class="form reveal" id="contactForm" novalidate>
           <div class="field">
             <label for="nombre">Nombre</label>
-            <input id="nombre" name="nombre" type="text" autocomplete="name" required>
+            <input id="nombre" name="nombre" type="text" autocomplete="name" placeholder="Tu nombre completo" required>
             <small class="error" aria-live="polite"></small>
           </div>
           <div class="field">
@@ -240,11 +336,14 @@
           </div>
           <div class="field">
             <label for="mensaje">Mensaje</label>
-            <textarea id="mensaje" name="mensaje" rows="5" required></textarea>
+            <textarea id="mensaje" name="mensaje" rows="5" placeholder="Escribe tu mensaje" required></textarea>
             <small class="error" aria-live="polite"></small>
           </div>
 
-          <button type="submit" class="btn btn--dark btn--block">Abrir mi correo para enviar</button>
+          <button type="submit" class="btn btn--dark btn--block">
+            <svg class="ico" aria-hidden="true"><use href="#i-correo"/></svg>
+            Abrir mi correo para enviar
+          </button>
           <p class="form__hint">Se abrirá tu app de correo con el mensaje listo. Solo pulsa «Enviar».</p>
 
           <div class="form__ok" id="formOk" role="status" hidden>
@@ -259,15 +358,33 @@
 
   <!-- ===================== PIE ===================== -->
   <footer class="footer">
-    <div class="container footer__inner">
-      <p>© <span id="year"></span> Omar Agustín Hernández González</p>
-      <p>Última actualización: <span id="updated"></span></p>
-      <a href="#inicio">Volver arriba ↑</a>
+    <div class="container">
+      <div class="footer__top">
+        <div class="footer__brand">
+          <span class="brand__mark brand__mark--light" aria-hidden="true">OH</span>
+          <p><strong>Omar Agustín Hernández González</strong><br>Administración y gestión empresarial</p>
+        </div>
+        <nav aria-label="Pie de página">
+          <ul class="footer__nav">
+            <li><a href="#biblioteca">Biblioteca</a></li>
+            <li><a href="#materias">Materias</a></li>
+            <li><a href="#proyectos">Proyectos</a></li>
+            <li><a href="#videos">Enlaces</a></li>
+            <li><a href="#aviso">Aviso legal</a></li>
+            <li><a href="#contacto">Contacto</a></li>
+          </ul>
+        </nav>
+      </div>
+      <div class="footer__bottom">
+        <p>© <span id="year"></span> · Material con fines educativos</p>
+        <p>Última actualización: <span id="updated"></span></p>
+        <a href="#inicio" class="footer__top-link">Volver arriba ↑</a>
+      </div>
     </div>
   </footer>
 
   <!-- Primero los datos (lo que se edita cada 4 meses), luego la lógica -->
-  <script src="js/datos.js?v=4"></script>
-  <script src="js/main.js?v=4"></script>
+  <script src="js/datos.js?v=5"></script>
+  <script src="js/main.js?v=5"></script>
 </body>
 </html>
