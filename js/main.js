@@ -55,14 +55,22 @@
   /* =========================================================
      BIBLIOTECA: búsqueda + filtro por tipo + filtro por materia
      ========================================================= */
-  const state = { tipo: 'todos', materia: null, texto: '' };
+  const state = { tipo: 'todos', materia: null, texto: '', expandido: false };
   const list = $('#files');
   const count = $('#count');
   const empty = $('#empty');
   const search = $('#search');
   const chips = $$('.chip');
+  const moreWrap = $('#moreWrap');
+  const moreBtn = $('#moreBtn');
 
-  function renderFiles() {
+  // Cuántos recursos se muestran antes de «Ver todo»: 6 en pantallas medianas y grandes, 4 en celular
+  const mqAncho = window.matchMedia('(min-width: 720px)');
+  const limite = () => (mqAncho.matches ? 6 : 4);
+
+  // Cualquier cambio de búsqueda o filtro vuelve a contraer la lista; «keep» conserva el estado
+  function renderFiles({ keep = false } = {}) {
+    if (!keep) state.expandido = false;
     const q = norm(state.texto.trim());
     const items = ARCHIVOS.filter((f) => {
       if (state.tipo !== 'todos' && f.tipo !== state.tipo) return false;
@@ -74,11 +82,16 @@
       return true;
     });
 
-    list.innerHTML = items.map((f) => {
+    const total = items.length;
+    const lim = limite();
+    const visibles = state.expandido ? items : items.slice(0, lim);
+    const ocultos = total - visibles.length;
+
+    list.innerHTML = visibles.map((f, i) => {
       const materia = materiaPorId[f.materia];
       const carpeta = esCarpeta(f.url);
       return `
-        <li class="file">
+        <li class="file${state.expandido && i >= lim ? ' file--new' : ''}">
           <div class="file__head">
             <span class="file__icon">${icon(carpeta ? 'carpeta' : f.tipo, 'ico ico--lg')}</span>
             <div class="file__body">
@@ -95,8 +108,17 @@
         </li>`;
     }).join('');
 
-    empty.hidden = items.length > 0;
-    let txt = `Mostrando <strong>${items.length}</strong> de ${ARCHIVOS.length} recursos`;
+    empty.hidden = total > 0;
+
+    // Botón para desplegar / contraer
+    moreWrap.hidden = total <= lim;
+    moreWrap.classList.toggle('is-collapsed', ocultos > 0);
+    moreBtn.setAttribute('aria-expanded', String(state.expandido));
+    moreBtn.querySelector('.more__label').textContent = state.expandido
+      ? 'Mostrar menos'
+      : `Ver todo el material (${ocultos} más)`;
+
+    let txt = `Mostrando <strong>${visibles.length}</strong> de ${total} ${total === 1 ? 'recurso' : 'recursos'}`;
     if (state.materia && materiaPorId[state.materia]) {
       txt += ` de <strong>${esc(materiaPorId[state.materia].nombre)}</strong> · <button type="button" id="clearMateria">Ver todas las materias</button>`;
     }
@@ -104,6 +126,28 @@
     const clear = $('#clearMateria');
     if (clear) clear.addEventListener('click', () => { state.materia = null; renderFiles(); });
   }
+
+  moreBtn.addEventListener('click', () => {
+    const contraer = state.expandido;
+    state.expandido = !state.expandido;
+    renderFiles({ keep: true });
+    if (contraer) {
+      // Regresa al inicio de la lista para no quedar perdido más abajo
+      const offset = $('#header').offsetHeight + $('#finder').offsetHeight + 12;
+      const y = list.getBoundingClientRect().top + window.scrollY - offset;
+      if (window.scrollY > y) window.scrollTo({ top: y, behavior: 'smooth' });
+    } else {
+      // Lleva el foco al primer recurso nuevo (accesibilidad con teclado)
+      const nuevo = list.querySelector('.file--new');
+      if (nuevo) {
+        nuevo.setAttribute('tabindex', '-1');
+        nuevo.focus({ preventScroll: true });
+      }
+    }
+  });
+
+  // Si cambia el tamaño de pantalla (p. ej. al girar el celular), se ajusta el límite
+  mqAncho.addEventListener('change', () => renderFiles({ keep: true }));
 
   function setTipo(tipo) {
     state.tipo = tipo;
