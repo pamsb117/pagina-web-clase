@@ -13,7 +13,7 @@ const SITIO = {
 
   // EDITAR: correo del profe. El formulario de contacto abre la app de correo
   // del visitante con el mensaje listo para enviarlo a esta dirección.
-  correo: ''
+  correo: 'winnieomar@gmail.com'
 };
 
 /* ---------- MATERIAS ----------
