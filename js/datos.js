@@ -4,7 +4,13 @@
    el material cada 4 meses. No hace falta saber programar:
    copia un bloque { ... }, pega debajo y cambia los textos.
 
-   EDITAR: todo lo que dice "(ejemplo)" es contenido de muestra.
+   CÓMO CONECTAR GOOGLE DRIVE
+   1. En Drive, clic derecho sobre el archivo o carpeta → Compartir.
+   2. En «Acceso general» elige «Cualquier persona con el enlace».
+   3. «Copiar enlace» y pégalo entre las comillas de  url: ''  o  drive: ''.
+   Se acepta el enlace tal cual lo da Drive: la página lo convierte
+   sola en descarga directa. Si un enlace está vacío, el botón
+   aparece como «Próximamente».
    ========================================================= */
 
 const SITIO = {
@@ -13,53 +19,60 @@ const SITIO = {
 
   // EDITAR: correo del profe. El formulario de contacto abre la app de correo
   // del visitante con el mensaje listo para enviarlo a esta dirección.
-  correo: 'winnieomar@gmail.com'
+  correo: 'winnieomar@gmail.com',
+
+  // EDITAR: enlace a la carpeta principal de la biblioteca en Google Drive.
+  // Si se llena, aparece el botón «Ver toda la biblioteca en Google Drive».
+  driveBiblioteca: ''
 };
 
 /* ---------- MATERIAS ----------
    id: palabra corta sin espacios (se usa para filtrar)
-   nivel: "Licenciatura" o "Posgrado"                      */
+   nivel: texto libre, p. ej. "Licenciatura", "Posgrado"
+   drive: enlace a la carpeta de Drive de esa materia (opcional)  */
 const MATERIAS = [
-  { id: 'admin',      nombre: 'Fundamentos de Administración',     nivel: 'Licenciatura' },
-  { id: 'gestion',    nombre: 'Gestión Empresarial',               nivel: 'Licenciatura' },
-  { id: 'finanzas',   nombre: 'Finanzas para la Toma de Decisiones', nivel: 'Licenciatura' },
-  { id: 'estrategia', nombre: 'Planeación Estratégica',            nivel: 'Posgrado' },
-  { id: 'liderazgo',  nombre: 'Liderazgo y Desarrollo Organizacional', nivel: 'Posgrado' },
-  { id: 'emprende',   nombre: 'Emprendimiento y Plan de Negocios', nivel: 'Posgrado' }
+  { id: 'admin',      nombre: 'Administración',             nivel: 'Licenciatura',             drive: '' },
+  { id: 'gestion',    nombre: 'Gestión empresarial',        nivel: 'Licenciatura',             drive: '' },
+  { id: 'finanzas',   nombre: 'Finanzas',                   nivel: 'Licenciatura y posgrado',  drive: '' },
+  { id: 'estrategia', nombre: 'Planeación estratégica',     nivel: 'Posgrado',                 drive: '' },
+  { id: 'liderazgo',  nombre: 'Liderazgo y organizaciones', nivel: 'Posgrado',                 drive: '' },
+  { id: 'emprende',   nombre: 'Emprendimiento',             nivel: 'Licenciatura y posgrado',  drive: '' }
 ];
 
 /* ---------- BIBLIOTECA ----------
    tipo: "libro" | "presentacion" | "curso" | "taller"
    materia: el id de la materia (de la lista de arriba)
-   formato: PDF, PPT, DOC, ZIP...
-   url: enlace DIRECTO al archivo (Google Drive, Internet Archive, etc.)  */
+   formato: PDF, PPT, DOC, ZIP, CARPETA...
+   url: enlace de Google Drive (archivo o carpeta). Vacío = «Próximamente»  */
 const ARCHIVOS = [
-  { titulo: 'Introducción a la administración (ejemplo)',        tipo: 'libro',        materia: 'admin',      formato: 'PDF', peso: '4.2 MB', url: '#' },
-  { titulo: 'Proceso administrativo: planeación y control (ejemplo)', tipo: 'presentacion', materia: 'admin', formato: 'PPT', peso: '3.1 MB', url: '#' },
-  { titulo: 'Modelos de gestión empresarial (ejemplo)',          tipo: 'libro',        materia: 'gestion',    formato: 'PDF', peso: '6.8 MB', url: '#' },
-  { titulo: 'Gestión por procesos (ejemplo)',                    tipo: 'presentacion', materia: 'gestion',    formato: 'PPT', peso: '2.4 MB', url: '#' },
-  { titulo: 'Estados financieros básicos (ejemplo)',             tipo: 'presentacion', materia: 'finanzas',   formato: 'PDF', peso: '1.9 MB', url: '#' },
-  { titulo: 'Análisis financiero para pymes (ejemplo)',          tipo: 'libro',        materia: 'finanzas',   formato: 'PDF', peso: '8.5 MB', url: '#' },
-  { titulo: 'Análisis FODA y matriz estratégica (ejemplo)',      tipo: 'presentacion', materia: 'estrategia', formato: 'PPT', peso: '2.7 MB', url: '#' },
-  { titulo: 'Curso: Planeación estratégica en 6 sesiones (ejemplo)', tipo: 'curso',     materia: 'estrategia', formato: 'ZIP', peso: '45 MB',  url: '#' },
-  { titulo: 'Liderazgo situacional (ejemplo)',                   tipo: 'libro',        materia: 'liderazgo',  formato: 'PDF', peso: '3.6 MB', url: '#' },
-  { titulo: 'Taller: Comunicación efectiva en equipos (ejemplo)', tipo: 'taller',      materia: 'liderazgo',  formato: 'PDF', peso: '1.2 MB', url: '#' },
-  { titulo: 'Plantilla de plan de negocios (ejemplo)',           tipo: 'taller',       materia: 'emprende',   formato: 'DOC', peso: '0.4 MB', url: '#' },
-  { titulo: 'Curso: De la idea al modelo de negocio (ejemplo)',  tipo: 'curso',        materia: 'emprende',   formato: 'ZIP', peso: '60 MB',  url: '#' }
+  { titulo: 'Lecturas y libros de Administración',        tipo: 'libro',        materia: 'admin',      formato: 'PDF', url: '' },
+  { titulo: 'Presentaciones de Administración',           tipo: 'presentacion', materia: 'admin',      formato: 'PPT', url: '' },
+  { titulo: 'Lecturas y libros de Gestión empresarial',   tipo: 'libro',        materia: 'gestion',    formato: 'PDF', url: '' },
+  { titulo: 'Presentaciones de Gestión empresarial',      tipo: 'presentacion', materia: 'gestion',    formato: 'PPT', url: '' },
+  { titulo: 'Lecturas y libros de Finanzas',              tipo: 'libro',        materia: 'finanzas',   formato: 'PDF', url: '' },
+  { titulo: 'Presentaciones de Finanzas',                 tipo: 'presentacion', materia: 'finanzas',   formato: 'PPT', url: '' },
+  { titulo: 'Presentaciones de Planeación estratégica',   tipo: 'presentacion', materia: 'estrategia', formato: 'PPT', url: '' },
+  { titulo: 'Curso de Planeación estratégica',            tipo: 'curso',        materia: 'estrategia', formato: 'ZIP', url: '' },
+  { titulo: 'Lecturas y libros de Liderazgo',             tipo: 'libro',        materia: 'liderazgo',  formato: 'PDF', url: '' },
+  { titulo: 'Taller de Liderazgo y trabajo en equipo',    tipo: 'taller',       materia: 'liderazgo',  formato: 'PDF', url: '' },
+  { titulo: 'Taller de Plan de negocios',                 tipo: 'taller',       materia: 'emprende',   formato: 'DOC', url: '' },
+  { titulo: 'Curso de Emprendimiento',                    tipo: 'curso',        materia: 'emprende',   formato: 'ZIP', url: '' }
 ];
 
-/* ---------- PROYECTOS Y TRABAJOS ---------- */
+/* ---------- PROYECTOS Y TRABAJOS ----------
+   url: enlace a Drive o a otra página (opcional)          */
 const PROYECTOS = [
-  { titulo: 'Diagnóstico organizacional de una pyme local (ejemplo)', periodo: 'Sep–Dic 2026', descripcion: 'Alumnos de licenciatura analizaron procesos y propusieron mejoras a una empresa familiar.', url: '#' },
-  { titulo: 'Planes de negocio de emprendedores (ejemplo)',           periodo: 'May–Ago 2026', descripcion: 'Proyectos finales de posgrado con viabilidad financiera y estrategia de mercado.', url: '#' },
-  { titulo: 'Consultoría en gestión de inventarios (ejemplo)',        periodo: 'Ene–Abr 2026', descripcion: 'Caso real de consultoría trabajado en clase como estudio de caso.', url: '#' }
+  { titulo: 'Proyectos de licenciatura',       periodo: 'Licenciatura', descripcion: 'Diagnósticos organizacionales, propuestas de mejora y análisis de casos desarrollados por alumnos.', url: '' },
+  { titulo: 'Proyectos de posgrado',           periodo: 'Posgrado',     descripcion: 'Planes de negocio, planeación estratégica y proyectos de investigación aplicada.', url: '' },
+  { titulo: 'Consultoría y casos reales',      periodo: 'Consultoría',  descripcion: 'Experiencias de consultoría empresarial trabajadas en clase como estudios de caso.', url: '' }
 ];
 
 /* ---------- VIDEOS Y ENLACES ----------
-   tipo: "Video" | "Sitio" | "Revista"                */
+   tipo: "Video" | "Sitio" | "Revista"
+   Los enlaces vacíos no se muestran.                       */
 const ENLACES = [
-  { titulo: 'Clase grabada: el proceso administrativo (ejemplo)', tipo: 'Video',   fuente: 'YouTube', url: '#' },
-  { titulo: 'Indicadores económicos de México',                   tipo: 'Sitio',   fuente: 'INEGI',   url: 'https://www.inegi.org.mx/' },
-  { titulo: 'Revistas académicas de acceso abierto',              tipo: 'Revista', fuente: 'Redalyc', url: 'https://www.redalyc.org/' },
-  { titulo: 'Artículos científicos en español',                   tipo: 'Revista', fuente: 'SciELO', url: 'https://scielo.org/es/' }
+  { titulo: 'Clases grabadas',                       tipo: 'Video',   fuente: 'YouTube', url: '' },
+  { titulo: 'Indicadores económicos de México',      tipo: 'Sitio',   fuente: 'INEGI',   url: 'https://www.inegi.org.mx/' },
+  { titulo: 'Revistas académicas de acceso abierto', tipo: 'Revista', fuente: 'Redalyc', url: 'https://www.redalyc.org/' },
+  { titulo: 'Artículos científicos en español',      tipo: 'Revista', fuente: 'SciELO',  url: 'https://scielo.org/es/' }
 ];
