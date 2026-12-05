@@ -631,3 +631,60 @@ body.menu-open { overflow: hidden; }
 /* Con el menú abierto, el encabezado se vuelve sólido para que el panel
    no se mezcle con el contenido de abajo (evita el vidrio sobre vidrio). */
 body.menu-open .header { background: var(--navy-950); backdrop-filter: none; -webkit-backdrop-filter: none; }
+
+/* =========================================================
+   DETALLES TÁCTILES (toque de neumorfismo, muy sutil)
+   - Campos "hundidos": sombra interior suave donde se escribe.
+   - Botones "presionados": se hunden un poco al tocarlos.
+   ========================================================= */
+
+/* Campos hundidos */
+.search {
+  box-shadow:
+    inset 0 2px 4px rgba(11, 20, 36, .07),
+    inset 0 1px 1px rgba(11, 20, 36, .05),
+    0 1px 0 rgba(255, 255, 255, .9);
+}
+.search:focus-within {
+  box-shadow:
+    inset 0 2px 4px rgba(11, 20, 36, .06),
+    0 0 0 4px rgba(27, 51, 88, .10);
+}
+.field input, .field select, .field textarea {
+  box-shadow: inset 0 2px 3px rgba(11, 20, 36, .06), inset 0 1px 1px rgba(11, 20, 36, .04);
+}
+.field input:focus, .field select:focus, .field textarea:focus {
+  box-shadow: inset 0 2px 3px rgba(11, 20, 36, .05), 0 0 0 4px rgba(27, 51, 88, .12);
+}
+
+/* Botones presionados */
+.btn, .chip, .file__dl, .copy-btn, .menu-toggle, .quick__item, .subject, .links a {
+  transition-property: background, color, border-color, box-shadow, transform;
+  transition-duration: .18s;
+  transition-timing-function: var(--ease);
+  -webkit-tap-highlight-color: transparent;
+}
+.btn:active, .file__dl:not(.file__dl--soon):active, .copy-btn:active {
+  transform: translateY(1px) scale(.985);
+  box-shadow: inset 0 2px 5px rgba(0, 0, 0, .22);
+}
+.btn--light:active, .btn--outline:active, .more__btn:active, .copy-btn:active {
+  box-shadow: inset 0 2px 5px rgba(11, 20, 36, .14);
+}
+.chip:active {
+  transform: scale(.96);
+  box-shadow: inset 0 2px 4px rgba(11, 20, 36, .14);
+}
+.chip.is-active:active { box-shadow: inset 0 2px 4px rgba(0, 0, 0, .3); }
+.menu-toggle:active { transform: scale(.94); box-shadow: inset 0 2px 5px rgba(0, 0, 0, .35); }
+.quick__item:active {
+  transform: translateY(0) scale(.985);
+  box-shadow: inset 0 2px 6px rgba(11, 20, 36, .10), 0 4px 12px -8px rgba(11, 20, 36, .2);
+}
+.links a:active { transform: scale(.99); box-shadow: inset 0 2px 5px rgba(11, 20, 36, .08); }
+.subject:active .subject__name strong { transform: translateX(2px); }
+.file__dl--soon:active { transform: none; box-shadow: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  .btn:active, .chip:active, .quick__item:active, .links a:active, .menu-toggle:active, .file__dl:active, .copy-btn:active { transform: none; }
+}
