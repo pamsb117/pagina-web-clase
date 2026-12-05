@@ -139,22 +139,18 @@
   renderFiles();
 
   /* =========================================================
-     FORMULARIO con validación y protección básica antibots
+     FORMULARIO: abre la app de correo del visitante con el
+     mensaje ya escrito, dirigido al correo de SITIO.correo
      ========================================================= */
   const form = $('#contactForm');
-  const check = $('#check');
-  const a = 2 + Math.floor(Math.random() * 7);
-  const b = 1 + Math.floor(Math.random() * 8);
-  $('#checkLabel').textContent = `Verificación: ¿cuánto es ${a} + ${b}?`;
-  const startedAt = Date.now();
+  const ok = $('#formOk');
+  const fail = $('#formFail');
+  const correo = (SITIO.correo || '').trim();
 
-  const emailRe = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
   const rules = {
     nombre: (v) => v.trim().length >= 3 || 'Escribe tu nombre.',
-    correo: (v) => emailRe.test(v.trim()) || 'Escribe un correo válido.',
     motivo: (v) => v !== '' || 'Elige un motivo.',
-    mensaje: (v) => v.trim().length >= 10 || 'Escribe un mensaje de al menos 10 caracteres.',
-    check: (v) => Number(v.trim()) === a + b || 'La respuesta no es correcta.'
+    mensaje: (v) => v.trim().length >= 10 || 'Escribe un mensaje de al menos 10 caracteres.'
   };
 
   function show(field, msg) {
@@ -175,21 +171,44 @@
     field.addEventListener('input', () => { if (field.closest('.field').classList.contains('has-error')) validate(field); });
   });
 
+  // Dirección visible por si el visitante no tiene app de correo
+  const mailLink = $('#mailLink');
+  mailLink.textContent = correo;
+  mailLink.href = 'mailto:' + correo;
+
+  $('#copyMail').addEventListener('click', async (e) => {
+    const btn = e.currentTarget;
+    try {
+      await navigator.clipboard.writeText(correo);
+      btn.textContent = 'Copiado ✓';
+    } catch (err) {
+      btn.textContent = 'Mantén presionado el correo para copiarlo';
+    }
+    setTimeout(() => { btn.textContent = 'Copiar'; }, 2500);
+  });
+
   form.addEventListener('submit', (e) => {
     e.preventDefault();
+    ok.hidden = true;
+    fail.hidden = true;
     const invalid = Object.keys(rules).map((n) => form.elements[n]).filter((f) => !validate(f));
     if (invalid.length) { invalid[0].focus(); return; }
 
-    // Señales de bot: llenó el campo trampa o envió en menos de 3 segundos
-    const isBot = form.elements.sitio.value !== '' || Date.now() - startedAt < 3000;
+    if (!correo) {
+      fail.textContent = 'El contacto aún no está disponible. Intenta más tarde.';
+      fail.hidden = false;
+      return;
+    }
 
-    /* EDITAR: conecta aquí el envío real, por ejemplo con Formspree (gratis):
-       fetch('https://formspree.io/f/TU_ID', { method: 'POST', body: new FormData(form), headers: { Accept: 'application/json' } })
-    */
-    if (!isBot) { /* enviar */ }
+    const nombre = form.elements.nombre.value.trim();
+    const motivo = form.elements.motivo.value;
+    const asunto = 'Sitio web: ' + motivo;
+    const cuerpo = form.elements.mensaje.value.trim() + '\n\n— ' + nombre;
 
-    form.reset();
-    $('#formOk').hidden = false;
-    setTimeout(() => { $('#formOk').hidden = true; }, 6000);
+    window.location.href = 'mailto:' + correo +
+      '?subject=' + encodeURIComponent(asunto) +
+      '&body=' + encodeURIComponent(cuerpo);
+
+    ok.hidden = false;
   });
 })();

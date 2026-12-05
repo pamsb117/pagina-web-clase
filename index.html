@@ -11,7 +11,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/styles.css?v=1">
+  <link rel="stylesheet" href="css/styles.css?v=3">
 </head>
 <body>
   <a class="skip-link" href="#contenido">Saltar al contenido</a>
@@ -225,11 +225,6 @@
             <small class="error" aria-live="polite"></small>
           </div>
           <div class="field">
-            <label for="correo">Correo electrónico</label>
-            <input id="correo" name="correo" type="email" autocomplete="email" required>
-            <small class="error" aria-live="polite"></small>
-          </div>
-          <div class="field">
             <label for="motivo">Motivo</label>
             <select id="motivo" name="motivo" required>
               <option value="">Elige una opción</option>
@@ -247,21 +242,14 @@
             <small class="error" aria-live="polite"></small>
           </div>
 
-          <!-- Antibots: campo trampa invisible para personas -->
-          <div class="hp" aria-hidden="true">
-            <label for="sitio">No llenes este campo</label>
-            <input id="sitio" name="sitio" type="text" tabindex="-1" autocomplete="off">
-          </div>
+          <button type="submit" class="btn btn--dark btn--block">Abrir mi correo para enviar</button>
+          <p class="form__hint">Se abrirá tu app de correo con el mensaje listo. Solo pulsa «Enviar».</p>
 
-          <!-- Antibots: pregunta sencilla -->
-          <div class="field">
-            <label for="check" id="checkLabel">Verificación</label>
-            <input id="check" name="check" type="text" inputmode="numeric" required>
-            <small class="error" aria-live="polite"></small>
+          <div class="form__ok" id="formOk" role="status" hidden>
+            <p>¿No se abrió tu correo? Escribe directamente a:</p>
+            <p class="mail-copy"><a id="mailLink" href="#"></a> <button type="button" class="copy-btn" id="copyMail">Copiar</button></p>
           </div>
-
-          <button type="submit" class="btn btn--dark btn--block">Enviar mensaje</button>
-          <p class="form__ok" id="formOk" role="status" hidden>Gracias, tu mensaje fue enviado.</p>
+          <p class="form__fail" id="formFail" role="alert" hidden></p>
         </form>
       </div>
     </section>
@@ -277,7 +265,7 @@
   </footer>
 
   <!-- Primero los datos (lo que se edita cada 4 meses), luego la lógica -->
-  <script src="js/datos.js?v=1"></script>
-  <script src="js/main.js?v=1"></script>
+  <script src="js/datos.js?v=3"></script>
+  <script src="js/main.js?v=3"></script>
 </body>
 </html>

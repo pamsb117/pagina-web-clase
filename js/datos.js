@@ -9,7 +9,11 @@
 
 const SITIO = {
   // EDITAR: periodo de la última actualización
-  actualizado: 'Diciembre 2026'
+  actualizado: 'Diciembre 2026',
+
+  // EDITAR: correo del profe. El formulario de contacto abre la app de correo
+  // del visitante con el mensaje listo para enviarlo a esta dirección.
+  correo: 'winnieomar@gmail.com'
 };
 
 /* ---------- MATERIAS ----------

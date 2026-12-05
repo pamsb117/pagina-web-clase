@@ -32,11 +32,13 @@ No conviene subir los libros a este repositorio, porque GitHub limita el tamaño
 
 Copia el enlace directo de cada archivo en el campo `url` de `js/datos.js`.
 
-## Protección antibots
+## Formulario de contacto
 
-- El formulario tiene un campo trampa invisible, una suma de verificación y bloquea envíos hechos en menos de 3 segundos.
-- La lista de descargas se genera con JavaScript, lo que frena a los bots más simples.
-- Para una protección más fuerte (captcha real), conecta el formulario a Formspree o usa Cloudflare Turnstile. Ambos son gratuitos.
+El formulario no usa ningún servicio externo: al pulsar «Abrir mi correo para enviar» se abre la app de correo del visitante (Gmail, Outlook, Mail de iPhone…) con el asunto y el mensaje ya escritos. El visitante solo pulsa «Enviar» y el mensaje llega al correo del profe.
+
+Para activarlo, escribe el correo del profe en `js/datos.js`, en `correo: '...'`.
+
+Si el visitante no tiene una app de correo configurada (pasa a veces en computadoras), la página le muestra la dirección y un botón para copiarla.
 
 ## Probar en local
 
