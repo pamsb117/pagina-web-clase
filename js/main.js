@@ -40,17 +40,46 @@
   /* ---------- Menú en celular ---------- */
   const toggle = $('#menuToggle');
   const nav = $('#nav');
-  const setMenu = (open) => {
+  const navLinks = $$('a', nav);
+  const menuAbierto = () => nav.classList.contains('is-open');
+  const setMenu = (open, { devolverFoco = false } = {}) => {
     nav.classList.toggle('is-open', open);
     document.body.classList.toggle('menu-open', open);
     toggle.setAttribute('aria-expanded', String(open));
     toggle.setAttribute('aria-label', open ? 'Cerrar menú' : 'Abrir menú');
+    // Al abrir, el foco pasa al primer enlace; al cerrar con teclado, vuelve al botón
+    if (open) setTimeout(() => navLinks[0].focus({ preventScroll: true }), 60);
+    else if (devolverFoco) toggle.focus();
   };
   // Si se agranda la pantalla con el menú abierto, se cierra
-  window.addEventListener('resize', () => { if (window.innerWidth >= 1024) setMenu(false); });
-  toggle.addEventListener('click', () => setMenu(!nav.classList.contains('is-open')));
-  $$('a', nav).forEach((a) => a.addEventListener('click', () => setMenu(false)));
-  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') setMenu(false); });
+  window.addEventListener('resize', () => { if (window.innerWidth >= 1024 && menuAbierto()) setMenu(false); });
+  toggle.addEventListener('click', () => setMenu(!menuAbierto(), { devolverFoco: true }));
+  navLinks.forEach((a) => a.addEventListener('click', () => { if (menuAbierto()) setMenu(false); }));
+  document.addEventListener('keydown', (e) => {
+    if (!menuAbierto()) return;
+    if (e.key === 'Escape') { setMenu(false, { devolverFoco: true }); return; }
+    // Mantiene el tabulador dentro del menú mientras está abierto
+    if (e.key === 'Tab') {
+      const orden = [...navLinks, toggle];
+      const i = orden.indexOf(document.activeElement);
+      if (e.shiftKey && (i <= 0)) { e.preventDefault(); orden[orden.length - 1].focus(); }
+      else if (!e.shiftKey && (i === orden.length - 1 || i === -1)) { e.preventDefault(); orden[0].focus(); }
+    }
+  });
+
+  /* ---------- Sección activa en el menú ---------- */
+  if ('IntersectionObserver' in window) {
+    const porId = {};
+    navLinks.forEach((a) => { porId[a.getAttribute('href').slice(1)] = a; });
+    const marcar = (id) => navLinks.forEach((a) => {
+      if (a === porId[id]) a.setAttribute('aria-current', 'true');
+      else a.removeAttribute('aria-current');
+    });
+    const spy = new IntersectionObserver((entries) => {
+      entries.forEach((e) => { if (e.isIntersecting) marcar(e.target.id); });
+    }, { rootMargin: '-45% 0px -50% 0px' });
+    ['inicio', ...Object.keys(porId)].forEach((id) => { const el = document.getElementById(id); if (el) spy.observe(el); });
+  }
 
   /* =========================================================
      BIBLIOTECA: búsqueda + filtro por tipo + filtro por materia
@@ -109,6 +138,9 @@
     }).join('');
 
     empty.hidden = total > 0;
+    if (!total) mensajeVacio();
+    count.hidden = total === 0;
+    actualizarURL();
 
     // Botón para desplegar / contraer
     moreWrap.hidden = total <= lim;
@@ -121,10 +153,66 @@
     let txt = `Mostrando <strong>${visibles.length}</strong> de ${total} ${total === 1 ? 'recurso' : 'recursos'}`;
     if (state.materia && materiaPorId[state.materia]) {
       txt += ` de <strong>${esc(materiaPorId[state.materia].nombre)}</strong> · <button type="button" id="clearMateria">Ver todas las materias</button>`;
+      txt += ` · <button type="button" class="share" id="shareMateria">${icon('compartir')}<span>Compartir</span></button>`;
     }
     count.innerHTML = txt;
     const clear = $('#clearMateria');
     if (clear) clear.addEventListener('click', () => { state.materia = null; renderFiles(); });
+    const share = $('#shareMateria');
+    if (share) share.addEventListener('click', compartir);
+  }
+
+  /* Mensaje cuando no hay resultados: explica qué filtro lo provoca
+     y ofrece buscar en todo el material */
+  const emptyMsg = $('#emptyMsg');
+  const emptyReset = $('#emptyReset');
+  const PLURAL = { libro: 'libros', presentacion: 'presentaciones', curso: 'cursos', taller: 'talleres' };
+  function mensajeVacio() {
+    const texto = state.texto.trim();
+    const filtros = state.tipo !== 'todos' || Boolean(state.materia);
+    const materia = state.materia && materiaPorId[state.materia] ? materiaPorId[state.materia].nombre : '';
+    // «presentaciones de Finanzas», «presentaciones», «material de Finanzas»
+    const que = (state.tipo !== 'todos' ? PLURAL[state.tipo] : 'material') + (materia ? ' de ' + materia : '');
+    let msg;
+    if (texto && filtros) msg = `No encontramos «${texto}» en ${que}.`;
+    else if (texto) msg = `No encontramos material con «${texto}». Prueba con otra palabra.`;
+    else msg = `Aún no hay ${que}.`;
+    emptyMsg.textContent = msg;
+    emptyReset.hidden = !filtros;
+  }
+  emptyReset.addEventListener('click', () => {
+    state.materia = null;
+    setTipo('todos');
+  });
+
+  /* ---------- Enlace directo a un filtro: ?materia=finanzas&tipo=libro ---------- */
+  function actualizarURL() {
+    if (!window.history.replaceState) return;
+    const params = new URLSearchParams();
+    if (state.materia) params.set('materia', state.materia);
+    if (state.tipo !== 'todos') params.set('tipo', state.tipo);
+    const qs = params.toString();
+    const nueva = window.location.pathname + (qs ? '?' + qs : '') + window.location.hash;
+    if (nueva !== window.location.pathname + window.location.search + window.location.hash) {
+      try { window.history.replaceState(null, '', nueva); } catch (err) { /* file:// en algunos navegadores */ }
+    }
+  }
+
+  async function compartir(e) {
+    const btn = e.currentTarget;
+    const label = btn.querySelector('span');
+    const m = materiaPorId[state.materia];
+    const url = window.location.href.split('#')[0] + '#biblioteca';
+    const datos = { title: `Material de ${m ? m.nombre : 'la biblioteca'}`, text: `Material de ${m ? m.nombre : 'clase'} · Omar Hernández`, url };
+    try {
+      if (navigator.share) { await navigator.share(datos); return; }
+      await navigator.clipboard.writeText(url);
+      label.textContent = 'Enlace copiado ✓';
+    } catch (err) {
+      if (err && err.name === 'AbortError') return;
+      label.textContent = 'No se pudo copiar';
+    }
+    setTimeout(() => { label.textContent = 'Compartir'; }, 2500);
   }
 
   moreBtn.addEventListener('click', () => {
@@ -230,14 +318,29 @@
       </a>
     </li>`).join('');
 
-  renderFiles();
+  /* ---------- Aviso: material en camino ---------- */
+  $('#status').hidden = ARCHIVOS.some((f) => (f.url || '').trim());
+
+  // Si la página se abrió con ?materia=… o ?tipo=…, se aplica el filtro
+  const inicial = new URLSearchParams(window.location.search);
+  const materiaInicial = inicial.get('materia');
+  const tipoInicial = inicial.get('tipo');
+  if (materiaInicial && materiaPorId[materiaInicial]) state.materia = materiaInicial;
+  if (tipoInicial && TIPOS[tipoInicial]) setTipo(tipoInicial);
+  else renderFiles();
+  if (state.materia || state.tipo !== 'todos') {
+    window.addEventListener('load', () => $('#biblioteca').scrollIntoView());
+  }
 
   /* ---------- Buscador fijo: línea inferior cuando queda pegado ---------- */
   const finder = $('#finder');
   const header = $('#header');
+  const toTop = $('#toTop');
+  toTop.hidden = false;
   const onScroll = () => {
     const h = header.offsetHeight;
     finder.classList.toggle('is-stuck', finder.getBoundingClientRect().top <= h + 1 && $('#biblioteca').getBoundingClientRect().bottom > h + 120);
+    toTop.classList.toggle('is-visible', window.scrollY > window.innerHeight * 1.2);
   };
   window.addEventListener('scroll', onScroll, { passive: true });
   onScroll();
@@ -289,11 +392,13 @@
   });
 
   // Dirección visible por si el visitante no tiene app de correo
-  const mailLink = $('#mailLink');
-  mailLink.textContent = correo;
-  mailLink.href = 'mailto:' + correo;
+  [$('#mailLink'), $('.mail-direct')].forEach((a) => {
+    a.textContent = correo;
+    a.href = 'mailto:' + correo;
+  });
+  if (!correo) $('.contact__mail').hidden = true;
 
-  $('#copyMail').addEventListener('click', async (e) => {
+  $$('[data-copy]').forEach((b) => b.addEventListener('click', async (e) => {
     const btn = e.currentTarget;
     try {
       await navigator.clipboard.writeText(correo);
@@ -302,7 +407,7 @@
       btn.textContent = 'Mantén presionado el correo para copiarlo';
     }
     setTimeout(() => { btn.textContent = 'Copiar'; }, 2500);
-  });
+  }));
 
   form.addEventListener('submit', (e) => {
     e.preventDefault();

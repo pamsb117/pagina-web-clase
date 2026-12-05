@@ -9,7 +9,8 @@ index.html     → estructura de la página
 css/styles.css → diseño
 js/datos.js    → ⭐ materias, archivos, proyectos y enlaces (lo único que se edita)
 js/main.js     → buscador, filtros, menú y formulario
-img/           → foto del profe
+img/           → foto del profe, ícono y vista previa para compartir
+site.webmanifest → nombre e ícono al agregar el sitio a la pantalla de inicio
 ```
 
 ## Actualizar el material cada 4 meses
@@ -31,6 +32,21 @@ Está en la carpeta `img/` en dos tamaños, cada uno en JPG y WebP (formato más
 - `omar-hernandez-avatar.jpg` / `.webp`: retrato circular de la portada en celular.
 
 Para cambiarla, reemplaza esos archivos por otros con el mismo nombre (retrato vertical de unos 900 px de ancho y avatar cuadrado de 320 px).
+
+## Ícono y vista previa al compartir
+
+- `favicon-32.png`, `apple-touch-icon.png`, `icono-192.png` e `icono-512.png`: el ícono «OH» de la pestaña y de la pantalla de inicio del celular.
+- `compartir.jpg` (1200 × 630): la imagen que aparece al mandar el enlace por WhatsApp, Facebook, LinkedIn o X.
+
+## Enlaces directos a una materia
+
+Al elegir una materia o un tipo, la dirección cambia, por ejemplo:
+
+`https://pamsb117.github.io/pagina-web-clase/?materia=finanzas&tipo=libro`
+
+Ese enlace abre la biblioteca ya filtrada; se puede mandar al grupo con el botón «Compartir». Los nombres válidos de `materia` son los `id` de `MATERIAS` en `js/datos.js`; los de `tipo` son `libro`, `presentacion`, `curso` y `taller`.
+
+Mientras ningún archivo tenga enlace, arriba de la biblioteca aparece el aviso «Estamos subiendo el material de este cuatrimestre». Se oculta solo en cuanto se pega el primer enlace.
 
 ## Conectar los archivos con Google Drive
 

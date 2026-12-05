@@ -9,10 +9,29 @@
   <!-- Pide a los buscadores no guardar copias del sitio -->
   <meta name="robots" content="noarchive">
 
+  <!-- Vista previa al compartir el enlace (WhatsApp, Facebook, LinkedIn, X…) -->
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="es_MX">
+  <meta property="og:site_name" content="Omar Agustín Hernández González">
+  <meta property="og:title" content="Omar Agustín Hernández González · Material académico">
+  <meta property="og:description" content="Libros, presentaciones, cursos y talleres de administración y gestión empresarial, de libre acceso.">
+  <meta property="og:url" content="https://pamsb117.github.io/pagina-web-clase/">
+  <meta property="og:image" content="https://pamsb117.github.io/pagina-web-clase/img/compartir.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Omar Agustín Hernández González, profesor de administración y gestión empresarial">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <!-- Ícono de la pestaña y de la pantalla de inicio del celular -->
+  <link rel="icon" type="image/png" sizes="32x32" href="img/favicon-32.png">
+  <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+  <link rel="manifest" href="site.webmanifest">
+  <meta name="apple-mobile-web-app-title" content="Omar Hernández">
+
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/styles.css?v=11">
+  <link rel="stylesheet" href="css/styles.css?v=12">
   <script>document.documentElement.classList.add('js');</script>
 </head>
 <body>
@@ -37,6 +56,7 @@
       <symbol id="i-buscar" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></symbol>
       <symbol id="i-correo" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 6.5 8.5 6.5 8.5-6.5"/></symbol>
       <symbol id="i-reloj" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+      <symbol id="i-compartir" viewBox="0 0 24 24"><path d="M12 15V3.5M8 7.5l4-4 4 4M6.5 11H5.5A1.5 1.5 0 0 0 4 12.5v7A1.5 1.5 0 0 0 5.5 21h13a1.5 1.5 0 0 0 1.5-1.5v-7a1.5 1.5 0 0 0-1.5-1.5h-1"/></symbol>
       <symbol id="i-escudo" viewBox="0 0 24 24"><path d="M12 3 4.5 6v5.5c0 4.6 3.2 8.3 7.5 9.5 4.3-1.2 7.5-4.9 7.5-9.5V6L12 3Z"/><path d="m9 12 2.2 2.2L15.5 10"/></symbol>
     </defs>
   </svg>
@@ -166,6 +186,12 @@
           </div>
         </header>
 
+        <div class="status reveal" id="status" role="status" hidden>
+          <svg class="ico" aria-hidden="true"><use href="#i-reloj"/></svg>
+          <p><strong>Estamos subiendo el material de este cuatrimestre.</strong>
+          Los botones dirán «Descargar» en cuanto cada archivo esté listo. ¿Necesitas algo ya? <a href="#contacto">Escríbeme</a>.</p>
+        </div>
+
         <div class="finder" id="finder">
           <label class="search">
             <span class="sr-only">Buscar material</span>
@@ -191,18 +217,21 @@
             <svg class="ico more__ico" aria-hidden="true"><use href="#i-chevron"/></svg>
           </button>
         </div>
-        <p class="empty" id="empty" hidden>No encontramos material con esa búsqueda. Prueba con otra palabra.</p>
+        <div class="empty" id="empty" hidden>
+          <p id="emptyMsg">No encontramos material con esa búsqueda. Prueba con otra palabra.</p>
+          <button type="button" class="btn btn--outline" id="emptyReset" hidden>Buscar en todo el material</button>
+        </div>
 
         <a class="btn btn--outline btn--block drive-all" id="driveAll" href="#" target="_blank" rel="noopener noreferrer" hidden>
           <svg class="ico" aria-hidden="true"><use href="#i-carpeta"/></svg>
           Ver toda la biblioteca en Google Drive
         </a>
 
-        <aside class="note">
+        <div class="note" role="note">
           <svg class="ico" aria-hidden="true"><use href="#i-escudo"/></svg>
           <p>Los libros y documentos son una recopilación de material que también se encuentra disponible
           públicamente en internet. Consulta el <a href="#aviso">aviso de derechos de autor</a>.</p>
-        </aside>
+        </div>
       </div>
     </section>
 
@@ -349,6 +378,10 @@
             <li><svg class="ico" aria-hidden="true"><use href="#i-correo"/></svg>Se abre tu app de correo con el mensaje listo.</li>
             <li><svg class="ico" aria-hidden="true"><use href="#i-reloj"/></svg>El material se actualiza cada cuatro meses.</li>
           </ul>
+          <div class="contact__mail">
+            <span>¿Prefieres escribir directo?</span>
+            <p><a class="mail-direct" href="#"></a> <button type="button" class="copy-btn copy-btn--dark" data-copy>Copiar</button></p>
+          </div>
         </div>
 
         <form class="form reveal" id="contactForm" novalidate>
@@ -383,7 +416,7 @@
 
           <div class="form__ok" id="formOk" role="status" hidden>
             <p>¿No se abrió tu correo? Escribe directamente a:</p>
-            <p class="mail-copy"><a id="mailLink" href="#"></a> <button type="button" class="copy-btn" id="copyMail">Copiar</button></p>
+            <p class="mail-copy"><a id="mailLink" href="#"></a> <button type="button" class="copy-btn" data-copy>Copiar</button></p>
           </div>
           <p class="form__fail" id="formFail" role="alert" hidden></p>
         </form>
@@ -416,10 +449,15 @@
         <a href="#inicio" class="footer__top-link">Volver arriba ↑</a>
       </div>
     </div>
+
+    <!-- Botón flotante para volver arriba (aparece al bajar) -->
+    <a href="#inicio" class="to-top" id="toTop" aria-label="Volver arriba" hidden>
+      <svg class="ico" aria-hidden="true"><use href="#i-chevron"/></svg>
+    </a>
   </footer>
 
   <!-- Primero los datos (lo que se edita cada 4 meses), luego la lógica -->
   <script src="js/datos.js?v=5"></script>
-  <script src="js/main.js?v=8"></script>
+  <script src="js/main.js?v=9"></script>
 </body>
 </html>
