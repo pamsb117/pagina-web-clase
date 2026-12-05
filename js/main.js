@@ -29,6 +29,8 @@
   const esCarpeta = (url) => /\/folders\//.test(url || '');
 
   const TIPOS = { libro: 'Libro', presentacion: 'Presentación', curso: 'Curso', taller: 'Taller' };
+  const icon = (name, cls = 'ico') => `<svg class="${cls}" aria-hidden="true"><use href="#i-${name}"/></svg>`;
+  const ICONO_ENLACE = { Video: 'video', Sitio: 'sitio', Revista: 'revista' };
   const materiaPorId = Object.fromEntries(MATERIAS.map((m) => [m.id, m]));
 
   /* ---------- Pie ---------- */
@@ -40,8 +42,12 @@
   const nav = $('#nav');
   const setMenu = (open) => {
     nav.classList.toggle('is-open', open);
+    document.body.classList.toggle('menu-open', open);
     toggle.setAttribute('aria-expanded', String(open));
+    toggle.setAttribute('aria-label', open ? 'Cerrar menú' : 'Abrir menú');
   };
+  // Si se agranda la pantalla con el menú abierto, se cierra
+  window.addEventListener('resize', () => { if (window.innerWidth >= 1024) setMenu(false); });
   toggle.addEventListener('click', () => setMenu(!nav.classList.contains('is-open')));
   $$('a', nav).forEach((a) => a.addEventListener('click', () => setMenu(false)));
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape') setMenu(false); });
@@ -70,19 +76,27 @@
 
     list.innerHTML = items.map((f) => {
       const materia = materiaPorId[f.materia];
+      const carpeta = esCarpeta(f.url);
       return `
         <li class="file">
-          <span class="file__badge">${esc(f.formato)}</span>
-          <span class="file__title">${esc(f.titulo)}</span>
-          <span class="file__meta">${esc(TIPOS[f.tipo] || '')}${materia ? ' · ' + esc(materia.nombre) : ''}${f.peso ? ' · ' + esc(f.peso) : ''}</span>
-          ${f.url
-            ? `<a class="file__dl" href="${esc(enlace(f.url))}" target="_blank" rel="noopener noreferrer">${esCarpeta(f.url) ? 'Abrir carpeta <span aria-hidden="true">↗</span>' : 'Descargar <span aria-hidden="true">↓</span>'}</a>`
-            : '<span class="file__dl file__dl--soon">Próximamente</span>'}
+          <div class="file__head">
+            <span class="file__icon">${icon(carpeta ? 'carpeta' : f.tipo, 'ico ico--lg')}</span>
+            <div class="file__body">
+              <span class="file__kicker">${esc(TIPOS[f.tipo] || '')}${materia ? ' · ' + esc(materia.nombre) : ''}</span>
+              <span class="file__title">${esc(f.titulo)}</span>
+            </div>
+          </div>
+          <div class="file__foot">
+            <span class="file__format">${esc(f.formato)}${f.peso ? ' · ' + esc(f.peso) : ''}</span>
+            ${f.url
+              ? `<a class="file__dl" href="${esc(enlace(f.url))}" target="_blank" rel="noopener noreferrer">${carpeta ? 'Abrir carpeta' + icon('externo') : 'Descargar' + icon('descarga')}</a>`
+              : '<span class="file__dl file__dl--soon">Próximamente</span>'}
+          </div>
         </li>`;
     }).join('');
 
     empty.hidden = items.length > 0;
-    let txt = `Mostrando ${items.length} de ${ARCHIVOS.length} recursos`;
+    let txt = `Mostrando <strong>${items.length}</strong> de ${ARCHIVOS.length} recursos`;
     if (state.materia && materiaPorId[state.materia]) {
       txt += ` de <strong>${esc(materiaPorId[state.materia].nombre)}</strong> · <button type="button" id="clearMateria">Ver todas las materias</button>`;
     }
@@ -123,17 +137,24 @@
   }
 
   /* ---------- Materias ---------- */
-  $('#subjects').innerHTML = MATERIAS.map((m) => {
+  $('#subjects').innerHTML = MATERIAS.map((m, i) => {
     const n = ARCHIVOS.filter((f) => f.materia === m.id).length;
     return `
       <li class="subject-item">
         <button class="subject" type="button" data-materia="${esc(m.id)}">
-          <span><strong>${esc(m.nombre)}</strong><small>${esc(m.nivel)}</small></span>
-          <span class="subject__n">${n} ${n === 1 ? 'recurso' : 'recursos'} →</span>
+          <span class="subject__num">${String(i + 1).padStart(2, '0')}</span>
+          <span class="subject__name"><strong>${esc(m.nombre)}</strong><small>${esc(m.nivel)}</small></span>
+          <span class="subject__n">${n} ${n === 1 ? 'recurso' : 'recursos'}${icon('flecha')}</span>
         </button>
-        ${m.drive ? `<a class="subject__drive" href="${esc(m.drive)}" target="_blank" rel="noopener noreferrer">Abrir carpeta en Drive ↗</a>` : ''}
+        ${m.drive ? `<a class="subject__drive" href="${esc(m.drive)}" target="_blank" rel="noopener noreferrer">${icon('carpeta')}Abrir carpeta en Drive</a>` : ''}
       </li>`;
   }).join('');
+
+  /* ---------- Conteo en los accesos rápidos ---------- */
+  $$('[data-count]').forEach((el) => {
+    const n = ARCHIVOS.filter((f) => f.tipo === el.dataset.count).length;
+    el.textContent = `${n} ${n === 1 ? 'recurso' : 'recursos'}`;
+  });
 
   $$('.subject').forEach((b) => b.addEventListener('click', () => {
     state.materia = b.dataset.materia;
@@ -144,25 +165,51 @@
   }));
 
   /* ---------- Proyectos ---------- */
-  $('#projects').innerHTML = PROYECTOS.map((p) => `
-    <article class="project">
-      <span class="project__period">${esc(p.periodo)}</span>
+  $('#projects').innerHTML = PROYECTOS.map((p, i) => `
+    <article class="project reveal">
+      <div class="project__top">
+        <span class="project__num">${String(i + 1).padStart(2, '0')}</span>
+        <span class="project__tag">${esc(p.periodo)}</span>
+      </div>
       <h3>${esc(p.titulo)}</h3>
       <p>${esc(p.descripcion)}</p>
-      ${p.url ? `<a href="${esc(enlace(p.url))}" target="_blank" rel="noopener noreferrer">Ver proyectos →</a>` : '<span class="project__soon">Próximamente</span>'}
+      ${p.url ? `<a class="project__link" href="${esc(enlace(p.url))}" target="_blank" rel="noopener noreferrer">Ver proyectos${icon('flecha')}</a>` : '<span class="project__soon">Próximamente</span>'}
     </article>`).join('');
 
   /* ---------- Videos y enlaces ---------- */
   $('#links').innerHTML = ENLACES.filter((l) => l.url).map((l) => `
     <li>
       <a href="${esc(l.url)}" target="_blank" rel="noopener noreferrer">
-        <span class="links__type">${esc(l.tipo)}</span>
-        <span class="links__text"><strong>${esc(l.titulo)}</strong><small>${esc(l.fuente)}</small></span>
-        <span aria-hidden="true">↗</span>
+        <span class="links__icon">${icon(ICONO_ENLACE[l.tipo] || 'sitio')}</span>
+        <span class="links__text"><strong>${esc(l.titulo)}</strong><small>${esc(l.tipo)} · ${esc(l.fuente)}</small></span>
+        <span class="links__go">${icon('externo')}</span>
       </a>
     </li>`).join('');
 
   renderFiles();
+
+  /* ---------- Buscador fijo: línea inferior cuando queda pegado ---------- */
+  const finder = $('#finder');
+  const header = $('#header');
+  const onScroll = () => {
+    const h = header.offsetHeight;
+    finder.classList.toggle('is-stuck', finder.getBoundingClientRect().top <= h + 1 && $('#biblioteca').getBoundingClientRect().bottom > h + 120);
+  };
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+
+  /* ---------- Aparición suave al hacer scroll ---------- */
+  const reveals = $$('.reveal');
+  if ('IntersectionObserver' in window) {
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((e) => {
+        if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); }
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+    reveals.forEach((el) => io.observe(el));
+  } else {
+    reveals.forEach((el) => el.classList.add('is-in'));
+  }
 
   /* =========================================================
      FORMULARIO: abre la app de correo del visitante con el
