@@ -43,21 +43,23 @@ const MATERIAS = [
    tipo: "libro" | "presentacion" | "curso" | "taller"
    materia: el id de la materia (de la lista de arriba)
    formato: PDF, PPT, DOC, ZIP, CARPETA...
+   peso: tamaño del archivo, p. ej. '12 MB'. Se muestra junto al formato
+         para que quien usa datos del celular sepa cuánto va a descargar.
    url: enlace de Google Drive (archivo o carpeta). Vacío = «En preparación»
    titulo: no hace falta repetir la materia; aparece agrupado debajo de ella.  */
 const ARCHIVOS = [
-  { titulo: 'Lecturas y libros',                          tipo: 'libro',        materia: 'admin',      formato: 'PDF', url: '' },
-  { titulo: 'Presentaciones',                             tipo: 'presentacion', materia: 'admin',      formato: 'PPT', url: '' },
-  { titulo: 'Lecturas y libros',                          tipo: 'libro',        materia: 'gestion',    formato: 'PDF', url: '' },
-  { titulo: 'Presentaciones',                             tipo: 'presentacion', materia: 'gestion',    formato: 'PPT', url: '' },
-  { titulo: 'Lecturas y libros',                          tipo: 'libro',        materia: 'finanzas',   formato: 'PDF', url: '' },
-  { titulo: 'Presentaciones',                             tipo: 'presentacion', materia: 'finanzas',   formato: 'PPT', url: '' },
-  { titulo: 'Presentaciones',                             tipo: 'presentacion', materia: 'estrategia', formato: 'PPT', url: '' },
-  { titulo: 'Curso completo',                             tipo: 'curso',        materia: 'estrategia', formato: 'ZIP', url: '' },
-  { titulo: 'Lecturas y libros',                          tipo: 'libro',        materia: 'liderazgo',  formato: 'PDF', url: '' },
-  { titulo: 'Taller de liderazgo y trabajo en equipo',    tipo: 'taller',       materia: 'liderazgo',  formato: 'PDF', url: '' },
-  { titulo: 'Taller de plan de negocios',                 tipo: 'taller',       materia: 'emprende',   formato: 'DOC', url: '' },
-  { titulo: 'Curso completo',                             tipo: 'curso',        materia: 'emprende',   formato: 'ZIP', url: '' }
+  { titulo: 'Lecturas y libros',                          tipo: 'libro',        materia: 'admin',      formato: 'PDF', peso: '', url: '' },
+  { titulo: 'Presentaciones',                             tipo: 'presentacion', materia: 'admin',      formato: 'PPT', peso: '', url: '' },
+  { titulo: 'Lecturas y libros',                          tipo: 'libro',        materia: 'gestion',    formato: 'PDF', peso: '', url: '' },
+  { titulo: 'Presentaciones',                             tipo: 'presentacion', materia: 'gestion',    formato: 'PPT', peso: '', url: '' },
+  { titulo: 'Lecturas y libros',                          tipo: 'libro',        materia: 'finanzas',   formato: 'PDF', peso: '', url: '' },
+  { titulo: 'Presentaciones',                             tipo: 'presentacion', materia: 'finanzas',   formato: 'PPT', peso: '', url: '' },
+  { titulo: 'Presentaciones',                             tipo: 'presentacion', materia: 'estrategia', formato: 'PPT', peso: '', url: '' },
+  { titulo: 'Curso completo',                             tipo: 'curso',        materia: 'estrategia', formato: 'ZIP', peso: '', url: '' },
+  { titulo: 'Lecturas y libros',                          tipo: 'libro',        materia: 'liderazgo',  formato: 'PDF', peso: '', url: '' },
+  { titulo: 'Taller de liderazgo y trabajo en equipo',    tipo: 'taller',       materia: 'liderazgo',  formato: 'PDF', peso: '', url: '' },
+  { titulo: 'Taller de plan de negocios',                 tipo: 'taller',       materia: 'emprende',   formato: 'DOC', peso: '', url: '' },
+  { titulo: 'Curso completo',                             tipo: 'curso',        materia: 'emprende',   formato: 'ZIP', peso: '', url: '' }
 ];
 
 /* ---------- PROYECTOS Y TRABAJOS ----------

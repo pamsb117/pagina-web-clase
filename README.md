@@ -10,6 +10,8 @@ css/styles.css → diseño
 js/datos.js    → ⭐ materias, archivos, proyectos y enlaces (lo único que se edita)
 js/main.js     → buscador, filtros, menú y formulario
 img/           → foto del profe, ícono y vista previa para compartir
+fonts/         → tipografías Inter e Instrument Serif (alojadas en el sitio)
+scripts/revisar-enlaces.mjs → revisa que los enlaces funcionen antes de publicar
 site.webmanifest → nombre e ícono al agregar el sitio a la pantalla de inicio
 ```
 
@@ -22,7 +24,11 @@ Todo se hace en `js/datos.js`:
 3. Igual para `MATERIAS`, `PROYECTOS` y `ENLACES`.
 4. Borra las líneas que dicen `(ejemplo)`.
 
-El buscador, los filtros y el conteo por materia se actualizan solos.
+El buscador, los filtros y el conteo por materia se actualizan solos. Cada filtro muestra cuántos recursos tiene; los que no darían ningún resultado se desactivan.
+
+### El peso de cada archivo
+
+Escribe el tamaño del archivo en `peso` (por ejemplo `peso: '12 MB'`). Se muestra junto al formato («Libro · PDF · 12 MB») para que el alumno sepa cuánto va a descargar con los datos de su celular. En Drive, el tamaño aparece en el panel de detalles del archivo (ícono ⓘ). En carpetas se puede dejar vacío.
 
 ## Foto del profe
 
@@ -68,6 +74,24 @@ Se pega el enlace tal como lo da Drive; la página lo convierte sola en descarga
 Notas:
 - La cuenta gratuita de Google tiene 15 GB. Para más de 20 GB, se puede usar Google One o repartir el material en varias cuentas.
 - En archivos de más de 100 MB, Google muestra un aviso de «no se pudo analizar en busca de virus» antes de descargar. Es normal.
+
+## Revisar los enlaces antes de publicar
+
+El script `scripts/revisar-enlaces.mjs` abre cada enlace de `js/datos.js` y avisa si:
+
+- un archivo o carpeta de Drive **pide iniciar sesión** (no está compartido con «Cualquier persona con el enlace»),
+- un enlace **ya no existe** (se borró o se movió),
+- un recurso usa una materia o un tipo que no existe, o tiene enlace pero le falta el peso.
+
+Se ejecuta solo en GitHub (pestaña **Actions** → «Revisar enlaces») cada vez que cambia `js/datos.js` y además cada lunes, por si algún archivo dejó de estar compartido. Si encuentra un problema, la ejecución sale en rojo y GitHub manda un correo al dueño del repositorio.
+
+Para correrlo en la computadora (necesita [Node.js](https://nodejs.org) 18 o superior):
+
+```bash
+node scripts/revisar-enlaces.mjs
+```
+
+Algunos sitios externos (como INEGI) bloquean las revisiones automáticas; esos solo aparecen como «aviso» y conviene abrirlos a mano.
 
 ## Periodo de actualización
 
