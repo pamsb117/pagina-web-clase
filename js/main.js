@@ -181,6 +181,7 @@
     return `
       <li class="group${listos ? '' : ' group--soon'}${nueva ? ' group--new' : ''}">
         <header class="group__head">
+          <span class="group__qr" data-qr="${esc(m.id)}" aria-hidden="true"></span>
           <h3 class="group__name">${esc(m.nombre)}</h3>
           <p class="group__meta">${meta}</p>
         </header>
@@ -480,6 +481,7 @@
     expandidoAntes = state.expandido;
     state.expandido = true;
     renderFiles({ keep: true });
+    qrParaImprimir();
   });
   window.addEventListener('afterprint', () => {
     document.body.classList.remove('print-lista');
@@ -487,12 +489,80 @@
     avisosCerrados = [];
     if (expandidoAntes !== null) { state.expandido = expandidoAntes; expandidoAntes = null; renderFiles({ keep: true }); }
   });
+  $('#libActions').hidden = false;
   if (typeof window.print === 'function') {
-    $('#libActions').hidden = false;
-    $('#printBtn').addEventListener('click', () => {
+    $('#printBtn').hidden = false;
+    $('#printBtn').addEventListener('click', async () => {
+      await cargarQR().catch(() => {}); // si no hay conexión, se imprime sin códigos QR
       document.body.classList.add('print-lista');
       window.print();
     });
+  }
+
+  /* ---------- Códigos QR para la clase ----------
+     Se proyectan desde el botón «Código QR para la clase» y salen en la hoja
+     impresa (uno general y uno por materia). Siempre llevan al sitio publicado.
+     La librería (7 KB) solo se descarga al usarla; en computadora, también
+     cuando el navegador está libre, para que Ctrl + P ya los incluya. */
+  const urlPublica = (($('meta[property="og:url"]') || {}).content || (location.origin + location.pathname)).replace(/[?#].*$/, '');
+  const urlDe = (materia) => urlPublica + (materia ? `?materia=${encodeURIComponent(materia)}` : '');
+  let promesaQR = null;
+  function cargarQR() {
+    if (window.qrcode) return Promise.resolve(window.qrcode);
+    if (!promesaQR) {
+      promesaQR = new Promise((ok, mal) => {
+        const s = document.createElement('script');
+        s.src = 'js/vendor/qrcode.min.js?v=1';
+        s.onload = () => (window.qrcode ? ok(window.qrcode) : mal(new Error('qr')));
+        s.onerror = () => { promesaQR = null; s.remove(); mal(new Error('qr')); };
+        document.head.appendChild(s);
+      });
+    }
+    return promesaQR;
+  }
+  function svgQR(url) {
+    const qr = window.qrcode(0, 'M');
+    qr.addData(url);
+    qr.make();
+    return qr.createSvgTag({ cellSize: 4, margin: 16, scalable: true });
+  }
+  function qrParaImprimir() {
+    if (!window.qrcode) return;
+    $('#printQr').innerHTML = svgQR(urlDe(state.materia)) + '<p>Escanea para abrir</p>';
+    $$('.group__qr[data-qr]').forEach((el) => { el.innerHTML = svgQR(urlDe(el.dataset.qr)); });
+  }
+  if (window.matchMedia('(hover: hover) and (min-width: 1024px)').matches) {
+    const ocioso = window.requestIdleCallback || ((fn) => setTimeout(fn, 3000));
+    window.addEventListener('load', () => ocioso(() => cargarQR().catch(() => {}), { timeout: 6000 }));
+  }
+
+  const qrDialog = $('#qrDialog');
+  if (qrDialog && typeof qrDialog.showModal === 'function') {
+    const qrBtn = $('#qrBtn');
+    const qrCode = $('#qrCode');
+    qrBtn.hidden = false;
+    qrBtn.addEventListener('click', async () => {
+      const m = materiaPorId[state.materia];
+      const url = urlDe(state.materia);
+      $('#qrTitle').textContent = m ? `Escanea para abrir ${m.nombre}` : 'Escanea para abrir la biblioteca';
+      $('#qrUrl').textContent = url.replace(/^https?:\/\//, '');
+      $('#qrHint').textContent = m
+        ? 'Lleva directo a esta materia en la biblioteca.'
+        : 'Consejo: elige una materia en la biblioteca y el código llevará directo a ella.';
+      qrCode.setAttribute('aria-label', `Código QR que abre ${url}`);
+      qrCode.innerHTML = '';
+      qrCode.classList.add('is-loading');
+      qrDialog.showModal();
+      try {
+        await cargarQR();
+        qrCode.innerHTML = svgQR(url);
+      } catch (err) {
+        qrCode.innerHTML = '<p class="qr-dialog__error">No se pudo crear el código. Revisa tu conexión e inténtalo de nuevo.</p>';
+      }
+      qrCode.classList.remove('is-loading');
+    });
+    // Tocar fuera de la ventana también la cierra
+    qrDialog.addEventListener('click', (e) => { if (e.target === qrDialog) qrDialog.close(); });
   }
 
   /* ---------- Aviso: material en camino ---------- */
