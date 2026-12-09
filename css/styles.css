@@ -102,6 +102,7 @@ button { font: inherit; cursor: pointer; color: inherit; }
   backdrop-filter: saturate(160%) blur(14px); -webkit-backdrop-filter: saturate(160%) blur(14px);
   border-bottom: 1px solid var(--line-dark);
   color: var(--on-dark);
+  transition: transform .3s var(--ease);
 }
 .header__inner { height: 100%; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
 .brand { display: flex; align-items: center; gap: 12px; min-height: 44px; text-decoration: none; color: inherit; }
@@ -214,16 +215,16 @@ body.menu-open { overflow: hidden; }
   backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
   border-bottom: 1px solid transparent;
   display: grid; gap: 10px;
-  transition: border-color .2s;
+  transition: border-color .2s, top .3s var(--ease);
 }
 .finder.is-stuck { border-bottom-color: var(--line); }
 .search {
-  display: flex; align-items: center; gap: 12px; padding: 0 18px; min-height: 56px;
+  display: flex; align-items: center; gap: 12px; padding: 0 16px; min-height: 48px;
   background: var(--white); border: 1px solid var(--line-strong); border-radius: 999px; color: var(--subtle);
   transition: border-color .2s, box-shadow .2s;
 }
 .search:focus-within { border-color: var(--navy); box-shadow: 0 0 0 4px rgba(27, 51, 88, .10); color: var(--navy); }
-.search input { flex: 1; min-width: 0; border: 0; outline: 0; background: transparent; font: inherit; font-size: 1.0625rem; color: var(--ink); }
+.search input { flex: 1; min-width: 0; width: 100%; border: 0; outline: 0; background: transparent; font: inherit; font-size: 1.0625rem; color: var(--ink); }
 .search input::placeholder { color: var(--subtle); }
 .filters { display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; margin: 0 -20px; padding: 0 20px; }
 .filters::-webkit-scrollbar { display: none; }
@@ -243,7 +244,7 @@ body.menu-open { overflow: hidden; }
 .chip--select { position: relative; display: inline-flex; align-items: center; padding: 0; color: var(--ink); cursor: pointer; }
 .chip--select select {
   appearance: none; -webkit-appearance: none; border: 0; background: transparent; color: inherit;
-  font: inherit; font-weight: 600; min-height: 42px; padding: 0 40px 0 18px; border-radius: 999px; cursor: pointer;
+  font: inherit; font-weight: 600; min-height: 44px; padding: 0 40px 0 18px; border-radius: 999px; cursor: pointer;
 }
 .chip--select select:focus-visible { outline: none; }
 .chip--select:focus-within { outline: 2px solid var(--navy); outline-offset: 2px; }
@@ -276,7 +277,7 @@ body.menu-open { overflow: hidden; }
 .res__title { display: block; font-weight: 600; line-height: 1.3; color: var(--ink); font-size: .9375rem; }
 .res__meta { display: block; margin-top: 2px; font-size: .8125rem; color: var(--subtle); }
 .res__dl {
-  display: inline-flex; align-items: center; gap: 8px; min-height: 42px; padding: 0 16px;
+  display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 14px;
   border-radius: 999px; background: var(--navy); color: var(--on-dark); text-decoration: none; font-weight: 600; font-size: .875rem;
   transition: background .2s;
 }
@@ -776,7 +777,7 @@ body.menu-open .header { background: var(--navy-950); backdrop-filter: none; -we
 .contact__mail { margin-top: 24px; padding-top: 20px; border-top: 1px solid var(--line-dark); }
 .contact__mail span { display: block; font-size: .875rem; color: var(--on-dark-muted); margin-bottom: 6px; }
 .contact__mail p { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; margin: 0; }
-.mail-direct { color: var(--on-dark); font-weight: 600; font-size: 1.0625rem; word-break: break-all; }
+.mail-direct { display: inline-block; padding: 8px 0; color: var(--on-dark); font-weight: 600; font-size: 1.0625rem; word-break: break-all; }
 .copy-btn--dark {
   color: var(--on-dark); border-color: var(--glass-dark-border);
   background: var(--glass-dark-bg); box-shadow: var(--glass-dark-shadow);
@@ -806,7 +807,6 @@ body.menu-open .to-top { opacity: 0; pointer-events: none; }
 
 /* Portada más corta en celular: la biblioteca queda más cerca */
 @media (max-width: 719px) {
-  .res__dl { padding: 0 14px; }
   .hero { padding: 36px 0 36px; }
   .hero__avatar { width: 72px; height: 72px; margin-bottom: 18px; }
   .hero__title { margin-bottom: 18px; }
@@ -825,16 +825,16 @@ body.menu-open .to-top { opacity: 0; pointer-events: none; }
 /* Sello de periodo: última y próxima actualización */
 .period {
   display: inline-flex; align-items: flex-start; gap: 8px; margin: 18px 0 0; padding: 8px 14px;
-  border: 1px solid var(--line-strong); border-radius: 999px; background: var(--white);
+  border: 1px solid var(--line-strong); border-radius: var(--radius-sm); background: var(--white);
   font-size: .8125rem; line-height: 1.45; color: var(--muted);
 }
 .period[hidden] { display: none; }
 .period .ico { width: 16px; height: 16px; margin-top: 1px; color: var(--navy); }
 .period strong { color: var(--ink); font-weight: 600; }
-.period__sep { margin: 0 8px; color: var(--subtle); }
-@media (max-width: 519px) {
-  .period { border-radius: var(--radius-sm); }
-  .period__sep { display: block; height: 0; overflow: hidden; margin: 0; }
+.period__sep { display: block; height: 0; overflow: hidden; color: var(--subtle); }
+@media (min-width: 520px) {
+  .period { border-radius: 999px; }
+  .period__sep { display: inline; height: auto; overflow: visible; margin: 0 8px; }
 }
 
 /* Botón para imprimir la lista */
@@ -947,4 +947,42 @@ body.menu-open .to-top { opacity: 0; pointer-events: none; }
   .print-head__kicker { margin: 0; font-size: 9pt; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; }
   .print-head__name { margin: 2pt 0 4pt; font-family: var(--serif); font-size: 24pt; line-height: 1.1; }
   .print-head__meta { margin: 0; font-size: 9.5pt; white-space: pre-line; }
+}
+
+/* =========================================================
+   MOBILE FIRST
+   ========================================================= */
+
+/* El buscador nunca es más ancho que la pantalla (ni a 320 px) */
+.finder { grid-template-columns: minmax(0, 1fr); }
+.search { min-width: 0; }
+@media (min-width: 720px) {
+  .finder { grid-template-columns: minmax(260px, 1fr) auto; }
+}
+
+/* Cada recurso de la lista compacta se mantiene junto al partir la línea */
+.group__types li { display: inline-block; }
+
+/* Celular y tableta: el encabezado se esconde al bajar y vuelve al subir,
+   y el buscador fijo sube a su lugar (más pantalla para el material). */
+@media (max-width: 1023px) {
+  body.header-oculto .header { transform: translateY(-100%); }
+  body.header-oculto .finder { top: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .header, .finder { transition: none; }
+}
+
+/* Tableta en adelante: buscador y botones un poco más holgados */
+@media (min-width: 720px) {
+  .search { min-height: 56px; padding: 0 18px; }
+  .res__dl { padding: 0 16px; }
+}
+
+/* En pantallas táctiles no hay «hover»: sin saltos ni flechas que se quedan movidas al tocar */
+@media (hover: none) {
+  .quick__item:hover { transform: none; }
+  .btn:hover .ico, .quick__item:hover .quick__arrow, .links a:hover .links__go { transform: none; }
+  .more__btn:hover .more__ico { transform: none; }
+  .more__btn[aria-expanded="true"] .more__ico, .more__btn[aria-expanded="true"]:hover .more__ico { transform: rotate(180deg); }
 }

@@ -464,8 +464,22 @@
   const header = $('#header');
   const toTop = $('#toTop');
   toTop.hidden = false;
+  // Celular y tableta: el encabezado se esconde al bajar y vuelve al subir
+  const mqMovil = window.matchMedia('(max-width: 1023px)');
+  let ultimoY = window.scrollY;
+  const autoOcultar = () => {
+    const y = window.scrollY;
+    const delta = y - ultimoY;
+    if (Math.abs(delta) < 6) return;          // ignora movimientos mínimos del dedo
+    const ocultar = mqMovil.matches && delta > 0 && y > header.offsetHeight * 2 && !document.body.classList.contains('menu-open');
+    document.body.classList.toggle('header-oculto', ocultar);
+    ultimoY = y;
+  };
+  mqMovil.addEventListener('change', () => document.body.classList.remove('header-oculto'));
+
   const onScroll = () => {
-    const h = header.offsetHeight;
+    autoOcultar();
+    const h = document.body.classList.contains('header-oculto') ? 0 : header.offsetHeight;
     finder.classList.toggle('is-stuck', finder.getBoundingClientRect().top <= h + 1 && $('#biblioteca').getBoundingClientRect().bottom > h + 120);
     toTop.classList.toggle('is-visible', window.scrollY > window.innerHeight * 1.2);
   };
