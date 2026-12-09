@@ -9,8 +9,8 @@
    2. En «Acceso general» elige «Cualquier persona con el enlace».
    3. «Copiar enlace» y pégalo entre las comillas de  url: ''  o  drive: ''.
    Se acepta el enlace tal cual lo da Drive: la página lo convierte
-   sola en descarga directa. Si un enlace está vacío, el botón
-   aparece como «Próximamente».
+   sola en descarga directa. Si un enlace está vacío, el recurso
+   aparece como «En preparación».
    ========================================================= */
 
 const SITIO = {
@@ -43,20 +43,21 @@ const MATERIAS = [
    tipo: "libro" | "presentacion" | "curso" | "taller"
    materia: el id de la materia (de la lista de arriba)
    formato: PDF, PPT, DOC, ZIP, CARPETA...
-   url: enlace de Google Drive (archivo o carpeta). Vacío = «Próximamente»  */
+   url: enlace de Google Drive (archivo o carpeta). Vacío = «En preparación»
+   titulo: no hace falta repetir la materia; aparece agrupado debajo de ella.  */
 const ARCHIVOS = [
-  { titulo: 'Lecturas y libros de Administración',        tipo: 'libro',        materia: 'admin',      formato: 'PDF', url: '' },
-  { titulo: 'Presentaciones de Administración',           tipo: 'presentacion', materia: 'admin',      formato: 'PPT', url: '' },
-  { titulo: 'Lecturas y libros de Gestión empresarial',   tipo: 'libro',        materia: 'gestion',    formato: 'PDF', url: '' },
-  { titulo: 'Presentaciones de Gestión empresarial',      tipo: 'presentacion', materia: 'gestion',    formato: 'PPT', url: '' },
-  { titulo: 'Lecturas y libros de Finanzas',              tipo: 'libro',        materia: 'finanzas',   formato: 'PDF', url: '' },
-  { titulo: 'Presentaciones de Finanzas',                 tipo: 'presentacion', materia: 'finanzas',   formato: 'PPT', url: '' },
-  { titulo: 'Presentaciones de Planeación estratégica',   tipo: 'presentacion', materia: 'estrategia', formato: 'PPT', url: '' },
-  { titulo: 'Curso de Planeación estratégica',            tipo: 'curso',        materia: 'estrategia', formato: 'ZIP', url: '' },
-  { titulo: 'Lecturas y libros de Liderazgo',             tipo: 'libro',        materia: 'liderazgo',  formato: 'PDF', url: '' },
-  { titulo: 'Taller de Liderazgo y trabajo en equipo',    tipo: 'taller',       materia: 'liderazgo',  formato: 'PDF', url: '' },
-  { titulo: 'Taller de Plan de negocios',                 tipo: 'taller',       materia: 'emprende',   formato: 'DOC', url: '' },
-  { titulo: 'Curso de Emprendimiento',                    tipo: 'curso',        materia: 'emprende',   formato: 'ZIP', url: '' }
+  { titulo: 'Lecturas y libros',                          tipo: 'libro',        materia: 'admin',      formato: 'PDF', url: '' },
+  { titulo: 'Presentaciones',                             tipo: 'presentacion', materia: 'admin',      formato: 'PPT', url: '' },
+  { titulo: 'Lecturas y libros',                          tipo: 'libro',        materia: 'gestion',    formato: 'PDF', url: '' },
+  { titulo: 'Presentaciones',                             tipo: 'presentacion', materia: 'gestion',    formato: 'PPT', url: '' },
+  { titulo: 'Lecturas y libros',                          tipo: 'libro',        materia: 'finanzas',   formato: 'PDF', url: '' },
+  { titulo: 'Presentaciones',                             tipo: 'presentacion', materia: 'finanzas',   formato: 'PPT', url: '' },
+  { titulo: 'Presentaciones',                             tipo: 'presentacion', materia: 'estrategia', formato: 'PPT', url: '' },
+  { titulo: 'Curso completo',                             tipo: 'curso',        materia: 'estrategia', formato: 'ZIP', url: '' },
+  { titulo: 'Lecturas y libros',                          tipo: 'libro',        materia: 'liderazgo',  formato: 'PDF', url: '' },
+  { titulo: 'Taller de liderazgo y trabajo en equipo',    tipo: 'taller',       materia: 'liderazgo',  formato: 'PDF', url: '' },
+  { titulo: 'Taller de plan de negocios',                 tipo: 'taller',       materia: 'emprende',   formato: 'DOC', url: '' },
+  { titulo: 'Curso completo',                             tipo: 'curso',        materia: 'emprende',   formato: 'ZIP', url: '' }
 ];
 
 /* ---------- PROYECTOS Y TRABAJOS ----------

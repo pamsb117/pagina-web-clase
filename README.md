@@ -18,7 +18,7 @@ site.webmanifest → nombre e ícono al agregar el sitio a la pantalla de inicio
 Todo se hace en `js/datos.js`:
 
 1. Cambia `actualizado` al periodo nuevo (por ejemplo `'Abril 2027'`).
-2. Para agregar un archivo, copia una línea de `ARCHIVOS`, pégala debajo y cambia título, tipo, materia, formato, peso y `url`.
+2. Para agregar un archivo, copia una línea de `ARCHIVOS`, pégala debajo y cambia título, tipo, materia, formato, peso y `url`. No hace falta repetir la materia en el título («Presentaciones», no «Presentaciones de Finanzas»): la biblioteca agrupa cada archivo debajo de su materia.
 3. Igual para `MATERIAS`, `PROYECTOS` y `ENLACES`.
 4. Borra las líneas que dicen `(ejemplo)`.
 
@@ -40,7 +40,7 @@ Para cambiarla, reemplaza esos archivos por otros con el mismo nombre (retrato v
 
 ## Enlaces directos a una materia
 
-Al elegir una materia o un tipo, la dirección cambia, por ejemplo:
+Al elegir una materia (en el selector «Todas las materias» de la biblioteca) o un tipo, la dirección cambia, por ejemplo:
 
 `https://pamsb117.github.io/pagina-web-clase/?materia=finanzas&tipo=libro`
 
@@ -50,7 +50,11 @@ Mientras ningún archivo tenga enlace, arriba de la biblioteca aparece el aviso 
 
 ## Conectar los archivos con Google Drive
 
-La biblioteca ya está lista para Drive. Por ahora todos los botones dicen «Próximamente».
+La biblioteca ya está lista para Drive y se muestra **agrupada por materia**.
+
+Mientras una materia no tenga ningún enlace, aparece en versión compacta: lo que tendrá y el sello «En preparación», sin botones. En cuanto se pega su primer enlace, se convierte sola en una lista con botones «Descargar»; los recursos que aún no tengan enlace dicen «En preparación».
+
+Lo mismo pasa con **Proyectos**: mientras ninguno tenga enlace, se muestran juntos en una sola franja «En preparación»; con el primer enlace pasan a tarjetas.
 
 1. Sube los archivos a Google Drive, de preferencia en una carpeta por materia.
 2. Clic derecho sobre el archivo o carpeta → **Compartir** → en «Acceso general» elige **Cualquier persona con el enlace** → **Copiar enlace**.
@@ -64,6 +68,22 @@ Se pega el enlace tal como lo da Drive; la página lo convierte sola en descarga
 Notas:
 - La cuenta gratuita de Google tiene 15 GB. Para más de 20 GB, se puede usar Google One o repartir el material en varias cuentas.
 - En archivos de más de 100 MB, Google muestra un aviso de «no se pudo analizar en busca de virus» antes de descargar. Es normal.
+
+## Periodo de actualización
+
+Debajo del título de la biblioteca aparece un sello con la última actualización y la próxima, por ejemplo «Actualizado: Diciembre 2026 · Próxima actualización: Abril 2027». La próxima se calcula sola: cuatro meses después de lo que diga `actualizado` en `js/datos.js`. También se menciona en Proyectos, en Contacto y en el pie de página.
+
+Para que funcione, `actualizado` debe tener el mes y el año, por ejemplo `'Abril 2027'`.
+
+## Modo oscuro
+
+Si el celular o la computadora del visitante está en modo oscuro, el sitio cambia solo a una versión oscura con la misma paleta azul marino. No hay que configurar nada.
+
+## Imprimir la lista de materiales
+
+Al final de la biblioteca hay un botón «Imprimir la lista de materiales». Imprime (o guarda como PDF) solo la biblioteca, completa, con un encabezado que incluye el nombre del profe, el periodo y la dirección del sitio. Sirve para repartirla en clase.
+
+Si alguien imprime la página entera (Ctrl + P), sale en blanco y negro, sin menús ni botones, y con el aviso legal desplegado.
 
 ## Formulario de contacto
 
