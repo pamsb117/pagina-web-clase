@@ -1,0 +1,30 @@
+name: Revisar enlaces
+
+# Revisa los enlaces de js/datos.js cuando cambian y una vez por semana,
+# por si un archivo de Drive se borró o dejó de estar compartido.
+on:
+  push:
+    paths:
+      - 'js/datos.js'
+      - 'scripts/revisar-enlaces.mjs'
+  pull_request:
+    paths:
+      - 'js/datos.js'
+      - 'scripts/revisar-enlaces.mjs'
+  schedule:
+    - cron: '17 14 * * 1'   # lunes, 8:17 (hora del centro de México)
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  revisar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node scripts/revisar-enlaces.mjs

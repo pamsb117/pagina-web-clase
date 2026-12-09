@@ -29,10 +29,11 @@
   <link rel="manifest" href="site.webmanifest">
   <meta name="apple-mobile-web-app-title" content="Omar Hernández">
 
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/styles.css?v=17">
+  <!-- Fuentes alojadas en el propio sitio: cargan junto con la página -->
+  <link rel="preload" href="fonts/inter-variable.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/instrument-serif.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/instrument-serif-italic.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/styles.css?v=19">
   <script>document.documentElement.classList.add('js');</script>
 </head>
 <body>
@@ -84,7 +85,8 @@
         </ul>
       </nav>
 
-      <button class="menu-toggle" id="menuToggle" aria-expanded="false" aria-controls="nav" aria-label="Abrir menú">
+      <button class="menu-toggle" id="menuToggle" aria-expanded="false" aria-controls="nav">
+        <span class="menu-toggle__label">Menú</span>
         <span class="menu-toggle__icon" aria-hidden="true"></span>
       </button>
     </div>
@@ -215,11 +217,11 @@
             <svg class="ico" aria-hidden="true"><use href="#i-chevron"/></svg>
           </label>
           <div class="chips" role="group" aria-label="Filtrar por tipo">
-            <button class="chip is-active" data-type="todos" aria-pressed="true">Todo</button>
-            <button class="chip" data-type="libro" aria-pressed="false">Libros</button>
-            <button class="chip" data-type="presentacion" aria-pressed="false">Presentaciones</button>
-            <button class="chip" data-type="curso" aria-pressed="false">Cursos</button>
-            <button class="chip" data-type="taller" aria-pressed="false">Talleres</button>
+            <button class="chip is-active" data-type="todos" aria-pressed="true"><span class="chip__label">Todo</span> <span class="chip__n" data-n="todos"></span></button>
+            <button class="chip" data-type="libro" aria-pressed="false"><span class="chip__label">Libros</span> <span class="chip__n" data-n="libro"></span></button>
+            <button class="chip" data-type="presentacion" aria-pressed="false"><span class="chip__label">Presentaciones</span> <span class="chip__n" data-n="presentacion"></span></button>
+            <button class="chip" data-type="curso" aria-pressed="false"><span class="chip__label">Cursos</span> <span class="chip__n" data-n="curso"></span></button>
+            <button class="chip" data-type="taller" aria-pressed="false"><span class="chip__label">Talleres</span> <span class="chip__n" data-n="taller"></span></button>
           </div>
           </div>
         </div>
@@ -237,6 +239,10 @@
         <div class="empty" id="empty" hidden>
           <p id="emptyMsg">No encontramos material con esa búsqueda. Prueba con otra palabra.</p>
           <button type="button" class="btn btn--outline" id="emptyReset" hidden>Buscar en todo el material</button>
+          <div class="empty__sug" id="emptySug" hidden>
+            <p>O explora por materia:</p>
+            <div class="empty__chips" id="emptyChips"></div>
+          </div>
         </div>
 
         <a class="btn btn--outline btn--block drive-all" id="driveAll" href="#" target="_blank" rel="noopener noreferrer" hidden>
@@ -456,13 +462,14 @@
     </div>
 
     <!-- Botón flotante para volver arriba (aparece al bajar) -->
-    <a href="#inicio" class="to-top" id="toTop" aria-label="Volver arriba" hidden>
+    <a href="#inicio" class="to-top" id="toTop" hidden>
       <svg class="ico" aria-hidden="true"><use href="#i-chevron"/></svg>
+      <span>Arriba</span>
     </a>
   </footer>
 
   <!-- Primero los datos (lo que se edita cada 4 meses), luego la lógica -->
-  <script src="js/datos.js?v=6"></script>
-  <script src="js/main.js?v=14"></script>
+  <script src="js/datos.js?v=7"></script>
+  <script src="js/main.js?v=15"></script>
 </body>
 </html>

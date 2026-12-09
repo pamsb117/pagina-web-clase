@@ -70,7 +70,6 @@
     nav.classList.toggle('is-open', open);
     document.body.classList.toggle('menu-open', open);
     toggle.setAttribute('aria-expanded', String(open));
-    toggle.setAttribute('aria-label', open ? 'Cerrar menú' : 'Abrir menú');
     // Al abrir, el foco pasa al primer enlace; al cerrar con teclado, vuelve al botón
     if (open) setTimeout(() => navLinks[0].focus({ preventScroll: true }), 60);
     else if (devolverFoco) toggle.focus();
@@ -113,7 +112,7 @@
   const count = $('#count');
   const empty = $('#empty');
   const search = $('#search');
-  const chips = $$('.chip');
+  const chips = $$('.chips .chip[data-type]');
   const moreWrap = $('#moreWrap');
   const moreBtn = $('#moreBtn');
   const materiaSel = $('#materiaSel');
@@ -165,7 +164,7 @@
           <span class="res__meta">${meta}</span>
         </span>
         ${tieneUrl(f)
-          ? `<a class="res__dl" href="${esc(enlace(f.url))}" target="_blank" rel="noopener noreferrer" aria-label="${esc(accion + ': ' + f.titulo + ' de ' + m.nombre)}">${accion}${icon(carpeta ? 'externo' : 'descarga')}</a>`
+          ? `<a class="res__dl" href="${esc(enlace(f.url))}" target="_blank" rel="noopener noreferrer" aria-label="${esc(accion + ': ' + f.titulo + ' de ' + m.nombre + (carpeta ? ' (carpeta de Google Drive)' : ` (${[f.formato, f.peso].filter(Boolean).join(', ')})`))}">${accion}${icon(carpeta ? 'externo' : 'descarga')}</a>`
           : '<span class="res__soon">En preparación</span>'}
       </li>`;
   }
@@ -190,6 +189,38 @@
       </li>`;
   }
 
+  // ¿El recurso pasa los filtros? (se usa para la lista y para los conteos)
+  function coincide(f, tipo, materia, q) {
+    if (tipo !== 'todos' && f.tipo !== tipo) return false;
+    if (materia && f.materia !== materia) return false;
+    if (q) {
+      const nombre = materiaPorId[f.materia] ? materiaPorId[f.materia].nombre : '';
+      return norm(f.titulo + ' ' + nombre + ' ' + TIPOS[f.tipo]).includes(q);
+    }
+    return true;
+  }
+  const contar = (tipo, materia, q) => ARCHIVOS.filter((f) => coincide(f, tipo, materia, q)).length;
+
+  // Cada filtro muestra cuántos resultados daría; los que darían cero se desactivan
+  // (salvo el que está activo, para poder quitarlo).
+  function actualizarConteos(q) {
+    chips.forEach((c) => {
+      const n = contar(c.dataset.type, state.materia, q);
+      const span = c.querySelector('.chip__n');
+      if (span) span.textContent = n;
+      const activo = c.dataset.type === state.tipo;
+      c.disabled = n === 0 && !activo;
+      c.setAttribute('aria-label', `${c.querySelector('.chip__label').textContent}: ${plural(n, 'recurso', 'recursos')}`);
+    });
+    Array.from(materiaSel.options).forEach((o) => {
+      if (!o.value) return;
+      const m = materiaPorId[o.value];
+      const n = contar(state.tipo, o.value, q);
+      o.textContent = `${m.nombre} (${n})`;
+      o.disabled = n === 0 && o.value !== state.materia;
+    });
+  }
+
   // Cualquier cambio de búsqueda o filtro vuelve a contraer la lista; «keep» conserva el estado
   function renderFiles({ keep = false } = {}) {
     if (!keep) state.expandido = false;
@@ -198,15 +229,8 @@
     materiaChip.classList.toggle('is-active', Boolean(state.materia));
     ajustarSelector();
     const q = norm(state.texto.trim());
-    const items = ARCHIVOS.filter((f) => {
-      if (state.tipo !== 'todos' && f.tipo !== state.tipo) return false;
-      if (state.materia && f.materia !== state.materia) return false;
-      if (q) {
-        const materia = materiaPorId[f.materia] ? materiaPorId[f.materia].nombre : '';
-        return norm(f.titulo + ' ' + materia + ' ' + TIPOS[f.tipo]).includes(q);
-      }
-      return true;
-    });
+    const items = ARCHIVOS.filter((f) => coincide(f, state.tipo, state.materia, q));
+    actualizarConteos(q);
 
     const total = items.length;
     const grupos = agrupar(items);
@@ -255,11 +279,27 @@
     const que = (state.tipo !== 'todos' ? PLURAL[state.tipo] : 'material') + (materia ? ' de ' + materia : '');
     let msg;
     if (texto && filtros) msg = `No encontramos «${texto}» en ${que}.`;
-    else if (texto) msg = `No encontramos material con «${texto}». Prueba con otra palabra.`;
+    else if (texto) msg = `No encontramos material con «${texto}». Revisa cómo está escrito o prueba con una palabra más general.`;
     else msg = `Aún no hay ${que}.`;
     emptyMsg.textContent = msg;
     emptyReset.hidden = !filtros;
+    // Salida: las materias como accesos directos (borran la búsqueda)
+    emptySug.hidden = !texto || filtros;
+    if (!emptySug.hidden) {
+      emptyChips.innerHTML = MATERIAS.map((m) => `<button type="button" class="chip" data-ir-materia="${esc(m.id)}">${esc(m.nombre)}</button>`).join('');
+    }
   }
+  const emptySug = $('#emptySug');
+  const emptyChips = $('#emptyChips');
+  emptyChips.addEventListener('click', (e) => {
+    const b = e.target.closest('[data-ir-materia]');
+    if (!b) return;
+    state.materia = b.dataset.irMateria;
+    state.texto = '';
+    search.value = '';
+    setTipo('todos');
+    search.focus({ preventScroll: true });
+  });
   emptyReset.addEventListener('click', () => {
     state.materia = null;
     setTipo('todos');
