@@ -11,6 +11,9 @@ js/datos.js    → ⭐ materias, archivos, proyectos y enlaces (lo único que se
 js/main.js     → buscador, filtros, menú y formulario
 img/           → foto del profe, ícono y vista previa para compartir
 fonts/         → tipografías Inter e Instrument Serif (alojadas en el sitio)
+js/vendor/     → librería para generar los códigos QR (licencia MIT)
+404.html       → página que se muestra si una dirección no existe
+sitemap.xml    → mapa del sitio para buscadores
 scripts/revisar-enlaces.mjs → revisa que los enlaces funcionen antes de publicar
 site.webmanifest → nombre e ícono al agregar el sitio a la pantalla de inicio
 ```
@@ -108,6 +111,26 @@ Si el celular o la computadora del visitante está en modo oscuro, el sitio camb
 Al final de la biblioteca hay un botón «Imprimir la lista de materiales». Imprime (o guarda como PDF) solo la biblioteca, completa, con un encabezado que incluye el nombre del profe, el periodo y la dirección del sitio. Sirve para repartirla en clase.
 
 Si alguien imprime la página entera (Ctrl + P), sale en blanco y negro, sin menús ni botones, y con el aviso legal desplegado.
+
+## Códigos QR para la clase
+
+Debajo de la biblioteca está el botón **«Código QR para la clase»**. Abre un código grande para proyectarlo en el salón: los alumnos lo escanean con la cámara del celular y entran directo al sitio.
+
+- Si antes se elige una materia en la biblioteca, el código lleva directo a esa materia (por ejemplo `?materia=finanzas`).
+- La hoja de **«Imprimir la lista de materiales»** también lleva un código general arriba y uno pequeño en cada materia.
+- Los códigos se generan dentro de la página (librería `js/vendor/qrcode.min.js`, licencia MIT), sin servicios externos, y siempre apuntan al sitio publicado.
+
+## Buscadores (Google)
+
+La página ya incluye lo necesario para que Google la entienda bien: la dirección oficial (`canonical`), los datos del profe y del sitio en formato schema.org, y el mapa del sitio `sitemap.xml`.
+
+Para que aparezca antes al buscar el nombre del profe, se puede dar de alta en [Google Search Console](https://search.google.com/search-console) con la opción «Prefijo de la URL» (`https://pamsb117.github.io/pagina-web-clase/`) y enviar ahí el mapa del sitio (`sitemap.xml`). Es opcional y gratis.
+
+Cuando se agregue mucho material nuevo, conviene cambiar la fecha de `<lastmod>` en `sitemap.xml`.
+
+## Página de error (404)
+
+`404.html` es la página que muestra GitHub Pages cuando alguien abre una dirección que no existe dentro del sitio (por ejemplo, un enlace mal copiado). Tiene el mismo estilo, un botón a la biblioteca y accesos directos a cada materia, que salen solos de `js/datos.js`. Usa rutas completas (`/pagina-web-clase/…`); si el repositorio cambia de nombre, hay que actualizarlas.
 
 ## Formulario de contacto
 

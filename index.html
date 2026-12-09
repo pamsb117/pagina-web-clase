@@ -22,6 +22,36 @@
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="Omar Agustín Hernández González, profesor de administración y gestión empresarial">
   <meta name="twitter:card" content="summary_large_image">
+  <!-- Dirección oficial del sitio (evita que Google cuente versiones con ?materia=… como páginas distintas) -->
+  <link rel="canonical" href="https://pamsb117.github.io/pagina-web-clase/">
+  <!-- Datos para buscadores: quién es el profe y de qué trata el sitio -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebSite",
+        "@id": "https://pamsb117.github.io/pagina-web-clase/#sitio",
+        "url": "https://pamsb117.github.io/pagina-web-clase/",
+        "name": "Omar Agustín Hernández González · Material académico",
+        "description": "Libros, presentaciones, cursos y talleres de administración y gestión empresarial, de libre acceso.",
+        "inLanguage": "es-MX",
+        "author": { "@id": "https://pamsb117.github.io/pagina-web-clase/#profesor" }
+      },
+      {
+        "@type": "Person",
+        "@id": "https://pamsb117.github.io/pagina-web-clase/#profesor",
+        "name": "Omar Agustín Hernández González",
+        "jobTitle": "Profesor de administración y gestión empresarial",
+        "description": "Profesor, empresario y consultor. Imparte materias de licenciatura y posgrado.",
+        "url": "https://pamsb117.github.io/pagina-web-clase/",
+        "image": "https://pamsb117.github.io/pagina-web-clase/img/omar-hernandez.jpg",
+        "knowsAbout": ["Administración", "Gestión empresarial", "Finanzas", "Planeación estratégica", "Liderazgo y organizaciones", "Emprendimiento"],
+        "knowsLanguage": "es"
+      }
+    ]
+  }
+  </script>
 
   <!-- Ícono de la pestaña y de la pantalla de inicio del celular -->
   <link rel="icon" type="image/png" sizes="32x32" href="img/favicon-32.png">
@@ -33,7 +63,7 @@
   <link rel="preload" href="fonts/inter-variable.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="fonts/instrument-serif.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="fonts/instrument-serif-italic.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="css/styles.css?v=21">
+  <link rel="stylesheet" href="css/styles.css?v=22">
   <script>document.documentElement.classList.add('js');</script>
 </head>
 <body>
@@ -60,6 +90,7 @@
       <symbol id="i-reloj" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
       <symbol id="i-compartir" viewBox="0 0 24 24"><path d="M12 15V3.5M8 7.5l4-4 4 4M6.5 11H5.5A1.5 1.5 0 0 0 4 12.5v7A1.5 1.5 0 0 0 5.5 21h13a1.5 1.5 0 0 0 1.5-1.5v-7a1.5 1.5 0 0 0-1.5-1.5h-1"/></symbol>
       <symbol id="i-imprimir" viewBox="0 0 24 24"><path d="M7 8V3.5h10V8"/><rect x="3" y="8" width="18" height="9" rx="1.5"/><path d="M7 14h10v6.5H7z"/><path d="M17.5 11h.01"/></symbol>
+      <symbol id="i-qr" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="6.5" height="6.5" rx="1"/><rect x="14" y="3.5" width="6.5" height="6.5" rx="1"/><rect x="3.5" y="14" width="6.5" height="6.5" rx="1"/><path d="M14 14h3v3M20.5 14v.01M14 20.5h.01M17 20.5h3.5V17"/></symbol>
       <symbol id="i-escudo" viewBox="0 0 24 24"><path d="M12 3 4.5 6v5.5c0 4.6 3.2 8.3 7.5 9.5 4.3-1.2 7.5-4.9 7.5-9.5V6L12 3Z"/><path d="m9 12 2.2 2.2L15.5 10"/></symbol>
     </defs>
   </svg>
@@ -193,9 +224,12 @@
 
         <!-- Encabezado que solo aparece al imprimir la lista -->
         <div class="print-head" aria-hidden="true">
-          <p class="print-head__kicker">Lista de materiales</p>
-          <p class="print-head__name">Omar Agustín Hernández González</p>
-          <p class="print-head__meta" id="printMeta"></p>
+          <div>
+            <p class="print-head__kicker">Lista de materiales</p>
+            <p class="print-head__name">Omar Agustín Hernández González</p>
+            <p class="print-head__meta" id="printMeta"></p>
+          </div>
+          <div class="print-head__qr" id="printQr"></div>
         </div>
 
         <div class="status reveal" id="status" role="status" hidden>
@@ -253,7 +287,11 @@
         </a>
 
         <div class="lib-actions" id="libActions" hidden>
-          <button type="button" class="print-btn" id="printBtn">
+          <button type="button" class="print-btn" id="qrBtn" aria-haspopup="dialog" hidden>
+            <svg class="ico" aria-hidden="true"><use href="#i-qr"/></svg>
+            Código QR para la clase
+          </button>
+          <button type="button" class="print-btn" id="printBtn" hidden>
             <svg class="ico" aria-hidden="true"><use href="#i-imprimir"/></svg>
             Imprimir la lista de materiales
           </button>
@@ -438,6 +476,18 @@
     </section>
   </main>
 
+  <!-- Código QR para proyectar en clase -->
+  <dialog class="qr-dialog" id="qrDialog" aria-labelledby="qrTitle">
+    <form method="dialog" class="qr-dialog__inner">
+      <p class="qr-dialog__kicker">Código QR</p>
+      <h2 class="qr-dialog__title" id="qrTitle">Escanea para abrir la biblioteca</h2>
+      <div class="qr-dialog__code" id="qrCode" role="img" aria-label="Código QR"></div>
+      <p class="qr-dialog__url" id="qrUrl"></p>
+      <p class="qr-dialog__hint" id="qrHint"></p>
+      <button class="btn btn--dark btn--block" value="cerrar">Cerrar</button>
+    </form>
+  </dialog>
+
   <!-- ===================== PIE ===================== -->
   <footer class="footer">
     <div class="container">
@@ -472,6 +522,6 @@
 
   <!-- Primero los datos (lo que se edita cada 4 meses), luego la lógica -->
   <script src="js/datos.js?v=7"></script>
-  <script src="js/main.js?v=16"></script>
+  <script src="js/main.js?v=17"></script>
 </body>
 </html>
