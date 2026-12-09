@@ -18,7 +18,7 @@ site.webmanifest → nombre e ícono al agregar el sitio a la pantalla de inicio
 Todo se hace en `js/datos.js`:
 
 1. Cambia `actualizado` al periodo nuevo (por ejemplo `'Abril 2027'`).
-2. Para agregar un archivo, copia una línea de `ARCHIVOS`, pégala debajo y cambia título, tipo, materia, formato, peso y `url`.
+2. Para agregar un archivo, copia una línea de `ARCHIVOS`, pégala debajo y cambia título, tipo, materia, formato, peso y `url`. No hace falta repetir la materia en el título («Presentaciones», no «Presentaciones de Finanzas»): la biblioteca agrupa cada archivo debajo de su materia.
 3. Igual para `MATERIAS`, `PROYECTOS` y `ENLACES`.
 4. Borra las líneas que dicen `(ejemplo)`.
 
@@ -50,7 +50,11 @@ Mientras ningún archivo tenga enlace, arriba de la biblioteca aparece el aviso 
 
 ## Conectar los archivos con Google Drive
 
-La biblioteca ya está lista para Drive. Por ahora todos los botones dicen «Próximamente».
+La biblioteca ya está lista para Drive y se muestra **agrupada por materia**.
+
+Mientras una materia no tenga ningún enlace, aparece en versión compacta: lo que tendrá y el sello «En preparación», sin botones. En cuanto se pega su primer enlace, se convierte sola en una lista con botones «Descargar»; los recursos que aún no tengan enlace dicen «En preparación».
+
+Lo mismo pasa con **Proyectos**: mientras ninguno tenga enlace, se muestran juntos en una sola franja «En preparación»; con el primer enlace pasan a tarjetas.
 
 1. Sube los archivos a Google Drive, de preferencia en una carpeta por materia.
 2. Clic derecho sobre el archivo o carpeta → **Compartir** → en «Acceso general» elige **Cualquier persona con el enlace** → **Copiar enlace**.

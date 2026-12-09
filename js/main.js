@@ -93,9 +93,59 @@
   const moreWrap = $('#moreWrap');
   const moreBtn = $('#moreBtn');
 
-  // Cuántos recursos se muestran antes de «Ver todo»: 6 en pantallas medianas y grandes, 4 en celular
+  // Cuántas materias se muestran antes de «Ver todo»: 6 en pantallas medianas y grandes, 3 en celular
   const mqAncho = window.matchMedia('(min-width: 720px)');
-  const limite = () => (mqAncho.matches ? 6 : 4);
+  const limite = () => (mqAncho.matches ? 6 : 3);
+
+  const tieneUrl = (x) => Boolean((x.url || '').trim());
+  const plural = (n, uno, varios) => `${n} ${n === 1 ? uno : varios}`;
+
+  // Agrupa los recursos por materia, en el orden de MATERIAS.
+  // Si un recurso trae una materia que no existe, va al grupo «Otros materiales».
+  function agrupar(items) {
+    const grupos = MATERIAS.map((m) => ({ m, items: items.filter((f) => f.materia === m.id) }));
+    const sueltos = items.filter((f) => !materiaPorId[f.materia]);
+    if (sueltos.length) grupos.push({ m: { id: '', nombre: 'Otros materiales', nivel: '', drive: '' }, items: sueltos });
+    return grupos.filter((g) => g.items.length);
+  }
+
+  // Una fila de recurso: ícono, título, tipo y formato, y su botón (o «En preparación»)
+  function filaRecurso(f, m) {
+    const carpeta = esCarpeta(f.url);
+    const meta = [TIPOS[f.tipo], f.formato, f.peso].filter(Boolean).map(esc).join(' · ');
+    const accion = carpeta ? 'Abrir carpeta' : 'Descargar';
+    return `
+      <li class="res${tieneUrl(f) ? '' : ' res--soon'}">
+        <span class="res__icon">${icon(carpeta ? 'carpeta' : f.tipo)}</span>
+        <span class="res__body">
+          <span class="res__title">${esc(f.titulo)}</span>
+          <span class="res__meta">${meta}</span>
+        </span>
+        ${tieneUrl(f)
+          ? `<a class="res__dl" href="${esc(enlace(f.url))}" target="_blank" rel="noopener noreferrer" aria-label="${esc(accion + ': ' + f.titulo + ' de ' + m.nombre)}">${accion}${icon(carpeta ? 'externo' : 'descarga')}</a>`
+          : '<span class="res__soon">En preparación</span>'}
+      </li>`;
+  }
+
+  // Una materia. Si todavía no tiene ningún enlace, se muestra en versión
+  // compacta: lo que tendrá y el sello «En preparación», sin botones.
+  function tarjetaMateria({ m, items }, nueva) {
+    const listos = items.some(tieneUrl);
+    const meta = [m.nivel, plural(items.length, 'recurso', 'recursos')].filter(Boolean).map(esc).join(' · ');
+    const cuerpo = listos
+      ? `<ul class="group__items">${items.map((f) => filaRecurso(f, m)).join('')}</ul>`
+      : `<ul class="group__types">${items.map((f) => `<li>${esc(f.titulo)}</li>`).join('')}</ul>
+         <p class="group__badge">${icon('reloj')}En preparación</p>`;
+    return `
+      <li class="group${listos ? '' : ' group--soon'}${nueva ? ' group--new' : ''}">
+        <header class="group__head">
+          <h3 class="group__name">${esc(m.nombre)}</h3>
+          <p class="group__meta">${meta}</p>
+        </header>
+        ${cuerpo}
+        ${m.drive ? `<a class="group__drive" href="${esc(m.drive)}" target="_blank" rel="noopener noreferrer">${icon('carpeta')}Abrir carpeta en Drive</a>` : ''}
+      </li>`;
+  }
 
   // Cualquier cambio de búsqueda o filtro vuelve a contraer la lista; «keep» conserva el estado
   function renderFiles({ keep = false } = {}) {
@@ -112,30 +162,13 @@
     });
 
     const total = items.length;
+    const grupos = agrupar(items);
     const lim = limite();
-    const visibles = state.expandido ? items : items.slice(0, lim);
-    const ocultos = total - visibles.length;
+    const gruposVisibles = state.expandido ? grupos : grupos.slice(0, lim);
+    const visibles = gruposVisibles.reduce((n, g) => n + g.items.length, 0);
+    const gruposOcultos = grupos.length - gruposVisibles.length;
 
-    list.innerHTML = visibles.map((f, i) => {
-      const materia = materiaPorId[f.materia];
-      const carpeta = esCarpeta(f.url);
-      return `
-        <li class="file${state.expandido && i >= lim ? ' file--new' : ''}">
-          <div class="file__head">
-            <span class="file__icon">${icon(carpeta ? 'carpeta' : f.tipo, 'ico ico--lg')}</span>
-            <div class="file__body">
-              <span class="file__kicker">${esc(TIPOS[f.tipo] || '')}${materia ? ' · ' + esc(materia.nombre) : ''}</span>
-              <span class="file__title">${esc(f.titulo)}</span>
-            </div>
-          </div>
-          <div class="file__foot">
-            <span class="file__format">${esc(f.formato)}${f.peso ? ' · ' + esc(f.peso) : ''}</span>
-            ${f.url
-              ? `<a class="file__dl" href="${esc(enlace(f.url))}" target="_blank" rel="noopener noreferrer">${carpeta ? 'Abrir carpeta' + icon('externo') : 'Descargar' + icon('descarga')}</a>`
-              : '<span class="file__dl file__dl--soon">Próximamente</span>'}
-          </div>
-        </li>`;
-    }).join('');
+    list.innerHTML = gruposVisibles.map((g, i) => tarjetaMateria(g, state.expandido && i >= lim)).join('');
 
     empty.hidden = total > 0;
     if (!total) mensajeVacio();
@@ -143,14 +176,14 @@
     actualizarURL();
 
     // Botón para desplegar / contraer
-    moreWrap.hidden = total <= lim;
-    moreWrap.classList.toggle('is-collapsed', ocultos > 0);
+    moreWrap.hidden = grupos.length <= lim;
+    moreWrap.classList.toggle('is-collapsed', gruposOcultos > 0);
     moreBtn.setAttribute('aria-expanded', String(state.expandido));
     moreBtn.querySelector('.more__label').textContent = state.expandido
       ? 'Mostrar menos'
-      : `Ver todo el material (${ocultos} más)`;
+      : `Ver ${plural(gruposOcultos, 'materia', 'materias')} más`;
 
-    let txt = `Mostrando <strong>${visibles.length}</strong> de ${total} ${total === 1 ? 'recurso' : 'recursos'}`;
+    let txt = `Mostrando <strong>${visibles}</strong> de ${total} ${total === 1 ? 'recurso' : 'recursos'}`;
     if (state.materia && materiaPorId[state.materia]) {
       txt += ` de <strong>${esc(materiaPorId[state.materia].nombre)}</strong> · <button type="button" id="clearMateria">Ver todas las materias</button>`;
       txt += ` · <button type="button" class="share" id="shareMateria">${icon('compartir')}<span>Compartir</span></button>`;
@@ -226,7 +259,7 @@
       if (window.scrollY > y) window.scrollTo({ top: y, behavior: 'smooth' });
     } else {
       // Lleva el foco al primer recurso nuevo (accesibilidad con teclado)
-      const nuevo = list.querySelector('.file--new');
+      const nuevo = list.querySelector('.group--new');
       if (nuevo) {
         nuevo.setAttribute('tabindex', '-1');
         nuevo.focus({ preventScroll: true });
@@ -296,17 +329,38 @@
     $('#biblioteca').scrollIntoView({ behavior: 'smooth' });
   }));
 
-  /* ---------- Proyectos ---------- */
-  $('#projects').innerHTML = PROYECTOS.map((p, i) => `
-    <article class="project reveal">
-      <div class="project__top">
-        <span class="project__num">${String(i + 1).padStart(2, '0')}</span>
-        <span class="project__tag">${esc(p.periodo)}</span>
-      </div>
-      <h3>${esc(p.titulo)}</h3>
-      <p>${esc(p.descripcion)}</p>
-      ${p.url ? `<a class="project__link" href="${esc(enlace(p.url))}" target="_blank" rel="noopener noreferrer">Ver proyectos${icon('flecha')}</a>` : '<span class="project__soon">Próximamente</span>'}
-    </article>`).join('');
+  /* ---------- Proyectos ----------
+     Mientras ningún proyecto tenga enlace, se muestran juntos en una
+     sola franja «En preparación». Con el primer enlace, pasan a tarjetas. */
+  const projects = $('#projects');
+  if (PROYECTOS.some(tieneUrl)) {
+    projects.innerHTML = PROYECTOS.map((p, i) => `
+      <article class="project reveal">
+        <div class="project__top">
+          <span class="project__num">${String(i + 1).padStart(2, '0')}</span>
+          <span class="project__tag">${esc(p.periodo)}</span>
+        </div>
+        <h3>${esc(p.titulo)}</h3>
+        <p>${esc(p.descripcion)}</p>
+        ${tieneUrl(p) ? `<a class="project__link" href="${esc(enlace(p.url))}" target="_blank" rel="noopener noreferrer">Ver proyectos${icon('flecha')}</a>` : '<span class="project__soon">En preparación</span>'}
+      </article>`).join('');
+  } else {
+    projects.classList.add('projects--soon');
+    projects.innerHTML = `
+      <div class="projects-soon reveal">
+        <p class="projects-soon__intro">${icon('reloj')}<span><strong>En preparación.</strong> Los proyectos del cuatrimestre se publican en la próxima actualización del sitio.</span></p>
+        <ul class="projects-soon__list">
+          ${PROYECTOS.map((p) => `
+            <li>
+              <span class="project__tag">${esc(p.periodo)}</span>
+              <div>
+                <h3>${esc(p.titulo)}</h3>
+                <p>${esc(p.descripcion)}</p>
+              </div>
+            </li>`).join('')}
+        </ul>
+      </div>`;
+  }
 
   /* ---------- Videos y enlaces ---------- */
   $('#links').innerHTML = ENLACES.filter((l) => l.url).map((l) => `
@@ -319,7 +373,7 @@
     </li>`).join('');
 
   /* ---------- Aviso: material en camino ---------- */
-  $('#status').hidden = ARCHIVOS.some((f) => (f.url || '').trim());
+  $('#status').hidden = ARCHIVOS.some(tieneUrl);
 
   // Si la página se abrió con ?materia=… o ?tipo=…, se aplica el filtro
   const inicial = new URLSearchParams(window.location.search);
