@@ -92,6 +92,24 @@
   const chips = $$('.chip');
   const moreWrap = $('#moreWrap');
   const moreBtn = $('#moreBtn');
+  const materiaSel = $('#materiaSel');
+  const materiaChip = $('#materiaChip');
+
+  // Selector de materia: se llena solo con la lista de MATERIAS
+  materiaSel.insertAdjacentHTML('beforeend', MATERIAS.map((m) => `<option value="${esc(m.id)}">${esc(m.nombre)}</option>`).join(''));
+  materiaSel.addEventListener('change', () => { state.materia = materiaSel.value || null; renderFiles(); });
+
+  // El selector mide lo que dice la opción elegida (y no la materia más larga),
+  // para no quitarle espacio al buscador
+  const regla = document.createElement('canvas').getContext('2d');
+  function ajustarSelector() {
+    const cs = getComputedStyle(materiaSel);
+    regla.font = `${cs.fontWeight} ${cs.fontSize} ${cs.fontFamily}`;
+    const texto = materiaSel.options[materiaSel.selectedIndex].text;
+    const ancho = regla.measureText(texto).width + parseFloat(cs.paddingLeft) + parseFloat(cs.paddingRight);
+    materiaSel.style.width = Math.ceil(ancho + 2) + 'px';
+  }
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(ajustarSelector);
 
   // Cuántas materias se muestran antes de «Ver todo»: 6 en pantallas medianas y grandes, 3 en celular
   const mqAncho = window.matchMedia('(min-width: 720px)');
@@ -150,6 +168,10 @@
   // Cualquier cambio de búsqueda o filtro vuelve a contraer la lista; «keep» conserva el estado
   function renderFiles({ keep = false } = {}) {
     if (!keep) state.expandido = false;
+    // El selector siempre refleja la materia activa (venga de donde venga el cambio)
+    materiaSel.value = state.materia || '';
+    materiaChip.classList.toggle('is-active', Boolean(state.materia));
+    ajustarSelector();
     const q = norm(state.texto.trim());
     const items = ARCHIVOS.filter((f) => {
       if (state.tipo !== 'todos' && f.tipo !== state.tipo) return false;
@@ -301,33 +323,11 @@
     driveAll.hidden = false;
   }
 
-  /* ---------- Materias ---------- */
-  $('#subjects').innerHTML = MATERIAS.map((m, i) => {
-    const n = ARCHIVOS.filter((f) => f.materia === m.id).length;
-    return `
-      <li class="subject-item">
-        <button class="subject" type="button" data-materia="${esc(m.id)}">
-          <span class="subject__num">${String(i + 1).padStart(2, '0')}</span>
-          <span class="subject__name"><strong>${esc(m.nombre)}</strong><small>${esc(m.nivel)}</small></span>
-          <span class="subject__n">${n} ${n === 1 ? 'recurso' : 'recursos'}${icon('flecha')}</span>
-        </button>
-        ${m.drive ? `<a class="subject__drive" href="${esc(m.drive)}" target="_blank" rel="noopener noreferrer">${icon('carpeta')}Abrir carpeta en Drive</a>` : ''}
-      </li>`;
-  }).join('');
-
   /* ---------- Conteo en los accesos rápidos ---------- */
   $$('[data-count]').forEach((el) => {
     const n = ARCHIVOS.filter((f) => f.tipo === el.dataset.count).length;
     el.textContent = `${n} ${n === 1 ? 'recurso' : 'recursos'}`;
   });
-
-  $$('.subject').forEach((b) => b.addEventListener('click', () => {
-    state.materia = b.dataset.materia;
-    state.texto = '';
-    search.value = '';
-    setTipo('todos');
-    $('#biblioteca').scrollIntoView({ behavior: 'smooth' });
-  }));
 
   /* ---------- Proyectos ----------
      Mientras ningún proyecto tenga enlace, se muestran juntos en una

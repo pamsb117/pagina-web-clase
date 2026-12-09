@@ -40,7 +40,7 @@ Para cambiarla, reemplaza esos archivos por otros con el mismo nombre (retrato v
 
 ## Enlaces directos a una materia
 
-Al elegir una materia o un tipo, la dirección cambia, por ejemplo:
+Al elegir una materia (en el selector «Todas las materias» de la biblioteca) o un tipo, la dirección cambia, por ejemplo:
 
 `https://pamsb117.github.io/pagina-web-clase/?materia=finanzas&tipo=libro`
 

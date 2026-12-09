@@ -31,7 +31,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/styles.css?v=13">
+  <link rel="stylesheet" href="css/styles.css?v=14">
   <script>document.documentElement.classList.add('js');</script>
 </head>
 <body>
@@ -75,7 +75,6 @@
       <nav class="nav" id="nav" aria-label="Navegación principal">
         <ul>
           <li><a href="#biblioteca">Biblioteca</a></li>
-          <li><a href="#materias">Materias</a></li>
           <li><a href="#proyectos">Proyectos</a></li>
           <li><a href="#videos">Enlaces</a></li>
           <li><a href="#sobre-mi">Sobre mí</a></li>
@@ -114,7 +113,7 @@
             Explorar la biblioteca
             <svg class="ico" aria-hidden="true"><use href="#i-flecha"/></svg>
           </a>
-          <a href="#materias" class="btn btn--ghost-light">Ver materias</a>
+          <a href="#sobre-mi" class="btn btn--ghost-light">Sobre mí</a>
         </div>
         </div>
 
@@ -182,7 +181,7 @@
           <div>
             <p class="eyebrow">Biblioteca</p>
             <h2>Todo el material, <em>en un solo lugar.</em></h2>
-            <p class="section__sub">Busca por tema y descarga con un clic desde Google Drive. Sin registros, sin anuncios y sin enlaces intermedios.</p>
+            <p class="section__sub">Organizado por las materias que he impartido. Busca por tema y descarga con un clic desde Google Drive, sin registros, anuncios ni enlaces intermedios.</p>
           </div>
         </header>
 
@@ -196,7 +195,15 @@
           <label class="search">
             <span class="sr-only">Buscar material</span>
             <svg class="ico" aria-hidden="true"><use href="#i-buscar"/></svg>
-            <input type="search" id="search" placeholder="Buscar: finanzas, liderazgo, plan de negocios…" autocomplete="off" enterkeyhint="search">
+            <input type="search" id="search" placeholder="Buscar: finanzas, liderazgo…" autocomplete="off" enterkeyhint="search">
+          </label>
+          <div class="filters">
+          <label class="chip chip--select" id="materiaChip">
+            <span class="sr-only">Filtrar por materia</span>
+            <select id="materiaSel">
+              <option value="">Todas las materias</option>
+            </select>
+            <svg class="ico" aria-hidden="true"><use href="#i-chevron"/></svg>
           </label>
           <div class="chips" role="group" aria-label="Filtrar por tipo">
             <button class="chip is-active" data-type="todos" aria-pressed="true">Todo</button>
@@ -204,6 +211,7 @@
             <button class="chip" data-type="presentacion" aria-pressed="false">Presentaciones</button>
             <button class="chip" data-type="curso" aria-pressed="false">Cursos</button>
             <button class="chip" data-type="taller" aria-pressed="false">Talleres</button>
+          </div>
           </div>
         </div>
 
@@ -235,26 +243,11 @@
       </div>
     </section>
 
-    <!-- ===================== MATERIAS ===================== -->
-    <section class="section section--tint" id="materias">
+    <!-- ===================== PROYECTOS ===================== -->
+    <section class="section section--tint" id="proyectos">
       <div class="container">
         <header class="section__head reveal">
           <span class="section__num">02</span>
-          <div>
-            <p class="eyebrow">Materias</p>
-            <h2>Materias que <em>he impartido.</em></h2>
-            <p class="section__sub">Elige una materia para ver solo su material en la biblioteca.</p>
-          </div>
-        </header>
-        <ol class="subjects" id="subjects"></ol>
-      </div>
-    </section>
-
-    <!-- ===================== PROYECTOS ===================== -->
-    <section class="section" id="proyectos">
-      <div class="container">
-        <header class="section__head reveal">
-          <span class="section__num">03</span>
           <div>
             <p class="eyebrow">Proyectos y trabajos</p>
             <h2>Lo que <em>se está haciendo.</em></h2>
@@ -266,10 +259,10 @@
     </section>
 
     <!-- ===================== VIDEOS Y ENLACES ===================== -->
-    <section class="section section--tint" id="videos">
+    <section class="section" id="videos">
       <div class="container">
         <header class="section__head reveal">
-          <span class="section__num">04</span>
+          <span class="section__num">03</span>
           <div>
             <p class="eyebrow">Videos y enlaces</p>
             <h2>Fuentes <em>recomendadas.</em></h2>
@@ -281,10 +274,10 @@
     </section>
 
     <!-- ===================== SOBRE MÍ ===================== -->
-    <section class="section" id="sobre-mi">
+    <section class="section section--tint" id="sobre-mi">
       <div class="container">
         <header class="section__head reveal">
-          <span class="section__num">05</span>
+          <span class="section__num">04</span>
           <div>
             <p class="eyebrow">Sobre mí</p>
             <h2>Docencia con <em>experiencia real.</em></h2>
@@ -328,10 +321,10 @@
     </section>
 
     <!-- ===================== AVISO ===================== -->
-    <section class="section section--tint" id="aviso">
+    <section class="section" id="aviso">
       <div class="container">
         <header class="section__head reveal">
-          <span class="section__num">06</span>
+          <span class="section__num">05</span>
           <div>
             <p class="eyebrow">Aviso</p>
             <h2>Derechos de autor <em>y uso del contenido.</em></h2>
@@ -369,7 +362,7 @@
     <section class="section section--dark" id="contacto">
       <div class="container contact">
         <div class="contact__intro reveal">
-          <p class="eyebrow eyebrow--light">07 · Contacto</p>
+          <p class="eyebrow eyebrow--light">06 · Contacto</p>
           <h2>¿Dudas o <em>sugerencias?</em></h2>
           <p class="section__sub">
             Tu opinión ayuda a mejorar este sitio: dime si algo no se entiende, si falta material o si un archivo no abre.
@@ -435,7 +428,6 @@
         <nav aria-label="Pie de página">
           <ul class="footer__nav">
             <li><a href="#biblioteca">Biblioteca</a></li>
-            <li><a href="#materias">Materias</a></li>
             <li><a href="#proyectos">Proyectos</a></li>
             <li><a href="#videos">Enlaces</a></li>
             <li><a href="#aviso">Aviso legal</a></li>
@@ -458,6 +450,6 @@
 
   <!-- Primero los datos (lo que se edita cada 4 meses), luego la lógica -->
   <script src="js/datos.js?v=6"></script>
-  <script src="js/main.js?v=10"></script>
+  <script src="js/main.js?v=11"></script>
 </body>
 </html>
