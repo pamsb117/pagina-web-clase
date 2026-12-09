@@ -631,7 +631,7 @@ body.menu-open { overflow: hidden; }
   background-color: var(--neu-bg); border-color: transparent; box-shadow: var(--neu-in);
 }
 .search:focus-within, .field input:focus, .field select:focus, .field textarea:focus {
-  border-color: var(--navy); box-shadow: var(--neu-in), 0 0 0 3px rgba(27, 51, 88, .18);
+  border-color: var(--navy); box-shadow: var(--neu-in), 0 0 0 3px rgba(27, 51, 88, .35);
 }
 .period, .note { background: var(--neu-bg); border-color: transparent; box-shadow: var(--neu-in-sm); }
 

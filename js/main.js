@@ -451,6 +451,16 @@
   filters.addEventListener('scroll', bordesFiltros, { passive: true });
   window.addEventListener('resize', bordesFiltros);
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(bordesFiltros);
+  // Con teclado, el filtro enfocado se centra para que no quede bajo el desvanecido
+  filters.addEventListener('focusin', (e) => {
+    if (filters.scrollWidth <= filters.clientWidth) return;
+    const el = e.target.closest('.chip');
+    if (!el) return;
+    const r = el.getBoundingClientRect(), f = filters.getBoundingClientRect();
+    if (r.left < f.left + 40 || r.right > f.right - 56) {
+      filters.scrollBy({ left: r.left + r.width / 2 - (f.left + f.width / 2), behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+    }
+  });
 
   /* ---------- Imprimir la lista de materiales ----------
      Al imprimir se muestran todas las materias (sin «Ver más»).

@@ -33,7 +33,7 @@
   <link rel="preload" href="fonts/inter-variable.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="fonts/instrument-serif.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="fonts/instrument-serif-italic.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="css/styles.css?v=19">
+  <link rel="stylesheet" href="css/styles.css?v=20">
   <script>document.documentElement.classList.add('js');</script>
 </head>
 <body>
@@ -67,7 +67,7 @@
   <!-- ===================== ENCABEZADO ===================== -->
   <header class="header" id="header">
     <div class="container header__inner">
-      <a href="#inicio" class="brand" aria-label="Inicio">
+      <a href="#inicio" class="brand">
         <span class="brand__mark" aria-hidden="true">OH</span>
         <span class="brand__text">
           <strong>Omar Hernández</strong>
@@ -124,8 +124,10 @@
         <!-- Retrato grande (tableta y escritorio) -->
         <figure class="hero__photo">
           <picture>
-            <source srcset="img/omar-hernandez.webp" type="image/webp">
-            <img src="img/omar-hernandez.jpg" alt="Omar Agustín Hernández González, profesor de administración y gestión empresarial" width="900" height="1002" fetchpriority="high">
+            <!-- Esta foto solo se ve desde 900 px; en celular no se descarga (ahí se usa el avatar) -->
+            <source media="(min-width: 900px)" srcset="img/omar-hernandez.webp" type="image/webp">
+            <source media="(min-width: 900px)" srcset="img/omar-hernandez.jpg">
+            <img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="Omar Agustín Hernández González, profesor de administración y gestión empresarial" width="900" height="1002" fetchpriority="high">
           </picture>
           <figcaption>
             <strong>Omar Agustín Hernández González</strong>
@@ -470,6 +472,6 @@
 
   <!-- Primero los datos (lo que se edita cada 4 meses), luego la lógica -->
   <script src="js/datos.js?v=7"></script>
-  <script src="js/main.js?v=15"></script>
+  <script src="js/main.js?v=16"></script>
 </body>
 </html>
