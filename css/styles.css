@@ -922,3 +922,20 @@ body.menu-open .to-top { opacity: 0; pointer-events: none; }
 .status { border-color: transparent; box-shadow: var(--neu-out-sm); }
 /* Espacio para que la sombra de los filtros no se corte al deslizar */
 .filters { margin-top: -6px; margin-bottom: -12px; padding-top: 6px; padding-bottom: 12px; }
+
+/* Accesos rápidos que se montan sobre la portada (desde 720 px):
+   la luz blanca del neumorfismo se veía como un brillo sobre el azul.
+   Aquí la tarjeta solo proyecta sombra hacia abajo, con un filo de luz interior. */
+@media (min-width: 720px) {
+  .quick { --neu-quick-edge: rgba(255, 255, 255, .75); --neu-quick-drop: rgba(11, 20, 36, .32); }
+  .quick__item {
+    box-shadow: inset 1px 1px 0 var(--neu-quick-edge), 0 18px 30px -18px var(--neu-quick-drop), 0 4px 10px -6px var(--neu-quick-drop);
+  }
+  .quick__item:hover {
+    box-shadow: inset 1px 1px 0 var(--neu-quick-edge), 0 24px 38px -20px var(--neu-quick-drop), 0 6px 14px -8px var(--neu-quick-drop);
+  }
+}
+@media screen and (min-width: 720px) and (prefers-color-scheme: dark) {
+  .quick { --neu-quick-edge: rgba(255, 255, 255, .08); --neu-quick-drop: rgba(0, 0, 0, .6); }
+  .quick__item { background: #151E31; }
+}
