@@ -25,11 +25,11 @@
   --ink-2: #1C1C1C;
   --text: #262626;
   --muted: #5E5E5E;
-  --subtle: #6E6E6E;   /* gris para textos secundarios (contraste AA) */
+  --subtle: #616161;   /* gris para textos secundarios (contraste AA sobre --tint) */
   --line: #E3E1DC;
   --line-strong: #CFCCC5;
-  --paper: #FBFAF7;
-  --tint: #F3F1EC;
+  --paper: #F1EFEA;
+  --tint: #E8E5DF;
   --white: #FFFFFF;
   --on-dark: #F5F4F0;
   --on-dark-muted: #A7B1C2;
@@ -115,8 +115,7 @@ button { font: inherit; cursor: pointer; color: inherit; }
 /* ---------- Encabezado ---------- */
 .header {
   position: sticky; top: 0; z-index: 60; height: var(--header-h);
-  background: rgba(11, 20, 36, .94);
-  backdrop-filter: saturate(160%) blur(14px); -webkit-backdrop-filter: saturate(160%) blur(14px);
+  background: var(--navy-950);
   border-bottom: 1px solid var(--line-dark);
   color: var(--on-dark);
   transition: transform .3s var(--ease);
@@ -229,8 +228,7 @@ body.menu-open { overflow: hidden; }
 .finder {
   position: sticky; top: var(--header-h); z-index: 20;
   margin: 0 -20px 8px; padding: 12px 20px;
-  background: rgba(251, 250, 247, .94);
-  backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+  background: var(--paper);
   border-bottom: 1px solid transparent;
   display: grid; gap: 10px;
   transition: border-color .2s, top .3s var(--ease);
@@ -331,7 +329,7 @@ body.menu-open { overflow: hidden; }
 /* Degradado que insinúa que hay más tarjetas debajo */
 .more.is-collapsed::before {
   content: ""; position: absolute; left: 0; right: 0; bottom: 100%; height: 96px; margin-bottom: 20px;
-  background: linear-gradient(to bottom, rgba(251, 250, 247, 0), var(--paper));
+  background: linear-gradient(to bottom, rgba(241, 239, 234, 0), var(--paper));
   pointer-events: none;
 }
 .more__btn { min-width: min(100%, 320px); }
@@ -500,7 +498,7 @@ body.menu-open { overflow: hidden; }
   .section { padding: 104px 0; }
   .section__head { margin-bottom: 48px; }
   .finder { margin: 0 -36px 8px; padding: 14px 36px; grid-template-columns: minmax(260px, 1fr) auto; align-items: center; }
-  .filters { margin: 0; padding: 0; }
+  .filters { margin: -6px -6px -12px; padding: 6px 6px 12px; }
   .files { grid-template-columns: repeat(2, 1fr); }
   .projects { grid-template-columns: repeat(3, 1fr); }
   .projects-soon { padding: 32px 36px; }
@@ -531,7 +529,7 @@ body.menu-open { overflow: hidden; }
   .hero__photo figcaption {
     position: absolute; left: 16px; right: 16px; bottom: 16px;
     display: flex; flex-direction: column; gap: 2px; padding: 14px 16px;
-    background: rgba(11, 20, 36, .82); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+    background: var(--navy-900);
     border: 1px solid rgba(245, 244, 240, .12); border-radius: var(--radius-sm);
   }
   .hero__photo figcaption strong { font-weight: 600; font-size: .875rem; color: var(--on-dark); }
@@ -565,184 +563,103 @@ body.menu-open { overflow: hidden; }
 }
 
 /* =========================================================
-   LIQUID GLASS (estilo iOS, versión sutil)
-   Solo en elementos flotantes: encabezado, buscador fijo,
-   accesos rápidos, menú y botones secundarios. Las tarjetas
-   de contenido se quedan sólidas para que se lean bien.
+   NEUMORFISMO (soft UI)
+   Tarjetas y controles son del mismo color que el fondo y
+   «salen» de él con dos sombras: luz arriba a la izquierda y
+   sombra abajo a la derecha. Los campos y lo que todavía no
+   se puede usar quedan «hundidos». Al tocar, todo se hunde.
+   El filtro activo y los botones principales conservan su azul,
+   para que el estado no dependa solo de la sombra.
    ========================================================= */
-:root {
-  --glass-blur: blur(20px) saturate(180%);
-  /* Vidrio claro */
-  --glass-light-bg: linear-gradient(180deg, rgba(255, 255, 255, .86) 0%, rgba(255, 255, 255, .68) 100%);
-  --glass-light-border: rgba(255, 255, 255, .7);
-  --glass-light-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, .9),
-    inset 0 -1px 0 rgba(255, 255, 255, .25),
-    0 10px 30px -14px rgba(11, 20, 36, .28),
-    0 1px 2px rgba(11, 20, 36, .06);
-  /* Vidrio oscuro */
-  --glass-dark-bg: linear-gradient(180deg, rgba(255, 255, 255, .10) 0%, rgba(255, 255, 255, .04) 100%);
-  --glass-dark-border: rgba(255, 255, 255, .14);
-  --glass-dark-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, .16),
-    inset 0 -1px 0 rgba(255, 255, 255, .04),
-    0 12px 32px -16px rgba(0, 0, 0, .55);
+
+/* Colores de luz y sombra según el fondo de cada zona */
+:root, .quick, .section, .form, .to-top {
+  --neu-bg: var(--paper);
+  --neu-dark: rgba(163, 153, 135, .48);
+  --neu-light: rgba(255, 255, 255, .95);
+}
+.section--tint { --neu-bg: var(--tint); --neu-dark: rgba(156, 145, 126, .5); }
+.header, .hero, .nav, .section--dark, .footer {
+  --neu-bg: var(--navy-950);
+  --neu-dark: rgba(0, 0, 0, .62);
+  --neu-light: rgba(48, 70, 110, .45);
+}
+/* Sombras compuestas: se declaran en cada zona para que usen sus colores */
+:root, .quick, .section, .form, .to-top, .header, .hero, .nav, .footer {
+  --neu-out: 6px 6px 14px var(--neu-dark), -6px -6px 14px var(--neu-light);
+  --neu-out-lg: 9px 9px 22px var(--neu-dark), -9px -9px 22px var(--neu-light);
+  --neu-out-sm: 3px 3px 7px var(--neu-dark), -3px -3px 7px var(--neu-light);
+  --neu-in: inset 4px 4px 9px var(--neu-dark), inset -4px -4px 9px var(--neu-light);
+  --neu-in-sm: inset 2px 2px 5px var(--neu-dark), inset -2px -2px 5px var(--neu-light);
+  --neu-pressed-color: inset 2px 2px 6px rgba(0, 0, 0, .38), inset -2px -2px 5px rgba(255, 255, 255, .1);
 }
 
-/* Encabezado: vidrio oscuro esmerilado */
-.header {
-  background: rgba(11, 20, 36, .95);
-  backdrop-filter: var(--glass-blur); -webkit-backdrop-filter: var(--glass-blur);
-  border-bottom: 1px solid rgba(255, 255, 255, .08);
-  box-shadow: inset 0 -1px 0 rgba(255, 255, 255, .03), 0 8px 24px -18px rgba(0, 0, 0, .6);
-}
-.brand__mark, .menu-toggle {
-  background: var(--glass-dark-bg);
-  border-color: var(--glass-dark-border);
-  box-shadow: var(--glass-dark-shadow);
-}
-
-/* Portada: resplandores suaves detrás para que el vidrio "refracte" */
-.hero::after {
-  content: ""; position: absolute; inset: 0; pointer-events: none;
-  background:
-    radial-gradient(38% 46% at 82% 18%, rgba(70, 110, 180, .28), transparent 70%),
-    radial-gradient(30% 40% at 12% 92%, rgba(44, 74, 120, .30), transparent 70%);
-}
-.hero__inner { z-index: 1; }
-.btn--ghost-light {
-  background: var(--glass-dark-bg);
-  border-color: var(--glass-dark-border);
-  box-shadow: var(--glass-dark-shadow);
-  backdrop-filter: var(--glass-blur); -webkit-backdrop-filter: var(--glass-blur);
-}
-.btn--ghost-light:hover { border-color: rgba(255, 255, 255, .35); background: rgba(255, 255, 255, .12); }
-.btn--light { box-shadow: inset 0 1px 0 rgba(255, 255, 255, 1), 0 10px 24px -12px rgba(0, 0, 0, .5); }
+/* Encabezado y portada */
+.header { box-shadow: 0 6px 16px -10px rgba(0, 0, 0, .6); }
+.brand__mark, .menu-toggle { background: var(--neu-bg); border-color: transparent; box-shadow: var(--neu-out-sm); }
+.menu-toggle[aria-expanded="true"] { box-shadow: var(--neu-in-sm); }
+.btn--light { box-shadow: var(--neu-out-sm); }
+.btn--ghost-light { background: var(--neu-bg); border-color: transparent; box-shadow: var(--neu-out-sm); }
+.btn--ghost-light:hover { border-color: transparent; box-shadow: var(--neu-out); }
 .hero__photo figcaption {
-  background: rgba(11, 20, 36, .45) !important;
-  backdrop-filter: blur(16px) saturate(170%) !important; -webkit-backdrop-filter: blur(16px) saturate(170%) !important;
-  border-color: var(--glass-dark-border) !important;
-  box-shadow: var(--glass-dark-shadow);
+  background: var(--navy-900) !important;
+  border-color: transparent !important;
+  box-shadow: 0 12px 24px -12px rgba(0, 0, 0, .6);
 }
+.contact__points li { padding: 12px 16px; border-radius: 14px; background: var(--neu-bg); box-shadow: var(--neu-out-sm); }
 
-/* Accesos rápidos: tarjetas de vidrio claro */
-.quick__item {
-  background: var(--glass-light-bg);
-  border-color: var(--glass-light-border);
-  box-shadow: var(--glass-light-shadow);
-  backdrop-filter: var(--glass-blur); -webkit-backdrop-filter: var(--glass-blur);
-  border-radius: 20px;
-}
-.quick__item:hover { border-color: rgba(27, 51, 88, .35); box-shadow: var(--glass-light-shadow), 0 16px 36px -18px rgba(11, 20, 36, .35); }
-
-/* Buscador fijo: barra de vidrio claro */
-.finder {
-  background: rgba(251, 250, 247, .58);
-  backdrop-filter: var(--glass-blur); -webkit-backdrop-filter: var(--glass-blur);
-}
-.finder.is-stuck { border-bottom-color: rgba(11, 20, 36, .06); box-shadow: 0 10px 24px -20px rgba(11, 20, 36, .4); }
-.search {
-  background: var(--glass-light-bg);
-  border-color: rgba(11, 20, 36, .10);
-  box-shadow: var(--glass-light-shadow);
-}
-.chip {
-  background: rgba(255, 255, 255, .6);
-  border-color: rgba(11, 20, 36, .10);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .9);
-}
-.chip.is-active { box-shadow: inset 0 1px 0 rgba(255, 255, 255, .22), 0 6px 14px -8px rgba(27, 51, 88, .7); }
-
-/* Botón «Ver todo el material» */
-.more__btn {
-  background: var(--glass-light-bg);
-  border-color: rgba(11, 20, 36, .12);
-  box-shadow: var(--glass-light-shadow);
-  backdrop-filter: var(--glass-blur); -webkit-backdrop-filter: var(--glass-blur);
-}
-
-/* Botones principales con brillo superior, como iOS */
-.btn--dark, .res__dl, .chip.is-active {
-  background-image: linear-gradient(180deg, rgba(255, 255, 255, .12), rgba(255, 255, 255, 0) 55%);
-}
-.btn--dark { box-shadow: inset 0 1px 0 rgba(255, 255, 255, .18), 0 10px 22px -12px rgba(27, 51, 88, .7); }
-
-/* Contacto: puntos informativos como píldoras de vidrio */
-.contact__points li {
-  padding: 12px 16px; border-radius: 14px;
-  background: var(--glass-dark-bg); border: 1px solid var(--glass-dark-border); box-shadow: var(--glass-dark-shadow);
-}
-
-/* Menú del celular: panel oscuro sólido con brillo superior de vidrio,
-   para que el texto se lea perfecto. */
+/* Menú del celular: panel sólido */
 @media (max-width: 1023px) {
-  .nav {
-    background: linear-gradient(180deg, var(--navy-900), var(--navy-950));
-    box-shadow: inset 0 1px 0 rgba(255, 255, 255, .08);
-  }
+  .nav { background: var(--navy-950); }
 }
 
-/* Navegadores sin desenfoque: fondos más opacos para que todo se lea */
-@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
-  .header, .nav { background: rgba(11, 20, 36, .97); }
-  .finder { background: rgba(251, 250, 247, .97); }
-  .quick__item, .search, .more__btn { background: #FFFFFF; }
+/* Tarjetas que salen del fondo */
+.quick__item, .group, .project, .projects-soon, .links a {
+  background: var(--neu-bg); border-color: transparent; box-shadow: var(--neu-out);
 }
+.quick__item { border-radius: 20px; }
+.quick__item:hover, .group:hover, .project:hover, .links a:hover { border-color: transparent; box-shadow: var(--neu-out-lg); }
+/* Materia sin material todavía: hundida, como algo que aún no se puede usar */
+.group--soon, .group--soon:hover { background: var(--neu-bg); box-shadow: var(--neu-in); }
 
-/* Con el menú abierto, el encabezado se vuelve sólido para que el panel
-   no se mezcle con el contenido de abajo (evita el vidrio sobre vidrio). */
-body.menu-open .header { background: var(--navy-950); backdrop-filter: none; -webkit-backdrop-filter: none; }
+/* Buscador fijo: mismo fondo que la sección */
+.finder { background: var(--neu-bg); }
+.finder.is-stuck { border-bottom-color: transparent; box-shadow: 0 12px 14px -12px var(--neu-dark); }
 
-/* =========================================================
-   DETALLES TÁCTILES (toque de neumorfismo, muy sutil)
-   - Campos "hundidos": sombra interior suave donde se escribe.
-   - Botones "presionados": se hunden un poco al tocarlos.
-   ========================================================= */
+/* Campos hundidos: donde se escribe */
+.search, .field input, .field select, .field textarea {
+  background-color: var(--neu-bg); border-color: transparent; box-shadow: var(--neu-in);
+}
+.search:focus-within, .field input:focus, .field select:focus, .field textarea:focus {
+  border-color: var(--navy); box-shadow: var(--neu-in), 0 0 0 3px rgba(27, 51, 88, .18);
+}
+.period, .note { background: var(--neu-bg); border-color: transparent; box-shadow: var(--neu-in-sm); }
 
-/* Campos hundidos */
-.search {
-  box-shadow:
-    inset 0 2px 4px rgba(11, 20, 36, .07),
-    inset 0 1px 1px rgba(11, 20, 36, .05),
-    0 1px 0 rgba(255, 255, 255, .9);
-}
-.search:focus-within {
-  box-shadow:
-    inset 0 2px 4px rgba(11, 20, 36, .06),
-    0 0 0 4px rgba(27, 51, 88, .10);
-}
-.field input, .field select, .field textarea {
-  box-shadow: inset 0 2px 3px rgba(11, 20, 36, .06), inset 0 1px 1px rgba(11, 20, 36, .04);
-}
-.field input:focus, .field select:focus, .field textarea:focus {
-  box-shadow: inset 0 2px 3px rgba(11, 20, 36, .05), 0 0 0 4px rgba(27, 51, 88, .12);
-}
+/* Filtros: salen del fondo; el activo se hunde y se pinta de azul */
+.chip { background: var(--neu-bg); border-color: transparent; box-shadow: var(--neu-out-sm); }
+.chip:hover { border-color: transparent; color: var(--ink); }
+.chip.is-active { background: var(--navy); border-color: transparent; color: var(--on-dark); box-shadow: var(--neu-pressed-color); }
 
-/* Botones presionados */
-.btn, .chip, .res__dl, .copy-btn, .menu-toggle, .quick__item, .links a {
+/* Botones */
+.btn--outline, .more__btn, .copy-btn { background: var(--neu-bg); border-color: transparent; box-shadow: var(--neu-out-sm); }
+.btn--outline:hover, .more__btn:hover, .copy-btn:hover { border-color: transparent; box-shadow: var(--neu-out); }
+.copy-btn--dark { color: var(--on-dark); }
+.btn--dark, .res__dl { box-shadow: var(--neu-out-sm); }
+
+/* ---------- Al tocar: todo se hunde ---------- */
+.btn, .chip, .res__dl, .copy-btn, .menu-toggle, .quick__item, .links a, .more__btn, .to-top {
   transition-property: background, color, border-color, box-shadow, transform;
   transition-duration: .18s;
   transition-timing-function: var(--ease);
   -webkit-tap-highlight-color: transparent;
 }
-.btn:active, .res__dl:active, .copy-btn:active {
-  transform: translateY(1px) scale(.985);
-  box-shadow: inset 0 2px 5px rgba(0, 0, 0, .22);
+.btn:active, .copy-btn:active, .more__btn:active, .chip:active, .menu-toggle:active {
+  transform: scale(.97); box-shadow: var(--neu-in-sm);
 }
-.btn--light:active, .btn--outline:active, .more__btn:active, .copy-btn:active {
-  box-shadow: inset 0 2px 5px rgba(11, 20, 36, .14);
+.btn--dark:active, .btn--light:active, .res__dl:active, .chip.is-active:active {
+  transform: scale(.97); box-shadow: var(--neu-pressed-color);
 }
-.chip:active {
-  transform: scale(.96);
-  box-shadow: inset 0 2px 4px rgba(11, 20, 36, .14);
-}
-.chip.is-active:active { box-shadow: inset 0 2px 4px rgba(0, 0, 0, .3); }
-.menu-toggle:active { transform: scale(.94); box-shadow: inset 0 2px 5px rgba(0, 0, 0, .35); }
-.quick__item:active {
-  transform: translateY(0) scale(.985);
-  box-shadow: inset 0 2px 6px rgba(11, 20, 36, .10), 0 4px 12px -8px rgba(11, 20, 36, .2);
-}
-.links a:active { transform: scale(.99); box-shadow: inset 0 2px 5px rgba(11, 20, 36, .08); }
+.quick__item:active, .links a:active { transform: scale(.99); box-shadow: var(--neu-in); }
 
 @media (prefers-reduced-motion: reduce) {
   .btn:active, .chip:active, .quick__item:active, .links a:active, .menu-toggle:active, .res__dl:active, .copy-btn:active { transform: none; }
@@ -796,21 +713,15 @@ body.menu-open .header { background: var(--navy-950); backdrop-filter: none; -we
 .contact__mail span { display: block; font-size: .875rem; color: var(--on-dark-muted); margin-bottom: 6px; }
 .contact__mail p { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; margin: 0; }
 .mail-direct { display: inline-block; padding: 8px 0; color: var(--on-dark); font-weight: 600; font-size: 1.0625rem; word-break: break-all; }
-.copy-btn--dark {
-  color: var(--on-dark); border-color: var(--glass-dark-border);
-  background: var(--glass-dark-bg); box-shadow: var(--glass-dark-shadow);
-}
-.copy-btn--dark:active { box-shadow: inset 0 2px 5px rgba(0, 0, 0, .35); }
 
-/* Botón flotante para volver arriba (vidrio) */
+/* Botón flotante para volver arriba */
 .to-top {
   position: fixed; z-index: 50; right: 16px; bottom: calc(16px + env(safe-area-inset-bottom));
   height: 48px; display: inline-flex; align-items: center; gap: 6px; padding: 0 18px 0 14px; border-radius: 999px;
   font-size: .875rem; font-weight: 600;
   color: var(--navy-950); text-decoration: none;
-  background: var(--glass-light-bg); border: 1px solid rgba(11, 20, 36, .14);
-  box-shadow: var(--glass-light-shadow);
-  backdrop-filter: var(--glass-blur); -webkit-backdrop-filter: var(--glass-blur);
+  background: var(--neu-bg); border: 0;
+  box-shadow: var(--neu-out-sm), 0 10px 22px -10px rgba(11, 20, 36, .35);
   opacity: 0; transform: translateY(12px); pointer-events: none;
   transition: opacity .25s var(--ease), transform .25s var(--ease), box-shadow .18s;
 }
@@ -818,11 +729,8 @@ body.menu-open .header { background: var(--navy-950); backdrop-filter: none; -we
 .to-top.is-visible { opacity: 1; transform: none; pointer-events: auto; }
 .footer .to-top { color: var(--navy-950); text-decoration: none; }
 .to-top .ico { transform: rotate(180deg); width: 22px; height: 22px; stroke-width: 1.8; }
-.to-top:active { transform: scale(.94); box-shadow: inset 0 2px 5px rgba(11, 20, 36, .16); }
+.to-top:active { transform: scale(.95); box-shadow: var(--neu-in-sm); }
 body.menu-open .to-top { opacity: 0; pointer-events: none; }
-@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
-  .to-top { background: #FFFFFF; }
-}
 
 /* Portada más corta en celular: la biblioteca queda más cerca */
 @media (max-width: 719px) {
@@ -889,38 +797,23 @@ body.menu-open .to-top { opacity: 0; pointer-events: none; }
     --navy-tint: #1F2D49;
     --error: #FF8A7A;
     --shadow: 0 1px 2px rgba(0, 0, 0, .3), 0 10px 26px -12px rgba(0, 0, 0, .6);
-    --glass-light-bg: linear-gradient(180deg, rgba(34, 47, 73, .9) 0%, rgba(24, 34, 56, .78) 100%);
-    --glass-light-border: rgba(255, 255, 255, .08);
-    --glass-light-shadow: inset 0 1px 0 rgba(255, 255, 255, .07), 0 10px 30px -14px rgba(0, 0, 0, .6);
   }
+  /* Neumorfismo oscuro: sombra negra y luz azulada muy tenue */
+  :root, .quick, .section:not(.section--dark), .form, .to-top {
+    --neu-dark: rgba(0, 0, 0, .6);
+    --neu-light: rgba(46, 62, 94, .42);
+  }
+  .section--tint { --neu-dark: rgba(0, 0, 0, .66); --neu-light: rgba(52, 70, 104, .42); }
   /* Íconos y enlaces de acento: azul claro para que se lean sobre fondo oscuro */
   .res__icon, .links__icon, .status .ico, .note .ico, .period .ico, .projects-soon__intro .ico,
   .status a, .group__drive, .print-btn, .quick__item .ico { color: #A3B8DD; }
   .btn--dark:hover, .res__dl:hover { background-color: #406AA8; }
   .btn--light:hover, .nav__cta a:hover { background: #FFFFFF; }
   /* Superficies que tenían blanco fijo */
-  .finder { background: rgba(14, 20, 32, .72); }
-  .finder.is-stuck { border-bottom-color: var(--line); box-shadow: 0 10px 24px -20px rgba(0, 0, 0, .8); }
   .more.is-collapsed::before { background: linear-gradient(to bottom, rgba(14, 20, 32, 0), var(--paper)); }
-  .group--soon { background: rgba(24, 34, 56, .5); }
-  .chip { background: rgba(255, 255, 255, .04); border-color: var(--line-strong); box-shadow: none; }
-  .chip:hover { border-color: var(--muted); }
-  .chip.is-active { border-color: var(--navy); }
-  .search, .more__btn { border-color: var(--line-strong); }
-  .search { box-shadow: inset 0 2px 4px rgba(0, 0, 0, .25); }
-  .quick__item:hover { border-color: rgba(163, 184, 221, .35); }
-  .copy-btn { border-color: var(--line-strong); }
-  .form { border: 1px solid var(--line); }
-  .field input, .field select, .field textarea { box-shadow: inset 0 2px 3px rgba(0, 0, 0, .25); }
   .about__photo img, .hero__photo img { filter: brightness(.94); }
-  .to-top, .footer .to-top { color: var(--ink); border-color: var(--line-strong); }
+  .to-top, .footer .to-top { color: var(--ink); }
   .section--dark { border-top: 1px solid var(--line); }
-}
-@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
-  @media screen and (prefers-color-scheme: dark) {
-    .finder { background: rgba(14, 20, 32, .97); }
-    .quick__item, .search, .more__btn, .to-top { background: var(--white); }
-  }
 }
 
 /* ---------- Impresión ---------- */
@@ -1014,8 +907,8 @@ body.menu-open .to-top { opacity: 0; pointer-events: none; }
 .chip__n { font-size: .8125rem; font-weight: 600; color: var(--subtle); font-variant-numeric: tabular-nums; }
 .chip__n:empty { display: none; }
 .chip.is-active .chip__n { color: rgba(245, 244, 240, .75); }
-.chip:disabled { opacity: .45; cursor: not-allowed; }
-.chip:disabled:hover { color: var(--muted); border-color: var(--line-strong); }
+.chip:disabled { opacity: .45; cursor: not-allowed; box-shadow: none; }
+.chip:disabled:hover { color: var(--muted); border-color: transparent; }
 .chip:disabled:active { transform: none; box-shadow: none; }
 
 /* Búsqueda sin resultados: materias como salida */
@@ -1023,3 +916,9 @@ body.menu-open .to-top { opacity: 0; pointer-events: none; }
 .empty__sug[hidden] { display: none; }
 .empty__sug p { font-size: .9375rem; }
 .empty__chips { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; max-width: 36rem; }
+
+/* Neumorfismo en piezas que se definen más arriba en el archivo */
+.period { background: var(--neu-bg); border-color: transparent; box-shadow: var(--neu-in-sm); }
+.status { border-color: transparent; box-shadow: var(--neu-out-sm); }
+/* Espacio para que la sombra de los filtros no se corte al deslizar */
+.filters { margin-top: -6px; margin-bottom: -12px; padding-top: 6px; padding-bottom: 12px; }
