@@ -69,6 +69,22 @@ Notas:
 - La cuenta gratuita de Google tiene 15 GB. Para más de 20 GB, se puede usar Google One o repartir el material en varias cuentas.
 - En archivos de más de 100 MB, Google muestra un aviso de «no se pudo analizar en busca de virus» antes de descargar. Es normal.
 
+## Periodo de actualización
+
+Debajo del título de la biblioteca aparece un sello con la última actualización y la próxima, por ejemplo «Actualizado: Diciembre 2026 · Próxima actualización: Abril 2027». La próxima se calcula sola: cuatro meses después de lo que diga `actualizado` en `js/datos.js`. También se menciona en Proyectos, en Contacto y en el pie de página.
+
+Para que funcione, `actualizado` debe tener el mes y el año, por ejemplo `'Abril 2027'`.
+
+## Modo oscuro
+
+Si el celular o la computadora del visitante está en modo oscuro, el sitio cambia solo a una versión oscura con la misma paleta azul marino. No hay que configurar nada.
+
+## Imprimir la lista de materiales
+
+Al final de la biblioteca hay un botón «Imprimir la lista de materiales». Imprime (o guarda como PDF) solo la biblioteca, completa, con un encabezado que incluye el nombre del profe, el periodo y la dirección del sitio. Sirve para repartirla en clase.
+
+Si alguien imprime la página entera (Ctrl + P), sale en blanco y negro, sin menús ni botones, y con el aviso legal desplegado.
+
 ## Formulario de contacto
 
 El formulario no usa ningún servicio externo: al pulsar «Abrir mi correo para enviar» se abre la app de correo del visitante (Gmail, Outlook, Mail de iPhone…) con el asunto y el mensaje ya escritos. El visitante solo pulsa «Enviar» y el mensaje llega al correo del profe.

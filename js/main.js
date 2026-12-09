@@ -33,9 +33,33 @@
   const ICONO_ENLACE = { Video: 'video', Sitio: 'sitio', Revista: 'revista' };
   const materiaPorId = Object.fromEntries(MATERIAS.map((m) => [m.id, m]));
 
+  /* ---------- Periodo: última y próxima actualización ----------
+     Se calcula sola a partir de SITIO.actualizado (p. ej. «Diciembre 2026»):
+     la próxima es cuatro meses después («Abril 2027»).                    */
+  const MESES = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'];
+  function proximaActualizacion(texto) {
+    const m = norm(texto || '').match(/([a-z]+)\s+(?:de\s+)?(\d{4})/);
+    if (!m) return '';
+    const i = MESES.indexOf(m[1] === 'setiembre' ? 'septiembre' : m[1]);
+    if (i < 0) return '';
+    const mes = MESES[(i + 4) % 12];
+    const anio = Number(m[2]) + Math.floor((i + 4) / 12);
+    return mes.charAt(0).toUpperCase() + mes.slice(1) + ' ' + anio;
+  }
+  const actualizado = (SITIO.actualizado || '').trim();
+  const proxima = proximaActualizacion(actualizado);
+
   /* ---------- Pie ---------- */
   $('#year').textContent = new Date().getFullYear();
-  $('#updated').textContent = SITIO.actualizado;
+  $('#updated').textContent = actualizado + (proxima ? ` · Próxima: ${proxima}` : '');
+
+  if (actualizado) {
+    const period = $('#period');
+    period.innerHTML = `${icon('reloj')}<span>Actualizado: <strong>${esc(actualizado)}</strong>` +
+      (proxima ? `<span class="period__sep" aria-hidden="true">·</span>Próxima actualización: <strong>${esc(proxima)}</strong>` : '') + '</span>';
+    period.hidden = false;
+  }
+  if (proxima) $('#contactUpdate').textContent = `El material se actualiza cada cuatro meses; la próxima vez, en ${proxima.toLowerCase()}.`;
 
   /* ---------- Menú en celular ---------- */
   const toggle = $('#menuToggle');
@@ -349,7 +373,7 @@
     projects.classList.add('projects--soon');
     projects.innerHTML = `
       <div class="projects-soon reveal">
-        <p class="projects-soon__intro">${icon('reloj')}<span><strong>En preparación.</strong> Los proyectos del cuatrimestre se publican en la próxima actualización del sitio.</span></p>
+        <p class="projects-soon__intro">${icon('reloj')}<span><strong>En preparación.</strong> Los proyectos del cuatrimestre se publican en la próxima actualización del sitio${proxima ? ` (${esc(proxima.toLowerCase())})` : ''}.</span></p>
         <ul class="projects-soon__list">
           ${PROYECTOS.map((p) => `
             <li>
@@ -387,6 +411,39 @@
   filters.addEventListener('scroll', bordesFiltros, { passive: true });
   window.addEventListener('resize', bordesFiltros);
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(bordesFiltros);
+
+  /* ---------- Imprimir la lista de materiales ----------
+     Al imprimir se muestran todas las materias (sin «Ver más»).
+     Con el botón se imprime solo la biblioteca, con un encabezado propio. */
+  const urlSitio = (($('meta[property="og:url"]') || {}).content || '').replace(/^https?:\/\//, '').replace(/\/$/, '');
+  $('#printMeta').textContent = [
+    [actualizado && `Actualizado: ${actualizado}`, proxima && `Próxima actualización: ${proxima}`].filter(Boolean).join(' · '),
+    urlSitio && `Descarga el material en ${urlSitio}`
+  ].filter(Boolean).join('\n');
+
+  let expandidoAntes = null;
+  let avisosCerrados = [];
+  window.addEventListener('beforeprint', () => {
+    // El aviso legal se imprime completo
+    avisosCerrados = $$('.accordion details:not([open])');
+    avisosCerrados.forEach((d) => { d.open = true; });
+    expandidoAntes = state.expandido;
+    state.expandido = true;
+    renderFiles({ keep: true });
+  });
+  window.addEventListener('afterprint', () => {
+    document.body.classList.remove('print-lista');
+    avisosCerrados.forEach((d) => { d.open = false; });
+    avisosCerrados = [];
+    if (expandidoAntes !== null) { state.expandido = expandidoAntes; expandidoAntes = null; renderFiles({ keep: true }); }
+  });
+  if (typeof window.print === 'function') {
+    $('#libActions').hidden = false;
+    $('#printBtn').addEventListener('click', () => {
+      document.body.classList.add('print-lista');
+      window.print();
+    });
+  }
 
   /* ---------- Aviso: material en camino ---------- */
   $('#status').hidden = ARCHIVOS.some(tieneUrl);
