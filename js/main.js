@@ -108,6 +108,7 @@
     const texto = materiaSel.options[materiaSel.selectedIndex].text;
     const ancho = regla.measureText(texto).width + parseFloat(cs.paddingLeft) + parseFloat(cs.paddingRight);
     materiaSel.style.width = Math.ceil(ancho + 2) + 'px';
+    requestAnimationFrame(() => bordesFiltros());
   }
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(ajustarSelector);
 
@@ -371,6 +372,21 @@
         <span class="links__go">${icon('externo')}</span>
       </a>
     </li>`).join('');
+
+  // 3, 6, 9… enlaces se acomodan en 3 columnas; el resto, en 2
+  const nEnlaces = ENLACES.filter((l) => l.url).length;
+  $('#links').classList.toggle('links--3', nEnlaces % 3 === 0);
+
+  /* ---------- Filtros deslizables: degradado donde hay más opciones ---------- */
+  const filters = $('.filters');
+  const bordesFiltros = () => {
+    const max = filters.scrollWidth - filters.clientWidth;
+    filters.classList.toggle('fade-l', filters.scrollLeft > 4);
+    filters.classList.toggle('fade-r', filters.scrollLeft < max - 4);
+  };
+  filters.addEventListener('scroll', bordesFiltros, { passive: true });
+  window.addEventListener('resize', bordesFiltros);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(bordesFiltros);
 
   /* ---------- Aviso: material en camino ---------- */
   $('#status').hidden = ARCHIVOS.some(tieneUrl);
