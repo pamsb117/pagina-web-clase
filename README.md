@@ -44,6 +44,8 @@ Escribe el tamaño del archivo en `peso` (por ejemplo `peso: '12 MB'`). Se muest
 
 Mientras el sitio es de prueba, cuatro materias tienen un libro abierto y gratuito de OpenStax marcado como «Ejemplo», para que se pueda probar cómo funcionan los botones. Cuando esté el material real, borra esas líneas (las que dicen `ejemplo: true`) o cámbiales `titulo` y `url` y quítales `ejemplo`, `idioma` y `formato: 'WEB'`. El revisor de enlaces avisa mientras quede alguna.
 
+También son de ejemplo dos proyectos (el catálogo de tesis TESIUNAM y un libro de OpenStax con casos de emprendedores) y el enlace «Clases grabadas» (Khan Academy, en inglés). En `PROYECTOS` y `ENLACES` llevan `ejemplo: true`; los proyectos usan `enlaceTexto` para el texto del botón. Bórralos o cámbialos igual que en la biblioteca.
+
 ## Foto del profe
 
 Está en la carpeta `img/` en dos tamaños, cada uno en JPG y WebP (formato más ligero):

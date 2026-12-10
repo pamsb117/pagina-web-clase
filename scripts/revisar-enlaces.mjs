@@ -50,6 +50,8 @@ agregar(SITIO.driveBiblioteca, 'Carpeta principal de la biblioteca');
 MATERIAS.forEach((m) => agregar(m.drive, `Materia «${m.nombre}» (carpeta)`));
 ARCHIVOS.forEach((f) => agregar(f.url, `Biblioteca: ${f.titulo} · ${(MATERIAS.find((m) => m.id === f.materia) || {}).nombre || f.materia}`));
 PROYECTOS.forEach((p) => agregar(p.url, `Proyecto: ${p.titulo}`));
+PROYECTOS.forEach((p) => { if (p.ejemplo) avisos.push(`Proyecto «${p.titulo}»: es material de ejemplo; bórralo cuando esté el material real.`); });
+ENLACES.forEach((e) => { if (e.ejemplo) avisos.push(`Enlace «${e.titulo}»: es material de ejemplo; bórralo cuando esté el material real.`); });
 ENLACES.forEach((e) => agregar(e.url, `Enlace: ${e.titulo}`));
 
 const esDrive = (u) => /(^|\.)google\.com$/.test(u.hostname) && /^(drive|docs)\./.test(u.hostname);
