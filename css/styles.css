@@ -337,7 +337,7 @@ body.menu-open { overflow: hidden; }
 .more__btn:hover .more__ico { transform: translateY(2px); }
 .more__btn[aria-expanded="true"] .more__ico,
 .more__btn[aria-expanded="true"]:hover .more__ico { transform: rotate(180deg); }
-.group--new { animation: aparecer .5s var(--ease) both; }
+.group--new { animation: aparecer .45s var(--ease) backwards; animation-delay: calc(min(var(--i, 0), 6) * 55ms); }
 @keyframes aparecer { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
 .drive-all { margin-top: 20px; }
 .drive-all[hidden] { display: none; }
@@ -1092,4 +1092,66 @@ body.menu-open .to-top { opacity: 0; pointer-events: none; }
   .hero::before { background-image: linear-gradient(rgba(255,255,255,.045) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.045) 1px, transparent 1px); }
   .hero__title em, .hero .creds dt span { color: #A3B8DD; }
   .hero .btn--light:hover { background: #406AA8; }
+}
+
+/* =========================================================
+   ANIMACIONES
+   Cortas (menos de medio segundo de movimiento), solo opacidad y
+   posición, y desactivadas si el dispositivo pide reducir movimiento
+   (regla general de prefers-reduced-motion más arriba).
+   ========================================================= */
+:root { --resorte: cubic-bezier(.34, 1.56, .64, 1); }
+
+/* 1. Entrada de la portada: los elementos aparecen uno tras otro */
+@keyframes entra { from { opacity: 0; transform: translateY(16px); } }
+@keyframes entra-foto { from { opacity: 0; transform: translateY(12px) scale(.98); } }
+@media screen {
+  .js .hero__avatar, .js .hero .eyebrow, .js .hero__title, .js .hero__lead,
+  .js .hero__actions, .js .creds, .js .quick__item { animation: entra .6s var(--ease) backwards; }
+  .js .hero__photo { animation: entra-foto .7s var(--ease) backwards .08s; }
+  .js .hero .eyebrow { animation-delay: .05s; }
+  .js .hero__title { animation-delay: .1s; }
+  .js .hero__lead { animation-delay: .18s; }
+  .js .hero__actions { animation-delay: .26s; }
+  .js .creds { animation-delay: .34s; }
+  .js .quick__item:nth-child(1) { animation-delay: .4s; }
+  .js .quick__item:nth-child(2) { animation-delay: .45s; }
+  .js .quick__item:nth-child(3) { animation-delay: .5s; }
+  .js .quick__item:nth-child(4) { animation-delay: .55s; }
+}
+
+/* 2. Botones con resorte: se hunden rápido y regresan con un pequeño rebote */
+.btn, .chip, .res__dl, .menu-toggle, .copy-btn, .more__btn, .quick__item, .links a, .to-top, .print-btn {
+  transition: background-color .25s var(--ease), color .25s var(--ease), border-color .25s var(--ease),
+              box-shadow .25s var(--ease), opacity .25s var(--ease), transform .45s var(--resorte);
+}
+.btn:active, .chip:active, .res__dl:active, .menu-toggle:active, .copy-btn:active, .more__btn:active,
+.quick__item:active, .links a:active, .to-top:active, .print-btn:active { transition-duration: .1s; }
+
+/* 4. Cifra que cuenta: números de ancho fijo para que no «baile» */
+.contador { font-variant-numeric: tabular-nums; }
+
+/* 5. Detalles: flechas que se deslizan con el dedo o el mouse */
+.quick__arrow, .links__go, .btn .ico { transition: transform .4s var(--resorte), color .25s var(--ease); }
+.quick__item:hover .quick__arrow, .quick__item:active .quick__arrow { transform: translateX(4px); }
+.links a:active .links__go { color: var(--navy); transform: translate(2px, -2px); }
+.btn:active .ico { transform: translateX(3px); }
+
+/* 5. Línea que se desliza bajo la sección activa del menú (escritorio) */
+.nav__ind { display: none; }
+@media (min-width: 1024px) {
+  .nav { position: relative; }
+  .js .nav li:not(.nav__cta) a::after { display: none; }
+  .nav__ind {
+    display: block; position: absolute; left: 0; top: 0; height: 1.5px; width: 0;
+    border-radius: 2px; background: var(--navy); opacity: 0; pointer-events: none;
+    transition: opacity .25s var(--ease);
+  }
+  .nav__ind.is-listo { transition: transform .45s var(--ease), width .45s var(--ease), opacity .25s var(--ease); }
+}
+@media screen and (min-width: 1024px) and (prefers-color-scheme: dark) {
+  .nav__ind { background: #A3B8DD; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .quick__item:active .quick__arrow, .links a:active .links__go, .btn:active .ico { transform: none; }
 }
