@@ -152,19 +152,26 @@
   }
 
   // Una fila de recurso: ícono, título, tipo y formato, y su botón (o «En preparación»)
+  // Una página web (formato 'WEB') se abre; un archivo se descarga
+  const esWeb = (f) => /^web$/i.test((f.formato || '').trim());
   function filaRecurso(f, m) {
     const carpeta = esCarpeta(f.url);
-    const meta = [TIPOS[f.tipo], f.formato, f.peso].filter(Boolean).map(esc).join(' · ');
-    const accion = carpeta ? 'Abrir carpeta' : 'Descargar';
+    const web = esWeb(f) && !carpeta;
+    const formato = web ? 'Web' : f.formato;
+    const meta = [TIPOS[f.tipo], formato, f.peso, f.idioma].filter(Boolean).map(esc).join(' · ');
+    const accion = carpeta ? 'Abrir carpeta' : web ? 'Abrir' : 'Descargar';
+    const detalle = carpeta ? 'carpeta de Google Drive' : web ? ['página web', f.idioma].filter(Boolean).join(', ').toLowerCase() : [f.formato, f.peso, f.idioma].filter(Boolean).join(', ');
+    const listo = tieneUrl(f);
+    const etiquetas = (listo && f.nuevo ? '<span class="tag tag--nuevo">Nuevo</span>' : '') + (f.ejemplo ? '<span class="tag">Ejemplo</span>' : '');
     return `
       <li class="res${tieneUrl(f) ? '' : ' res--soon'}">
         <span class="res__icon">${icon(carpeta ? 'carpeta' : f.tipo)}</span>
         <span class="res__body">
-          <span class="res__title">${esc(f.titulo)}</span>
+          <span class="res__title">${esc(f.titulo)}${etiquetas ? ` <span class="res__tags">${etiquetas}</span>` : ''}</span>
           <span class="res__meta">${meta}</span>
         </span>
         ${tieneUrl(f)
-          ? `<a class="res__dl" href="${esc(enlace(f.url))}" target="_blank" rel="noopener noreferrer" aria-label="${esc(accion + ': ' + f.titulo + ' de ' + m.nombre + (carpeta ? ' (carpeta de Google Drive)' : ` (${[f.formato, f.peso].filter(Boolean).join(', ')})`))}">${accion}${icon(carpeta ? 'externo' : 'descarga')}</a>`
+          ? `<a class="res__dl" href="${esc(enlace(f.url))}" target="_blank" rel="noopener noreferrer" aria-label="${esc(`${accion}: ${f.titulo} de ${m.nombre}${detalle ? ` (${detalle})` : ''}`)}">${accion}${icon(carpeta || web ? 'externo' : 'descarga')}</a>`
           : '<span class="res__soon">En preparación</span>'}
       </li>`;
   }
@@ -173,7 +180,9 @@
   // compacta: lo que tendrá y el sello «En preparación», sin botones.
   function tarjetaMateria({ m, items }, nueva) {
     const listos = items.some(tieneUrl);
-    const meta = [m.nivel, plural(items.length, 'recurso', 'recursos')].filter(Boolean).map(esc).join(' · ');
+    const nuevos = items.filter((f) => f.nuevo && tieneUrl(f)).length;
+    const meta = [m.nivel, plural(items.length, 'recurso', 'recursos')].filter(Boolean).map(esc).join(' · ') +
+      (nuevos ? ` · <span class="group__nuevos">${plural(nuevos, 'nuevo', 'nuevos')}</span>` : '');
     const cuerpo = listos
       ? `<ul class="group__items">${items.map((f) => filaRecurso(f, m)).join('')}</ul>`
       : `<ul class="group__types">${items.map((f) => `<li>${esc(f.titulo)}</li>`).join('')}</ul>
@@ -626,7 +635,7 @@
   const form = $('#contactForm');
   const ok = $('#formOk');
   const fail = $('#formFail');
-  const correo = (SITIO.correo || '').trim();
+  const correo = (SITIO.correo || '').replace(/\s*\[\s*arroba\s*\]\s*/i, '@').replace(/\s+/g, '');
 
   const rules = {
     nombre: (v) => v.trim().length >= 3 || 'Escribe tu nombre.',

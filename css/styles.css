@@ -989,3 +989,22 @@ body.menu-open .to-top { opacity: 0; pointer-events: none; }
   .group__head { padding-right: 56pt !important; min-height: 48pt; }
   .qr-dialog { display: none !important; }
 }
+
+/* =========================================================
+   ETIQUETAS «NUEVO» Y «EJEMPLO»
+   ========================================================= */
+.res__tags { display: inline-flex; flex-wrap: wrap; gap: 4px; vertical-align: 1px; }
+.tag {
+  display: inline-block; padding: 1px 7px; border-radius: 999px;
+  font-size: .6875rem; font-weight: 600; letter-spacing: .04em; line-height: 1.5; white-space: nowrap;
+  color: var(--muted); background: var(--neu-bg); box-shadow: var(--neu-in-sm);
+}
+.tag--nuevo { color: var(--on-dark); background: var(--navy); box-shadow: none; }
+.group__nuevos { font-weight: 600; color: var(--navy); }
+@media screen and (prefers-color-scheme: dark) {
+  .group__nuevos { color: #A3B8DD; }
+  .tag--nuevo { background: #34578E; }
+}
+@media print {
+  .tag { border: 1px solid #000; padding: 0 5px; }
+}
