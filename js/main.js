@@ -90,14 +90,37 @@
     }
   });
 
+  /* ---------- Línea que se desliza bajo la sección activa (escritorio) ---------- */
+  const indicador = document.createElement('span');
+  indicador.className = 'nav__ind';
+  indicador.setAttribute('aria-hidden', 'true');
+  nav.appendChild(indicador);
+  const escritorio = matchMedia('(min-width: 1024px)');
+  function moverIndicador() {
+    const a = navLinks.find((l) => l.getAttribute('aria-current') === 'true' && !l.closest('.nav__cta'));
+    if (!escritorio.matches || !a) { indicador.style.opacity = '0'; return; }
+    const n = nav.getBoundingClientRect();
+    const r = a.getBoundingClientRect();
+    indicador.style.width = `${r.width}px`;
+    indicador.style.transform = `translate(${r.left - n.left}px, ${r.bottom - n.top + 7}px)`;
+    indicador.style.opacity = '1';
+    // La primera vez se coloca sin deslizarse
+    if (!indicador.classList.contains('is-listo')) requestAnimationFrame(() => indicador.classList.add('is-listo'));
+  }
+  window.addEventListener('resize', moverIndicador);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(moverIndicador);
+
   /* ---------- Sección activa en el menú ---------- */
   if ('IntersectionObserver' in window) {
     const porId = {};
     navLinks.forEach((a) => { porId[a.getAttribute('href').slice(1)] = a; });
-    const marcar = (id) => navLinks.forEach((a) => {
-      if (a === porId[id]) a.setAttribute('aria-current', 'true');
-      else a.removeAttribute('aria-current');
-    });
+    const marcar = (id) => {
+      navLinks.forEach((a) => {
+        if (a === porId[id]) a.setAttribute('aria-current', 'true');
+        else a.removeAttribute('aria-current');
+      });
+      moverIndicador();
+    };
     const spy = new IntersectionObserver((entries) => {
       entries.forEach((e) => { if (e.isIntersecting) marcar(e.target.id); });
     }, { rootMargin: '-45% 0px -50% 0px' });
@@ -108,6 +131,7 @@
      BIBLIOTECA: búsqueda + filtro por tipo + filtro por materia
      ========================================================= */
   const state = { tipo: 'todos', materia: null, texto: '', expandido: false };
+  let idsPrevios = null;
   const list = $('#files');
   const count = $('#count');
   const empty = $('#empty');
@@ -178,7 +202,9 @@
 
   // Una materia. Si todavía no tiene ningún enlace, se muestra en versión
   // compacta: lo que tendrá y el sello «En preparación», sin botones.
-  function tarjetaMateria({ m, items }, nueva) {
+  // orden >= 0: la tarjeta entra con animación, en cascada según su orden
+  function tarjetaMateria({ m, items }, orden = -1) {
+    const nueva = orden >= 0;
     const listos = items.some(tieneUrl);
     const nuevos = items.filter((f) => f.nuevo && tieneUrl(f)).length;
     const meta = [m.nivel, plural(items.length, 'recurso', 'recursos')].filter(Boolean).map(esc).join(' · ') +
@@ -188,7 +214,7 @@
       : `<ul class="group__types">${items.map((f) => `<li>${esc(f.titulo)}</li>`).join('')}</ul>
          <p class="group__badge">${icon('reloj')}En preparación</p>`;
     return `
-      <li class="group${listos ? '' : ' group--soon'}${nueva ? ' group--new' : ''}">
+      <li class="group${listos ? '' : ' group--soon'}${nueva ? ' group--new' : ''}"${nueva ? ` style="--i:${orden}"` : ''}>
         <header class="group__head">
           <span class="group__qr" data-qr="${esc(m.id)}" aria-hidden="true"></span>
           <h3 class="group__name">${esc(m.nombre)}</h3>
@@ -249,7 +275,19 @@
     const visibles = gruposVisibles.reduce((n, g) => n + g.items.length, 0);
     const gruposOcultos = grupos.length - gruposVisibles.length;
 
-    list.innerHTML = gruposVisibles.map((g, i) => tarjetaMateria(g, state.expandido && i >= lim)).join('');
+    // Animación en cascada solo cuando cambian las materias visibles (no al escribir
+    // letras que no cambian el resultado ni en la primera carga). Si solo se agregan
+    // materias («Ver más»), entran solo las nuevas.
+    // Cada tarjeta se identifica por su materia y los recursos que muestra
+    const ids = gruposVisibles.map((g) => [g.m.id, ...g.items.map((f) => f.titulo)].join('|'));
+    let animar = new Set();
+    if (idsPrevios && ids.join('\n') !== idsPrevios.join('\n')) {
+      const soloAgrega = idsPrevios.every((id) => ids.includes(id));
+      animar = new Set(soloAgrega ? ids.filter((id) => !idsPrevios.includes(id)) : ids);
+    }
+    idsPrevios = ids;
+    let orden = 0;
+    list.innerHTML = gruposVisibles.map((g, i) => tarjetaMateria(g, animar.has(ids[i]) ? orden++ : -1)).join('');
 
     empty.hidden = total > 0;
     if (!total) mensajeVacio();
@@ -614,6 +652,31 @@
   };
   window.addEventListener('scroll', onScroll, { passive: true });
   onScroll();
+
+  /* ---------- Cifra de la portada que cuenta hasta su valor ---------- */
+  const contador = $('.contador');
+  if (contador && 'IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const fin = Number(contador.dataset.hasta) || 0;
+    contador.textContent = '0';
+    const completar = () => { contador.textContent = String(fin); };
+    window.addEventListener('beforeprint', completar);
+    const ioCont = new IntersectionObserver((entries) => {
+      if (!entries[0].isIntersecting) return;
+      ioCont.disconnect();
+      // Espera a que termine de entrar la portada
+      setTimeout(() => {
+        const t0 = performance.now();
+        const dur = 1100;
+        const paso = (t) => {
+          const k = Math.min(1, (t - t0) / dur);
+          contador.textContent = String(Math.round(fin * (1 - Math.pow(1 - k, 3))));
+          if (k < 1) requestAnimationFrame(paso);
+        };
+        requestAnimationFrame(paso);
+      }, 350);
+    }, { threshold: 0.6 });
+    ioCont.observe(contador);
+  }
 
   /* ---------- Aparición suave al hacer scroll ---------- */
   const reveals = $$('.reveal');
