@@ -1053,3 +1053,43 @@ body.menu-open .to-top { opacity: 0; pointer-events: none; }
   .nav li:not(.nav__cta) a::after { background: #A3B8DD; }
   .nav__cta a:hover { background: #406AA8; }
 }
+
+/* =========================================================
+   PORTADA CLARA
+   Mismo color papel que el encabezado, con neumorfismo suave.
+   Contacto y pie siguen en azul marino. En modo oscuro, oscura.
+   ========================================================= */
+.hero {
+  --neu-bg: var(--paper); --neu-dark: rgba(163,153,135,.48); --neu-light: rgba(255,255,255,.95);
+  background: radial-gradient(120% 90% at 85% 0%, var(--tint) 0%, var(--paper) 60%); color: var(--ink);
+}
+.hero::before { background-image: linear-gradient(rgba(14,14,14,.05) 1px, transparent 1px), linear-gradient(90deg, rgba(14,14,14,.05) 1px, transparent 1px); }
+.hero__title { color: var(--ink); }
+.hero__title em { color: var(--navy-600); }
+.hero__lead { color: var(--text); }
+.hero .eyebrow--light { color: var(--muted); }
+.hero .eyebrow--light::before { background: var(--navy-600); }
+.hero__avatar img { border: 3px solid var(--paper); box-shadow: var(--neu-out); }
+.hero .btn--light { background: var(--navy); color: #fff; box-shadow: var(--neu-out-sm); }
+.hero .btn--light:hover { background: var(--navy-600); color: #fff; }
+.hero .btn--ghost-light { color: var(--ink); }
+.hero .creds, .hero .creds > div { border-color: var(--line); }
+.hero .creds dt { color: var(--ink); }
+.hero .creds dt span { color: var(--navy-600); }
+.hero .creds dd { color: var(--muted); }
+@media (min-width: 720px) {
+  .quick__item { box-shadow: var(--neu-out); }
+  .quick__item:hover { box-shadow: var(--neu-out-lg); }
+}
+@media (min-width: 1024px) {
+  .hero__photo img { box-shadow: var(--neu-out-lg); }
+  .hero__photo figcaption { background: var(--paper) !important; box-shadow: var(--neu-out-sm) !important; }
+  .hero__photo figcaption strong { color: var(--ink); }
+  .hero__photo figcaption span { color: var(--muted); }
+}
+@media screen and (prefers-color-scheme: dark) {
+  .hero { --neu-dark: rgba(0,0,0,.6); --neu-light: rgba(46,62,94,.42); }
+  .hero::before { background-image: linear-gradient(rgba(255,255,255,.045) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.045) 1px, transparent 1px); }
+  .hero__title em, .hero .creds dt span { color: #A3B8DD; }
+  .hero .btn--light:hover { background: #406AA8; }
+}
