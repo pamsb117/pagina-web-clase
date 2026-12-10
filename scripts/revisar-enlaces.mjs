@@ -38,8 +38,9 @@ const ids = new Set(MATERIAS.map((m) => m.id));
 ARCHIVOS.forEach((f, i) => {
   const quien = `Biblioteca, línea ${i + 1} («${f.titulo}»)`;
   if (!ids.has(f.materia)) errores.push(`${quien}: la materia «${f.materia}» no existe en MATERIAS.`);
+  if (f.ejemplo) avisos.push(`${quien}: es material de ejemplo; bórralo cuando esté el material real.`);
   if (!TIPOS.includes(f.tipo)) errores.push(`${quien}: el tipo «${f.tipo}» no es válido (usa ${TIPOS.join(', ')}).`);
-  if (f.url && !f.peso) avisos.push(`${quien}: tiene enlace pero falta el peso (p. ej. '12 MB').`);
+  if (f.url && !f.peso && !/^(web|carpeta)$/i.test(f.formato || '') && !/\/folders\//.test(f.url)) avisos.push(`${quien}: tiene enlace pero falta el peso (p. ej. '12 MB').`);
 });
 
 // ---------- Juntar todos los enlaces ----------

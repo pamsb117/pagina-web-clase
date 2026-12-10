@@ -19,7 +19,9 @@ const SITIO = {
 
   // EDITAR: correo del profe. El formulario de contacto abre la app de correo
   // del visitante con el mensaje listo para enviarlo a esta dirección.
-  correo: 'winnieomar@gmail.com',
+  // Se escribe con [arroba] en vez de @ para que los robots de spam no lo reconozcan;
+  // la página lo muestra normal.
+  correo: 'winnieomar [arroba] gmail.com',
 
   // EDITAR: enlace a la carpeta principal de la biblioteca en Google Drive.
   // Si se llena, aparece el botón «Ver toda la biblioteca en Google Drive».
@@ -46,17 +48,22 @@ const MATERIAS = [
    peso: tamaño del archivo, p. ej. '12 MB'. Se muestra junto al formato
          para que quien usa datos del celular sepa cuánto va a descargar.
    url: enlace de Google Drive (archivo o carpeta). Vacío = «En preparación»
-   titulo: no hace falta repetir la materia; aparece agrupado debajo de ella.  */
+        También acepta una página web (usa formato: 'WEB'): el botón dice «Abrir».
+   titulo: no hace falta repetir la materia; aparece agrupado debajo de ella.
+   idioma: opcional, solo si NO está en español, p. ej. 'En inglés'.
+   nuevo: true → muestra la etiqueta «Nuevo». Quítalo en la siguiente actualización.
+   ejemplo: true → muestra la etiqueta «Ejemplo». Es material de muestra para
+            probar el sitio: bórralo cuando esté el material real.  */
 const ARCHIVOS = [
-  { titulo: 'Lecturas y libros',                          tipo: 'libro',        materia: 'admin',      formato: 'PDF', peso: '', url: '' },
+  { titulo: 'Principles of Management (OpenStax)',        tipo: 'libro',        materia: 'admin',      formato: 'WEB', peso: '', idioma: 'En inglés', url: 'https://openstax.org/details/books/principles-management', ejemplo: true },
   { titulo: 'Presentaciones',                             tipo: 'presentacion', materia: 'admin',      formato: 'PPT', peso: '', url: '' },
-  { titulo: 'Lecturas y libros',                          tipo: 'libro',        materia: 'gestion',    formato: 'PDF', peso: '', url: '' },
+  { titulo: 'Introduction to Business (OpenStax)',        tipo: 'libro',        materia: 'gestion',    formato: 'WEB', peso: '', idioma: 'En inglés', url: 'https://openstax.org/details/books/introduction-business-2e', ejemplo: true },
   { titulo: 'Presentaciones',                             tipo: 'presentacion', materia: 'gestion',    formato: 'PPT', peso: '', url: '' },
-  { titulo: 'Lecturas y libros',                          tipo: 'libro',        materia: 'finanzas',   formato: 'PDF', peso: '', url: '' },
+  { titulo: 'Principles of Finance (OpenStax)',           tipo: 'libro',        materia: 'finanzas',   formato: 'WEB', peso: '', idioma: 'En inglés', url: 'https://openstax.org/details/books/principles-finance', ejemplo: true, nuevo: true },
   { titulo: 'Presentaciones',                             tipo: 'presentacion', materia: 'finanzas',   formato: 'PPT', peso: '', url: '' },
   { titulo: 'Presentaciones',                             tipo: 'presentacion', materia: 'estrategia', formato: 'PPT', peso: '', url: '' },
   { titulo: 'Curso completo',                             tipo: 'curso',        materia: 'estrategia', formato: 'ZIP', peso: '', url: '' },
-  { titulo: 'Lecturas y libros',                          tipo: 'libro',        materia: 'liderazgo',  formato: 'PDF', peso: '', url: '' },
+  { titulo: 'Organizational Behavior (OpenStax)',         tipo: 'libro',        materia: 'liderazgo',  formato: 'WEB', peso: '', idioma: 'En inglés', url: 'https://openstax.org/details/books/organizational-behavior', ejemplo: true, nuevo: true },
   { titulo: 'Taller de liderazgo y trabajo en equipo',    tipo: 'taller',       materia: 'liderazgo',  formato: 'PDF', peso: '', url: '' },
   { titulo: 'Taller de plan de negocios',                 tipo: 'taller',       materia: 'emprende',   formato: 'DOC', peso: '', url: '' },
   { titulo: 'Curso completo',                             tipo: 'curso',        materia: 'emprende',   formato: 'ZIP', peso: '', url: '' }

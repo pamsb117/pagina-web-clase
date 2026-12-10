@@ -33,6 +33,17 @@ El buscador, los filtros y el conteo por materia se actualizan solos. Cada filtr
 
 Escribe el tamaño del archivo en `peso` (por ejemplo `peso: '12 MB'`). Se muestra junto al formato («Libro · PDF · 12 MB») para que el alumno sepa cuánto va a descargar con los datos de su celular. En Drive, el tamaño aparece en el panel de detalles del archivo (ícono ⓘ). En carpetas se puede dejar vacío.
 
+### Páginas web, idioma y etiquetas
+
+- **Página web en vez de archivo:** si `url` lleva a una página (no a un archivo de Drive), pon `formato: 'WEB'`. El botón dice «Abrir» en lugar de «Descargar» y no hace falta `peso`.
+- **Idioma:** `idioma: 'En inglés'` se muestra junto al formato («Libro · Web · En inglés»). Déjalo fuera si el material está en español.
+- **«Nuevo»:** agrega `nuevo: true` a lo que subas en el cuatrimestre. La fila muestra la etiqueta «Nuevo» y la tarjeta de la materia dice «1 nuevo». Al empezar el siguiente cuatrimestre, quítalo.
+- **«Ejemplo»:** `ejemplo: true` marca material de demostración.
+
+### Material de ejemplo (sitio de prueba)
+
+Mientras el sitio es de prueba, cuatro materias tienen un libro abierto y gratuito de OpenStax marcado como «Ejemplo», para que se pueda probar cómo funcionan los botones. Cuando esté el material real, borra esas líneas (las que dicen `ejemplo: true`) o cámbiales `titulo` y `url` y quítales `ejemplo`, `idioma` y `formato: 'WEB'`. El revisor de enlaces avisa mientras quede alguna.
+
 ## Foto del profe
 
 Está en la carpeta `img/` en dos tamaños, cada uno en JPG y WebP (formato más ligero):
@@ -136,7 +147,7 @@ Cuando se agregue mucho material nuevo, conviene cambiar la fecha de `<lastmod>`
 
 El formulario no usa ningún servicio externo: al pulsar «Abrir mi correo para enviar» se abre la app de correo del visitante (Gmail, Outlook, Mail de iPhone…) con el asunto y el mensaje ya escritos. El visitante solo pulsa «Enviar» y el mensaje llega al correo del profe.
 
-Para activarlo, escribe el correo del profe en `js/datos.js`, en `correo: '...'`.
+Para activarlo, escribe el correo del profe en `js/datos.js`, en `correo: '...'`, con `[arroba]` en lugar de `@` (por ejemplo `'nombre [arroba] gmail.com'`). Así los robots que buscan correos en el código para mandar spam no lo reconocen tan fácil; la página lo muestra y lo usa normal. Es una protección parcial: un robot que ejecute la página sí lo ve.
 
 Si el visitante no tiene una app de correo configurada (pasa a veces en computadoras), la página le muestra la dirección y un botón para copiarla.
 
