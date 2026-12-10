@@ -70,18 +70,21 @@ const ARCHIVOS = [
 ];
 
 /* ---------- PROYECTOS Y TRABAJOS ----------
-   url: enlace a Drive o a otra página (opcional)          */
+   url: enlace a Drive o a otra página (opcional)
+   ejemplo: true → etiqueta «Ejemplo» (bórralo cuando esté el material real) */
 const PROYECTOS = [
-  { titulo: 'Proyectos de licenciatura',       periodo: 'Licenciatura', descripcion: 'Diagnósticos organizacionales, propuestas de mejora y análisis de casos desarrollados por alumnos.', url: '' },
+  { titulo: 'Proyectos de licenciatura',       periodo: 'Licenciatura', descripcion: 'Diagnósticos organizacionales, propuestas de mejora y análisis de casos desarrollados por alumnos.', url: 'https://tesiunam.dgb.unam.mx/', enlaceTexto: 'Ver tesis de licenciatura (TESIUNAM)', ejemplo: true },
   { titulo: 'Proyectos de posgrado',           periodo: 'Posgrado',     descripcion: 'Planes de negocio, planeación estratégica y proyectos de investigación aplicada.', url: '' },
-  { titulo: 'Consultoría y casos reales',      periodo: 'Consultoría',  descripcion: 'Experiencias de consultoría empresarial trabajadas en clase como estudios de caso.', url: '' }
+  { titulo: 'Consultoría y casos reales',      periodo: 'Consultoría',  descripcion: 'Experiencias de consultoría empresarial trabajadas en clase como estudios de caso.', url: 'https://openstax.org/details/books/entrepreneurship', enlaceTexto: 'Ver casos (OpenStax, en inglés)', ejemplo: true }
 ];
 
 /* ---------- VIDEOS Y ENLACES ----------
    tipo: "Video" | "Sitio" | "Revista"
+   idioma: opcional, p. ej. 'En inglés'
+   ejemplo: true → etiqueta «Ejemplo» (bórralo cuando esté el material real)
    Los enlaces vacíos no se muestran.                       */
 const ENLACES = [
-  { titulo: 'Clases grabadas',                       tipo: 'Video',   fuente: 'YouTube', url: '' },
+  { titulo: 'Clases grabadas',                       tipo: 'Video',   fuente: 'Khan Academy', idioma: 'En inglés', url: 'https://www.khanacademy.org/economics-finance-domain/core-finance', ejemplo: true },
   { titulo: 'Indicadores económicos de México',      tipo: 'Sitio',   fuente: 'INEGI',   url: 'https://www.inegi.org.mx/' },
   { titulo: 'Revistas académicas de acceso abierto', tipo: 'Revista', fuente: 'Redalyc', url: 'https://www.redalyc.org/' },
   { titulo: 'Artículos científicos en español',      tipo: 'Revista', fuente: 'SciELO',  url: 'https://scielo.org/es/' }

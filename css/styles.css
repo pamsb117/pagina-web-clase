@@ -355,7 +355,7 @@ body.menu-open { overflow: hidden; }
 }
 .project:hover { border-color: var(--line-strong); box-shadow: var(--shadow); }
 .project__top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 40px; }
-.project__num { font-family: var(--serif); font-size: 3rem; line-height: 1; color: #8A94A6; }
+.project__num { font-family: var(--serif); font-size: 3rem; line-height: 1; color: #6F7A8E; }
 .project__tag { font-size: .8125rem; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); padding: 5px 10px; border: 1px solid var(--line); border-radius: 999px; }
 .project h3 { font-family: var(--serif); font-size: 1.75rem; line-height: 1.1; margin-bottom: 10px; }
 .project p { color: var(--muted); font-size: .9375rem; }
@@ -996,7 +996,7 @@ body.menu-open .to-top { opacity: 0; pointer-events: none; }
 .res__tags { display: inline-flex; flex-wrap: wrap; gap: 4px; vertical-align: 1px; }
 .tag {
   display: inline-block; padding: 1px 7px; border-radius: 999px;
-  font-size: .6875rem; font-weight: 600; letter-spacing: .04em; line-height: 1.5; white-space: nowrap;
+  font-size: .75rem; font-weight: 600; letter-spacing: .03em; line-height: 1.5; white-space: nowrap;
   color: var(--muted); background: var(--neu-bg); box-shadow: var(--neu-in-sm);
 }
 .tag--nuevo { color: var(--on-dark); background: var(--navy); box-shadow: none; }
@@ -1155,3 +1155,6 @@ body.menu-open .to-top { opacity: 0; pointer-events: none; }
 @media (prefers-reduced-motion: reduce) {
   .quick__item:active .quick__arrow, .links a:active .links__go, .btn:active .ico { transform: none; }
 }
+
+/* Etiqueta «Ejemplo» en proyectos y enlaces */
+.project h3 .tag, .links__text strong .tag { margin-left: 6px; vertical-align: 3px; font-family: var(--sans); font-style: normal; }

@@ -453,9 +453,9 @@
           <span class="project__num">${String(i + 1).padStart(2, '0')}</span>
           <span class="project__tag">${esc(p.periodo)}</span>
         </div>
-        <h3>${esc(p.titulo)}</h3>
+        <h3>${esc(p.titulo)}${p.ejemplo ? ' <span class="tag">Ejemplo</span>' : ''}</h3>
         <p>${esc(p.descripcion)}</p>
-        ${tieneUrl(p) ? `<a class="project__link" href="${esc(enlace(p.url))}" target="_blank" rel="noopener noreferrer">Ver proyectos${icon('flecha')}</a>` : '<span class="project__soon">En preparación</span>'}
+        ${tieneUrl(p) ? `<a class="project__link" href="${esc(enlace(p.url))}" target="_blank" rel="noopener noreferrer">${esc(p.enlaceTexto || 'Ver proyectos')}${icon('flecha')}</a>` : '<span class="project__soon">En preparación</span>'}
       </article>`).join('');
   } else {
     projects.classList.add('projects--soon');
@@ -480,7 +480,7 @@
     <li>
       <a href="${esc(l.url)}" target="_blank" rel="noopener noreferrer">
         <span class="links__icon">${icon(ICONO_ENLACE[l.tipo] || 'sitio')}</span>
-        <span class="links__text"><strong>${esc(l.titulo)}</strong><small>${esc(l.tipo)} · ${esc(l.fuente)}</small></span>
+        <span class="links__text"><strong>${esc(l.titulo)}${l.ejemplo ? ' <span class="tag">Ejemplo</span>' : ''}</strong><small>${[l.tipo, l.fuente, l.idioma].filter(Boolean).map(esc).join(' · ')}</small></span>
         <span class="links__go">${icon('externo')}</span>
       </a>
     </li>`).join('');
