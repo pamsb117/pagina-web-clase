@@ -579,7 +579,7 @@ body.menu-open { overflow: hidden; }
   --neu-light: rgba(255, 255, 255, .95);
 }
 .section--tint { --neu-bg: var(--tint); --neu-dark: rgba(156, 145, 126, .5); }
-.header, .hero, .nav, .section--dark, .footer {
+.hero, .section--dark, .footer {
   --neu-bg: var(--navy-950);
   --neu-dark: rgba(0, 0, 0, .62);
   --neu-light: rgba(48, 70, 110, .45);
@@ -1007,4 +1007,49 @@ body.menu-open .to-top { opacity: 0; pointer-events: none; }
 }
 @media print {
   .tag { border: 1px solid #000; padding: 0 5px; }
+}
+
+/* =========================================================
+   ENCABEZADO CLARO
+   Color papel con neumorfismo suave; «Contacto» en azul marino.
+   En modo oscuro toma los colores oscuros del resto del sitio.
+   ========================================================= */
+.header, .nav {
+  --neu-bg: var(--paper);
+  --neu-dark: rgba(163, 153, 135, .48);
+  --neu-light: rgba(255, 255, 255, .95);
+}
+.header {
+  background: var(--paper); color: var(--ink);
+  border-bottom: 1px solid var(--line);
+  box-shadow: 0 6px 18px -12px rgba(0, 0, 0, .35);
+}
+.header .brand__text small { color: var(--muted); }
+.header .brand__mark { color: var(--navy-600); }
+.menu-toggle { color: var(--ink); }
+
+/* Panel del menú en celular y tableta */
+@media (max-width: 1023px) {
+  .nav { background: var(--paper); }
+  .nav a { color: var(--ink); border-bottom-color: var(--line); }
+  .nav a[aria-current="true"] { color: var(--ink); }
+  .nav a[aria-current="true"]::before { color: var(--muted); }
+}
+/* Escritorio */
+@media (min-width: 1024px) {
+  .nav a { color: var(--muted); }
+  .nav a:hover, .nav a[aria-current="true"] { color: var(--ink); }
+  .nav li:not(.nav__cta) a::after { background: var(--navy); }
+  .nav__cta a, .nav__cta a:hover { color: #FFFFFF; }
+  .nav__cta a { background: var(--navy); box-shadow: var(--neu-out-sm); }
+  .nav__cta a:hover { background: var(--navy-600); }
+}
+@media screen and (prefers-color-scheme: dark) {
+  .header, .nav { --neu-dark: rgba(0, 0, 0, .6); --neu-light: rgba(46, 62, 94, .42); }
+  .header { box-shadow: 0 6px 18px -12px rgba(0, 0, 0, .7); }
+  .header .brand__mark { color: #A3B8DD; }
+}
+@media screen and (min-width: 1024px) and (prefers-color-scheme: dark) {
+  .nav li:not(.nav__cta) a::after { background: #A3B8DD; }
+  .nav__cta a:hover { background: #406AA8; }
 }
