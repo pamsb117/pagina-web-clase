@@ -27,8 +27,8 @@ const ESPERA_MS = 15000;
 const codigo = await readFile(process.argv[2] || new URL('js/datos.js', RAIZ), 'utf8');
 const ctx = {};
 vm.createContext(ctx);
-vm.runInContext(codigo + '\n;this.__datos = { SITIO, MATERIAS, ARCHIVOS, PROYECTOS, ENLACES };', ctx);
-const { SITIO, MATERIAS, ARCHIVOS, PROYECTOS, ENLACES } = ctx.__datos;
+vm.runInContext(codigo + "\n;this.__datos = { SITIO, MATERIAS, ARCHIVOS, PROYECTOS, ENLACES, CATEGORIAS_FUENTES: typeof CATEGORIAS_FUENTES !== 'undefined' ? CATEGORIAS_FUENTES : [] };", ctx);
+const { SITIO, MATERIAS, ARCHIVOS, PROYECTOS, ENLACES, CATEGORIAS_FUENTES } = ctx.__datos;
 
 const errores = [];
 const avisos = [];
@@ -41,6 +41,11 @@ ARCHIVOS.forEach((f, i) => {
   if (f.ejemplo) avisos.push(`${quien}: es material de ejemplo; bórralo cuando esté el material real.`);
   if (!TIPOS.includes(f.tipo)) errores.push(`${quien}: el tipo «${f.tipo}» no es válido (usa ${TIPOS.join(', ')}).`);
   if (f.url && !f.peso && !/^(web|carpeta)$/i.test(f.formato || '') && !/\/folders\//.test(f.url)) avisos.push(`${quien}: tiene enlace pero falta el peso (p. ej. '12 MB').`);
+});
+
+const categorias = new Set(CATEGORIAS_FUENTES.map((c) => c.id));
+ENLACES.forEach((e, i) => {
+  if (!categorias.has(e.categoria)) errores.push(`Fuentes, línea ${i + 1} («${e.titulo}»): la categoría «${e.categoria}» no existe en CATEGORIAS_FUENTES.`);
 });
 
 // ---------- Juntar todos los enlaces ----------

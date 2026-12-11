@@ -7,7 +7,7 @@ Primer prototipo del sitio, hecho a partir de la entrevista con el profesor: sim
 ```
 index.html     → inicio: portada, proyectos, sobre mí y contacto
 biblioteca.html → biblioteca: buscador, filtros, materias, QR, impresión y aviso legal
-fuentes.html   → fuentes recomendadas: videos, sitios y revistas
+fuentes.html   → fuentes recomendadas por categoría: cursos, datos, revistas y normas
 css/styles.css → diseño
 js/datos.js    → ⭐ materias, archivos, proyectos y enlaces (lo único que se edita)
 js/main.js     → buscador, filtros, menú y formulario
@@ -18,6 +18,7 @@ js/vendor/     → librería para generar los códigos QR (licencia MIT)
 sitemap.xml    → mapa del sitio para buscadores
 scripts/revisar-enlaces.mjs → revisa que los enlaces funcionen antes de publicar
 site.webmanifest → nombre e ícono al agregar el sitio a la pantalla de inicio
+sw.js          → modo sin conexión (guarda una copia del sitio en el celular)
 ```
 
 ## Páginas
@@ -26,7 +27,9 @@ El sitio tiene tres páginas que comparten encabezado, pie, estilo y `js/datos.j
 
 - **Inicio** (`index.html`): portada, accesos rápidos a la biblioteca, proyectos, sobre mí y contacto.
 - **Biblioteca** (`biblioteca.html`): todo el material por materia, con buscador, filtros, códigos QR, impresión y el aviso de derechos de autor.
-- **Fuentes recomendadas** (`fuentes.html`): los enlaces de `ENLACES`.
+- **Fuentes recomendadas** (`fuentes.html`): los enlaces de `ENLACES`, agrupados por las categorías de `CATEGORIAS_FUENTES` (Videos y cursos, Datos e indicadores, Revistas y artículos, Normatividad y empresa), con un filtro arriba.
+
+En los navegadores que lo permiten (Chrome, Edge y Safari recientes), al pasar de una página a otra el encabezado se queda en su lugar y el contenido cambia con un fundido. Si el dispositivo tiene activado «reducir movimiento», no hay transición.
 
 Los enlaces y códigos QR anteriores a la separación (`…/?materia=finanzas`, `…/#biblioteca`) siguen funcionando: el inicio los manda a la biblioteca con el mismo filtro. Si cambias el encabezado o el pie, cámbialo en las tres páginas.
 
@@ -126,6 +129,18 @@ Algunos sitios externos (como INEGI) bloquean las revisiones automáticas; esos 
 Debajo del título de la biblioteca aparece un sello con la última actualización y la próxima, por ejemplo «Actualizado: Diciembre 2026 · Próxima actualización: Abril 2027». La próxima se calcula sola: cuatro meses después de lo que diga `actualizado` en `js/datos.js`. También se menciona en Proyectos, en Contacto y en el pie de página.
 
 Para que funcione, `actualizado` debe tener el mes y el año, por ejemplo `'Abril 2027'`.
+
+## Fuentes recomendadas
+
+Cada enlace de `ENLACES` lleva `categoria`, que debe ser el `id` de una categoría de `CATEGORIAS_FUENTES`. Para agregar una categoría, súmala a esa lista con su `id`, su nombre corto (el del botón de filtro), su nombre completo y una descripción de una línea. Una categoría sin enlaces no se muestra.
+
+Se puede compartir una categoría directamente: `fuentes.html?cat=datos`. El revisor de enlaces avisa si un enlace usa una categoría que no existe.
+
+## Sin conexión
+
+Después de la primera visita, el sitio guarda una copia de Inicio, Biblioteca y Fuentes en el celular o la computadora (`sw.js`). Si se va la señal, las tres páginas siguen abriendo y aparece el aviso «Sin conexión: estás viendo la copia guardada». Los libros y sitios externos sí necesitan internet.
+
+No hay que hacer nada al actualizar el material: las páginas se piden primero a internet y la copia se renueva sola. Solo funciona en el sitio publicado (https) o en `localhost`, no al abrir `index.html` con doble clic.
 
 ## Modo oscuro
 

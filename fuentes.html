@@ -36,7 +36,9 @@
   <link rel="preload" href="fonts/inter-variable.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="fonts/instrument-serif.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="fonts/instrument-serif-italic.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="css/styles.css?v=29">
+  <link rel="stylesheet" href="css/styles.css?v=30">
+  <script src="js/datos.js?v=10" defer></script>
+  <script src="js/main.js?v=23" defer></script>
   <script>document.documentElement.classList.add('js');try{var t=localStorage.getItem('tema');if(t==='claro'||t==='oscuro')document.documentElement.setAttribute('data-tema',t)}catch(e){}</script>
 </head>
 <body>
@@ -110,14 +112,16 @@
     <!-- ===================== FUENTES ===================== -->
     <section class="section section--pagina" id="videos">
       <div class="container">
-        <header class="section__head reveal">
+        <header class="section__head">
           <div>
-            <p class="eyebrow">Videos, sitios y revistas</p>
+            <p class="eyebrow">Sitios confiables</p>
             <h1>Fuentes <em>recomendadas.</em></h1>
-            <p class="section__sub">Videos y sitios confiables para profundizar. Se abren en una pestaña nueva.</p>
+            <p class="section__sub">Para estudiar, investigar y hacer tus trabajos, organizados por tema. Se abren en una pestaña nueva.</p>
           </div>
         </header>
-        <ul class="links" id="links"></ul>
+        <div class="fuentes__filtro" id="catChips" role="group" aria-label="Filtrar por categoría"></div>
+        <p class="count" id="fuentesCount" aria-live="polite"></p>
+        <div class="fuentes" id="links"></div>
         <aside class="next-step reveal">
           <p><strong>¿Buscas el material de clase?</strong> Libros, presentaciones, cursos y talleres por materia.</p>
           <a href="biblioteca.html" class="btn btn--dark">Ir a la biblioteca <svg class="ico" aria-hidden="true"><use href="#i-flecha"/></svg></a>
@@ -160,7 +164,5 @@
   </footer>
 
   <!-- Primero los datos (lo que se edita cada 4 meses), luego la lógica -->
-  <script src="js/datos.js?v=9"></script>
-  <script src="js/main.js?v=22"></script>
 </body>
 </html>
