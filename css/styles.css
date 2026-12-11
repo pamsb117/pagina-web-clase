@@ -781,7 +781,7 @@ body.menu-open .to-top { opacity: 0; pointer-events: none; }
 
 /* ---------- Modo oscuro automático (según el sistema del visitante) ---------- */
 @media screen and (prefers-color-scheme: dark) {
-  :root {
+  :root:where(:not([data-tema="claro"])) {
     color-scheme: dark;
     --ink: #F2F1EC;
     --ink-2: #E4E2DC;
@@ -800,21 +800,56 @@ body.menu-open .to-top { opacity: 0; pointer-events: none; }
     --shadow: 0 1px 2px rgba(0, 0, 0, .3), 0 10px 26px -12px rgba(0, 0, 0, .6);
   }
   /* Neumorfismo oscuro: sombra negra y luz azulada muy tenue */
-  :root, .quick, .section:not(.section--dark), .form, .to-top {
+  :root:where(:not([data-tema="claro"])), :where(html:not([data-tema="claro"])) .quick, :where(html:not([data-tema="claro"])) .section:not(.section--dark), :where(html:not([data-tema="claro"])) .form, :where(html:not([data-tema="claro"])) .to-top {
     --neu-dark: rgba(0, 0, 0, .6);
     --neu-light: rgba(46, 62, 94, .42);
   }
-  .section--tint { --neu-dark: rgba(0, 0, 0, .66); --neu-light: rgba(52, 70, 104, .42); }
+  :where(html:not([data-tema="claro"])) .section--tint { --neu-dark: rgba(0, 0, 0, .66); --neu-light: rgba(52, 70, 104, .42); }
   /* Íconos y enlaces de acento: azul claro para que se lean sobre fondo oscuro */
-  .res__icon, .links__icon, .status .ico, .note .ico, .period .ico, .projects-soon__intro .ico,
-  .status a, .group__drive, .print-btn, .quick__item .ico { color: #A3B8DD; }
-  .btn--dark:hover, .res__dl:hover { background-color: #406AA8; }
-  .btn--light:hover, .nav__cta a:hover { background: #FFFFFF; }
+  :where(html:not([data-tema="claro"])) .res__icon, :where(html:not([data-tema="claro"])) .links__icon, :where(html:not([data-tema="claro"])) .status .ico, :where(html:not([data-tema="claro"])) .note .ico, :where(html:not([data-tema="claro"])) .period .ico, :where(html:not([data-tema="claro"])) .projects-soon__intro .ico, :where(html:not([data-tema="claro"])) .status a, :where(html:not([data-tema="claro"])) .group__drive, :where(html:not([data-tema="claro"])) .print-btn, :where(html:not([data-tema="claro"])) .quick__item .ico { color: #A3B8DD; }
+  :where(html:not([data-tema="claro"])) .btn--dark:hover, :where(html:not([data-tema="claro"])) .res__dl:hover { background-color: #406AA8; }
+  :where(html:not([data-tema="claro"])) .btn--light:hover, :where(html:not([data-tema="claro"])) .nav__cta a:hover { background: #FFFFFF; }
   /* Superficies que tenían blanco fijo */
-  .more.is-collapsed::before { background: linear-gradient(to bottom, rgba(14, 20, 32, 0), var(--paper)); }
-  .about__photo img, .hero__photo img { filter: brightness(.94); }
-  .to-top, .footer .to-top { color: var(--ink); }
-  .section--dark { border-top: 1px solid var(--line); }
+  :where(html:not([data-tema="claro"])) .more.is-collapsed::before { background: linear-gradient(to bottom, rgba(14, 20, 32, 0), var(--paper)); }
+  :where(html:not([data-tema="claro"])) .about__photo img, :where(html:not([data-tema="claro"])) .hero__photo img { filter: brightness(.94); }
+  :where(html:not([data-tema="claro"])) .to-top, :where(html:not([data-tema="claro"])) .footer .to-top { color: var(--ink); }
+  :where(html:not([data-tema="claro"])) .section--dark { border-top: 1px solid var(--line); }
+}
+/* Tema oscuro elegido con el botón */
+@media screen {
+  :root:where([data-tema="oscuro"]) {
+    color-scheme: dark;
+    --ink: #F2F1EC;
+    --ink-2: #E4E2DC;
+    --text: #D6DAE1;
+    --muted: #A9B1BF;
+    --subtle: #929CAD;
+    --line: #243049;
+    --line-strong: #34435E;
+    --paper: #0E1420;
+    --tint: #131B2B;
+    --white: #182238;      /* superficie de tarjetas */
+    --navy: #34578E;       /* botones y filtros activos */
+    --navy-600: #A3B8DD;   /* cursivas de títulos y acentos */
+    --navy-tint: #1F2D49;
+    --error: #FF8A7A;
+    --shadow: 0 1px 2px rgba(0, 0, 0, .3), 0 10px 26px -12px rgba(0, 0, 0, .6);
+  }
+  
+  :root:where([data-tema="oscuro"]), :where(html[data-tema="oscuro"]) .quick, :where(html[data-tema="oscuro"]) .section:not(.section--dark), :where(html[data-tema="oscuro"]) .form, :where(html[data-tema="oscuro"]) .to-top {
+    --neu-dark: rgba(0, 0, 0, .6);
+    --neu-light: rgba(46, 62, 94, .42);
+  }
+  :where(html[data-tema="oscuro"]) .section--tint { --neu-dark: rgba(0, 0, 0, .66); --neu-light: rgba(52, 70, 104, .42); }
+  
+  :where(html[data-tema="oscuro"]) .res__icon, :where(html[data-tema="oscuro"]) .links__icon, :where(html[data-tema="oscuro"]) .status .ico, :where(html[data-tema="oscuro"]) .note .ico, :where(html[data-tema="oscuro"]) .period .ico, :where(html[data-tema="oscuro"]) .projects-soon__intro .ico, :where(html[data-tema="oscuro"]) .status a, :where(html[data-tema="oscuro"]) .group__drive, :where(html[data-tema="oscuro"]) .print-btn, :where(html[data-tema="oscuro"]) .quick__item .ico { color: #A3B8DD; }
+  :where(html[data-tema="oscuro"]) .btn--dark:hover, :where(html[data-tema="oscuro"]) .res__dl:hover { background-color: #406AA8; }
+  :where(html[data-tema="oscuro"]) .btn--light:hover, :where(html[data-tema="oscuro"]) .nav__cta a:hover { background: #FFFFFF; }
+  
+  :where(html[data-tema="oscuro"]) .more.is-collapsed::before { background: linear-gradient(to bottom, rgba(14, 20, 32, 0), var(--paper)); }
+  :where(html[data-tema="oscuro"]) .about__photo img, :where(html[data-tema="oscuro"]) .hero__photo img { filter: brightness(.94); }
+  :where(html[data-tema="oscuro"]) .to-top, :where(html[data-tema="oscuro"]) .footer .to-top { color: var(--ink); }
+  :where(html[data-tema="oscuro"]) .section--dark { border-top: 1px solid var(--line); }
 }
 
 /* ---------- Impresión ---------- */
@@ -937,8 +972,13 @@ body.menu-open .to-top { opacity: 0; pointer-events: none; }
   }
 }
 @media screen and (min-width: 720px) and (prefers-color-scheme: dark) {
-  .quick { --neu-quick-edge: rgba(255, 255, 255, .08); --neu-quick-drop: rgba(0, 0, 0, .6); }
-  .quick__item { background: #151E31; }
+  :where(html:not([data-tema="claro"])) .quick { --neu-quick-edge: rgba(255, 255, 255, .08); --neu-quick-drop: rgba(0, 0, 0, .6); }
+  :where(html:not([data-tema="claro"])) .quick__item { background: #151E31; }
+}
+/* Tema oscuro elegido con el botón */
+@media screen and (min-width: 720px) {
+  :where(html[data-tema="oscuro"]) .quick { --neu-quick-edge: rgba(255, 255, 255, .08); --neu-quick-drop: rgba(0, 0, 0, .6); }
+  :where(html[data-tema="oscuro"]) .quick__item { background: #151E31; }
 }
 
 /* =========================================================
@@ -1002,8 +1042,13 @@ body.menu-open .to-top { opacity: 0; pointer-events: none; }
 .tag--nuevo { color: var(--on-dark); background: var(--navy); box-shadow: none; }
 .group__nuevos { font-weight: 600; color: var(--navy); }
 @media screen and (prefers-color-scheme: dark) {
-  .group__nuevos { color: #A3B8DD; }
-  .tag--nuevo { background: #34578E; }
+  :where(html:not([data-tema="claro"])) .group__nuevos { color: #A3B8DD; }
+  :where(html:not([data-tema="claro"])) .tag--nuevo { background: #34578E; }
+}
+/* Tema oscuro elegido con el botón */
+@media screen {
+  :where(html[data-tema="oscuro"]) .group__nuevos { color: #A3B8DD; }
+  :where(html[data-tema="oscuro"]) .tag--nuevo { background: #34578E; }
 }
 @media print {
   .tag { border: 1px solid #000; padding: 0 5px; }
@@ -1045,13 +1090,24 @@ body.menu-open .to-top { opacity: 0; pointer-events: none; }
   .nav__cta a:hover { background: var(--navy-600); }
 }
 @media screen and (prefers-color-scheme: dark) {
-  .header, .nav { --neu-dark: rgba(0, 0, 0, .6); --neu-light: rgba(46, 62, 94, .42); }
-  .header { box-shadow: 0 6px 18px -12px rgba(0, 0, 0, .7); }
-  .header .brand__mark { color: #A3B8DD; }
+  :where(html:not([data-tema="claro"])) .header, :where(html:not([data-tema="claro"])) .nav { --neu-dark: rgba(0, 0, 0, .6); --neu-light: rgba(46, 62, 94, .42); }
+  :where(html:not([data-tema="claro"])) .header { box-shadow: 0 6px 18px -12px rgba(0, 0, 0, .7); }
+  :where(html:not([data-tema="claro"])) .header .brand__mark { color: #A3B8DD; }
+}
+/* Tema oscuro elegido con el botón */
+@media screen {
+  :where(html[data-tema="oscuro"]) .header, :where(html[data-tema="oscuro"]) .nav { --neu-dark: rgba(0, 0, 0, .6); --neu-light: rgba(46, 62, 94, .42); }
+  :where(html[data-tema="oscuro"]) .header { box-shadow: 0 6px 18px -12px rgba(0, 0, 0, .7); }
+  :where(html[data-tema="oscuro"]) .header .brand__mark { color: #A3B8DD; }
 }
 @media screen and (min-width: 1024px) and (prefers-color-scheme: dark) {
-  .nav li:not(.nav__cta) a::after { background: #A3B8DD; }
-  .nav__cta a:hover { background: #406AA8; }
+  :where(html:not([data-tema="claro"])) .nav li:not(.nav__cta) a::after { background: #A3B8DD; }
+  :where(html:not([data-tema="claro"])) .nav__cta a:hover { background: #406AA8; }
+}
+/* Tema oscuro elegido con el botón */
+@media screen and (min-width: 1024px) {
+  :where(html[data-tema="oscuro"]) .nav li:not(.nav__cta) a::after { background: #A3B8DD; }
+  :where(html[data-tema="oscuro"]) .nav__cta a:hover { background: #406AA8; }
 }
 
 /* =========================================================
@@ -1088,10 +1144,17 @@ body.menu-open .to-top { opacity: 0; pointer-events: none; }
   .hero__photo figcaption span { color: var(--muted); }
 }
 @media screen and (prefers-color-scheme: dark) {
-  .hero { --neu-dark: rgba(0,0,0,.6); --neu-light: rgba(46,62,94,.42); }
-  .hero::before { background-image: linear-gradient(rgba(255,255,255,.045) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.045) 1px, transparent 1px); }
-  .hero__title em, .hero .creds dt span { color: #A3B8DD; }
-  .hero .btn--light:hover { background: #406AA8; }
+  :where(html:not([data-tema="claro"])) .hero { --neu-dark: rgba(0,0,0,.6); --neu-light: rgba(46,62,94,.42); }
+  :where(html:not([data-tema="claro"])) .hero::before { background-image: linear-gradient(rgba(255,255,255,.045) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.045) 1px, transparent 1px); }
+  :where(html:not([data-tema="claro"])) .hero__title em, :where(html:not([data-tema="claro"])) .hero .creds dt span { color: #A3B8DD; }
+  :where(html:not([data-tema="claro"])) .hero .btn--light:hover { background: #406AA8; }
+}
+/* Tema oscuro elegido con el botón */
+@media screen {
+  :where(html[data-tema="oscuro"]) .hero { --neu-dark: rgba(0,0,0,.6); --neu-light: rgba(46,62,94,.42); }
+  :where(html[data-tema="oscuro"]) .hero::before { background-image: linear-gradient(rgba(255,255,255,.045) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.045) 1px, transparent 1px); }
+  :where(html[data-tema="oscuro"]) .hero__title em, :where(html[data-tema="oscuro"]) .hero .creds dt span { color: #A3B8DD; }
+  :where(html[data-tema="oscuro"]) .hero .btn--light:hover { background: #406AA8; }
 }
 
 /* =========================================================
@@ -1150,7 +1213,11 @@ body.menu-open .to-top { opacity: 0; pointer-events: none; }
   .nav__ind.is-listo { transition: transform .45s var(--ease), width .45s var(--ease), opacity .25s var(--ease); }
 }
 @media screen and (min-width: 1024px) and (prefers-color-scheme: dark) {
-  .nav__ind { background: #A3B8DD; }
+  :where(html:not([data-tema="claro"])) .nav__ind { background: #A3B8DD; }
+}
+/* Tema oscuro elegido con el botón */
+@media screen and (min-width: 1024px) {
+  :where(html[data-tema="oscuro"]) .nav__ind { background: #A3B8DD; }
 }
 @media (prefers-reduced-motion: reduce) {
   .quick__item:active .quick__arrow, .links a:active .links__go, .btn:active .ico { transform: none; }
@@ -1158,3 +1225,41 @@ body.menu-open .to-top { opacity: 0; pointer-events: none; }
 
 /* Etiqueta «Ejemplo» en proyectos y enlaces */
 .project h3 .tag, .links__text strong .tag { margin-left: 6px; vertical-align: 3px; font-family: var(--sans); font-style: normal; }
+
+/* =========================================================
+   BOTÓN DE MODO CLARO / OSCURO
+   Celular y tableta: fila dentro del menú. Escritorio: botón redondo
+   después de «Contacto». El tema elegido se guarda en el navegador;
+   sin elección, el sitio sigue al dispositivo.
+   ========================================================= */
+.tema-btn {
+  display: flex; align-items: center; gap: 12px; width: 100%; min-height: 56px; padding: 0 18px; margin-top: 16px;
+  border: 0; border-radius: 16px; cursor: pointer;
+  font-family: var(--sans); font-size: 1rem; font-weight: 600; color: var(--ink);
+  background: var(--neu-bg); box-shadow: var(--neu-out-sm);
+}
+.tema-btn:active { box-shadow: var(--neu-in-sm); transform: scale(.98); }
+.tema-btn__sol { display: none; }
+@media (min-width: 1024px) {
+  .nav { margin-left: auto; }
+  .nav__tema { margin-left: -8px; }
+  .tema-btn { width: 44px; min-height: 44px; height: 44px; padding: 0; margin: 0; justify-content: center; border-radius: 50%; }
+  .tema-btn__txt { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+}
+@media screen and (prefers-color-scheme: dark) {
+  :where(html:not([data-tema="claro"])) .tema-btn__luna { display: none; }
+  :where(html:not([data-tema="claro"])) .tema-btn__sol { display: block; }
+}
+/* Tema oscuro elegido con el botón */
+@media screen {
+  :where(html[data-tema="oscuro"]) .tema-btn__luna { display: none; }
+  :where(html[data-tema="oscuro"]) .tema-btn__sol { display: block; }
+}
+:root[data-tema="claro"] { color-scheme: light; }
+/* Cambio de tema suave (solo si no se pidió reducir movimiento) */
+@media (prefers-reduced-motion: no-preference) {
+  html.tema-cambiando, html.tema-cambiando *, html.tema-cambiando *::before, html.tema-cambiando *::after {
+    transition: background-color .35s ease, color .35s ease, border-color .35s ease, box-shadow .35s ease, fill .35s ease !important;
+  }
+}
+@media print { .nav__tema { display: none !important; } }

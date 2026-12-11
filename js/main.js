@@ -90,6 +90,41 @@
     }
   });
 
+  /* ---------- Modo claro / oscuro ----------
+     Sin elección, el sitio sigue al dispositivo. Al pulsar el botón se fija
+     el tema contrario al que se ve; si coincide con el del dispositivo, se
+     vuelve a «seguir al dispositivo». La elección se guarda en el navegador. */
+  const raiz = document.documentElement;
+  const temaBtn = $('#temaBtn');
+  const oscuroSistema = matchMedia('(prefers-color-scheme: dark)');
+  const metasTema = $$('meta[name="theme-color"]');
+  const coloresOriginales = metasTema.map((m) => m.content);
+  const temaSistema = () => (oscuroSistema.matches ? 'oscuro' : 'claro');
+  const temaActual = () => raiz.getAttribute('data-tema') || temaSistema();
+  function pintarTema() {
+    const t = temaActual();
+    const fijo = raiz.hasAttribute('data-tema');
+    metasTema.forEach((m, i) => { m.content = fijo ? (t === 'oscuro' ? '#0E1420' : '#F1EFEA') : coloresOriginales[i]; });
+    if (!temaBtn) return;
+    const otro = t === 'oscuro' ? 'claro' : 'oscuro';
+    $('.tema-btn__txt', temaBtn).textContent = `Modo ${otro}`;
+    temaBtn.setAttribute('aria-label', `Cambiar a modo ${otro}`);
+  }
+  if (temaBtn) {
+    temaBtn.addEventListener('click', () => {
+      const nuevo = temaActual() === 'oscuro' ? 'claro' : 'oscuro';
+      raiz.classList.add('tema-cambiando');
+      try {
+        if (nuevo === temaSistema()) { raiz.removeAttribute('data-tema'); localStorage.removeItem('tema'); }
+        else { raiz.setAttribute('data-tema', nuevo); localStorage.setItem('tema', nuevo); }
+      } catch (e) { raiz.setAttribute('data-tema', nuevo); }
+      pintarTema();
+      setTimeout(() => raiz.classList.remove('tema-cambiando'), 400);
+    });
+  }
+  oscuroSistema.addEventListener('change', pintarTema);
+  pintarTema();
+
   /* ---------- Línea que se desliza bajo la sección activa (escritorio) ---------- */
   const indicador = document.createElement('span');
   indicador.className = 'nav__ind';
