@@ -218,10 +218,10 @@ body.menu-open { overflow: hidden; }
 .section--tint { background: var(--tint); }
 .section--dark { background: var(--navy-950); color: var(--on-dark); }
 .section__head { display: grid; gap: 6px; margin-bottom: 36px; }
-.section__head h2, .contact__intro h2 {
+.section__head :is(h1, h2), .contact__intro h2 {
   font-family: var(--serif); font-size: clamp(2.25rem, 8vw, 3.75rem); line-height: 1.02; letter-spacing: -0.01em;
 }
-.section__head h2 em { color: var(--navy-600); }
+.section__head :is(h1, h2) em { color: var(--navy-600); }
 .section__sub { color: var(--muted); margin: 14px 0 0; max-width: 36rem; }
 
 /* ---------- Biblioteca ---------- */
@@ -867,9 +867,9 @@ body.menu-open .to-top { opacity: 0; pointer-events: none; }
   .footer nav, .footer__top-link, .group__drive, .res__dl, .accordion summary::after { display: none !important; }
   .hero, .section { padding: 18pt 0 !important; }
   .section__head { margin-bottom: 14pt !important; }
-  .section__head, .section__head h2, .contact__intro h2 { break-after: avoid; page-break-after: avoid; }
+  .section__head, .section__head :is(h1, h2), .contact__intro h2 { break-after: avoid; page-break-after: avoid; }
   .contact__points { display: none !important; }
-  .section__head h2, .contact__intro h2 { font-size: 22pt !important; }
+  .section__head :is(h1, h2), .contact__intro h2 { font-size: 22pt !important; }
   .hero__title { font-size: 30pt !important; }
   .hero__photo, .about__photo { display: none !important; }
   .container { max-width: none; padding: 0 !important; }
@@ -1263,3 +1263,19 @@ body.menu-open .to-top { opacity: 0; pointer-events: none; }
   }
 }
 @media print { .nav__tema { display: none !important; } }
+
+/* =========================================================
+   PÁGINAS INTERIORES (Biblioteca y Fuentes recomendadas)
+   ========================================================= */
+.section--pagina { padding-top: 40px; }
+@media (min-width: 720px) { .section--pagina { padding-top: 64px; } }
+.next-step {
+  display: grid; gap: 16px; margin-top: 40px; padding: 22px 20px;
+  border-radius: calc(var(--radius) + 4px); background: var(--neu-bg); box-shadow: var(--neu-out);
+}
+.next-step p { margin: 0; color: var(--text); }
+.next-step p strong { color: var(--ink); }
+@media (min-width: 720px) {
+  .next-step { grid-template-columns: 1fr auto; align-items: center; padding: 24px 28px; }
+}
+@media print { .next-step { display: none !important; } }

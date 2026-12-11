@@ -54,6 +54,9 @@
   }
   </script>
 
+  <!-- Enlaces y códigos QR anteriores a la separación en páginas: ?materia=… o #biblioteca abren la biblioteca -->
+  <script>(function(){var q=location.search,h=location.hash;if(/[?&](materia|tipo)=/.test(q)||h==='#biblioteca'||h==='#aviso'||h==='#videos'){location.replace((h==='#videos'?'fuentes.html':'biblioteca.html')+q+(h==='#aviso'?h:''));}})();</script>
+
   <!-- Ícono de la pestaña y de la pantalla de inicio del celular -->
   <link rel="icon" type="image/png" sizes="32x32" href="img/favicon-32.png">
   <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
@@ -64,7 +67,7 @@
   <link rel="preload" href="fonts/inter-variable.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="fonts/instrument-serif.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="fonts/instrument-serif-italic.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="css/styles.css?v=28">
+  <link rel="stylesheet" href="css/styles.css?v=29">
   <script>document.documentElement.classList.add('js');try{var t=localStorage.getItem('tema');if(t==='claro'||t==='oscuro')document.documentElement.setAttribute('data-tema',t)}catch(e){}</script>
 </head>
 <body>
@@ -111,9 +114,9 @@
 
       <nav class="nav" id="nav" aria-label="Navegación principal">
         <ul>
-          <li><a href="#biblioteca">Biblioteca</a></li>
+          <li><a href="biblioteca.html">Biblioteca</a></li>
+          <li><a href="fuentes.html">Fuentes</a></li>
           <li><a href="#proyectos">Proyectos</a></li>
-          <li><a href="#videos">Enlaces</a></li>
           <li><a href="#sobre-mi">Sobre mí</a></li>
           <li class="nav__cta"><a href="#contacto">Contacto</a></li>
           <li class="nav__tema">
@@ -154,11 +157,11 @@
           empresarial, de libre acceso para alumnos y colegas.
         </p>
         <div class="hero__actions">
-          <a href="#biblioteca" class="btn btn--light">
+          <a href="biblioteca.html" class="btn btn--light">
             Explorar la biblioteca
             <svg class="ico" aria-hidden="true"><use href="#i-flecha"/></svg>
           </a>
-          <a href="#sobre-mi" class="btn btn--ghost-light">Sobre mí</a>
+          <a href="fuentes.html" class="btn btn--ghost-light">Fuentes recomendadas</a>
         </div>
         </div>
 
@@ -189,28 +192,28 @@
       <div class="container">
         <ul class="quick__grid">
           <li>
-            <a href="#biblioteca" class="quick__item" data-quick="libro">
+            <a href="biblioteca.html?tipo=libro" class="quick__item">
               <svg class="ico ico--lg" aria-hidden="true"><use href="#i-libro"/></svg>
               <span class="quick__text"><strong>Libros y lecturas</strong><small data-count="libro"></small></span>
               <svg class="ico quick__arrow" aria-hidden="true"><use href="#i-flecha"/></svg>
             </a>
           </li>
           <li>
-            <a href="#biblioteca" class="quick__item" data-quick="presentacion">
+            <a href="biblioteca.html?tipo=presentacion" class="quick__item">
               <svg class="ico ico--lg" aria-hidden="true"><use href="#i-presentacion"/></svg>
               <span class="quick__text"><strong>Presentaciones</strong><small data-count="presentacion"></small></span>
               <svg class="ico quick__arrow" aria-hidden="true"><use href="#i-flecha"/></svg>
             </a>
           </li>
           <li>
-            <a href="#biblioteca" class="quick__item" data-quick="curso">
+            <a href="biblioteca.html?tipo=curso" class="quick__item">
               <svg class="ico ico--lg" aria-hidden="true"><use href="#i-curso"/></svg>
               <span class="quick__text"><strong>Cursos</strong><small data-count="curso"></small></span>
               <svg class="ico quick__arrow" aria-hidden="true"><use href="#i-flecha"/></svg>
             </a>
           </li>
           <li>
-            <a href="#biblioteca" class="quick__item" data-quick="taller">
+            <a href="biblioteca.html?tipo=taller" class="quick__item">
               <svg class="ico ico--lg" aria-hidden="true"><use href="#i-taller"/></svg>
               <span class="quick__text"><strong>Talleres</strong><small data-count="taller"></small></span>
               <svg class="ico quick__arrow" aria-hidden="true"><use href="#i-flecha"/></svg>
@@ -220,103 +223,9 @@
       </div>
     </section>
 
-    <!-- ===================== BIBLIOTECA ===================== -->
-    <section class="section" id="biblioteca">
-      <div class="container">
-        <header class="section__head reveal">
-          <div>
-            <p class="eyebrow">Biblioteca</p>
-            <h2>Todo el material, <em>en un solo lugar.</em></h2>
-            <p class="section__sub">Organizado por las materias que he impartido. Busca por tema y descarga con un clic desde Google Drive, sin registros, anuncios ni enlaces intermedios.</p>
-            <p class="period" id="period" hidden></p>
-          </div>
-        </header>
-
-        <!-- Encabezado que solo aparece al imprimir la lista -->
-        <div class="print-head" aria-hidden="true">
-          <div>
-            <p class="print-head__kicker">Lista de materiales</p>
-            <p class="print-head__name">Omar Agustín Hernández González</p>
-            <p class="print-head__meta" id="printMeta"></p>
-          </div>
-          <div class="print-head__qr" id="printQr"></div>
-        </div>
-
-        <div class="status reveal" id="status" role="status" hidden>
-          <svg class="ico" aria-hidden="true"><use href="#i-reloj"/></svg>
-          <p><strong>Estamos subiendo el material de este cuatrimestre.</strong>
-          Los botones dirán «Descargar» en cuanto cada archivo esté listo. ¿Necesitas algo ya? <a href="#contacto">Escríbeme</a>.</p>
-        </div>
-
-        <div class="finder" id="finder">
-          <label class="search">
-            <span class="sr-only">Buscar material</span>
-            <svg class="ico" aria-hidden="true"><use href="#i-buscar"/></svg>
-            <input type="search" id="search" placeholder="Buscar: finanzas, liderazgo…" autocomplete="off" enterkeyhint="search">
-          </label>
-          <div class="filters">
-          <label class="chip chip--select" id="materiaChip">
-            <span class="sr-only">Filtrar por materia</span>
-            <select id="materiaSel">
-              <option value="">Todas las materias</option>
-            </select>
-            <svg class="ico" aria-hidden="true"><use href="#i-chevron"/></svg>
-          </label>
-          <div class="chips" role="group" aria-label="Filtrar por tipo">
-            <button class="chip is-active" data-type="todos" aria-pressed="true"><span class="chip__label">Todo</span> <span class="chip__n" data-n="todos"></span></button>
-            <button class="chip" data-type="libro" aria-pressed="false"><span class="chip__label">Libros</span> <span class="chip__n" data-n="libro"></span></button>
-            <button class="chip" data-type="presentacion" aria-pressed="false"><span class="chip__label">Presentaciones</span> <span class="chip__n" data-n="presentacion"></span></button>
-            <button class="chip" data-type="curso" aria-pressed="false"><span class="chip__label">Cursos</span> <span class="chip__n" data-n="curso"></span></button>
-            <button class="chip" data-type="taller" aria-pressed="false"><span class="chip__label">Talleres</span> <span class="chip__n" data-n="taller"></span></button>
-          </div>
-          </div>
-        </div>
-
-        <p class="count" id="count" aria-live="polite"></p>
-        <ul class="files" id="files"></ul>
-
-        <!-- Desplegar / contraer la lista -->
-        <div class="more" id="moreWrap" hidden>
-          <button type="button" class="btn btn--outline more__btn" id="moreBtn" aria-controls="files" aria-expanded="false">
-            <span class="more__label">Ver todo el material</span>
-            <svg class="ico more__ico" aria-hidden="true"><use href="#i-chevron"/></svg>
-          </button>
-        </div>
-        <div class="empty" id="empty" hidden>
-          <p id="emptyMsg">No encontramos material con esa búsqueda. Prueba con otra palabra.</p>
-          <button type="button" class="btn btn--outline" id="emptyReset" hidden>Buscar en todo el material</button>
-          <div class="empty__sug" id="emptySug" hidden>
-            <p>O explora por materia:</p>
-            <div class="empty__chips" id="emptyChips"></div>
-          </div>
-        </div>
-
-        <a class="btn btn--outline btn--block drive-all" id="driveAll" href="#" target="_blank" rel="noopener noreferrer" hidden>
-          <svg class="ico" aria-hidden="true"><use href="#i-carpeta"/></svg>
-          Ver toda la biblioteca en Google Drive
-        </a>
-
-        <div class="lib-actions" id="libActions" hidden>
-          <button type="button" class="print-btn" id="qrBtn" aria-haspopup="dialog" hidden>
-            <svg class="ico" aria-hidden="true"><use href="#i-qr"/></svg>
-            Código QR para la clase
-          </button>
-          <button type="button" class="print-btn" id="printBtn" hidden>
-            <svg class="ico" aria-hidden="true"><use href="#i-imprimir"/></svg>
-            Imprimir la lista de materiales
-          </button>
-        </div>
-
-        <div class="note" role="note">
-          <svg class="ico" aria-hidden="true"><use href="#i-escudo"/></svg>
-          <p>Los libros y documentos son una recopilación de material que también se encuentra disponible
-          públicamente en internet. Consulta el <a href="#aviso">aviso de derechos de autor</a>.</p>
-        </div>
-      </div>
-    </section>
 
     <!-- ===================== PROYECTOS ===================== -->
-    <section class="section section--tint" id="proyectos">
+    <section class="section" id="proyectos">
       <div class="container">
         <header class="section__head reveal">
           <div>
@@ -330,18 +239,6 @@
     </section>
 
     <!-- ===================== VIDEOS Y ENLACES ===================== -->
-    <section class="section" id="videos">
-      <div class="container">
-        <header class="section__head reveal">
-          <div>
-            <p class="eyebrow">Videos y enlaces</p>
-            <h2>Fuentes <em>recomendadas.</em></h2>
-            <p class="section__sub">Videos y sitios confiables para profundizar. Se abren en una pestaña nueva.</p>
-          </div>
-        </header>
-        <ul class="links" id="links"></ul>
-      </div>
-    </section>
 
     <!-- ===================== SOBRE MÍ ===================== -->
     <section class="section section--tint" id="sobre-mi">
@@ -391,41 +288,6 @@
     </section>
 
     <!-- ===================== AVISO ===================== -->
-    <section class="section" id="aviso">
-      <div class="container">
-        <header class="section__head reveal">
-          <div>
-            <p class="eyebrow">Aviso</p>
-            <h2>Derechos de autor <em>y uso del contenido.</em></h2>
-          </div>
-        </header>
-        <div class="accordion reveal">
-          <details>
-            <summary>Sobre los libros y documentos</summary>
-            <p>
-              Los libros y documentos de la biblioteca son una recopilación con fines educativos y sin fines de lucro
-              de material que también se encuentra disponible públicamente en internet. Los derechos pertenecen a sus
-              respectivos autores y editoriales. Si eres titular de algún contenido y deseas que se retire, escríbenos
-              desde el formulario de contacto y lo retiraremos a la brevedad.
-            </p>
-          </details>
-          <details>
-            <summary>Sobre opiniones y contenidos</summary>
-            <p>
-              El material tiene un propósito académico. Las opiniones, casos y ejemplos se presentan para su análisis
-              y discusión en clase, y no buscan ofender a ninguna persona, institución o grupo.
-            </p>
-          </details>
-          <details>
-            <summary>Uso permitido</summary>
-            <p>
-              Puedes descargar y usar el material para estudiar o enseñar, citando la fuente.
-              No está permitido venderlo ni publicarlo como propio.
-            </p>
-          </details>
-        </div>
-      </div>
-    </section>
 
     <!-- ===================== CONTACTO ===================== -->
     <section class="section section--dark" id="contacto">
@@ -487,16 +349,6 @@
   </main>
 
   <!-- Código QR para proyectar en clase -->
-  <dialog class="qr-dialog" id="qrDialog" aria-labelledby="qrTitle">
-    <form method="dialog" class="qr-dialog__inner">
-      <p class="qr-dialog__kicker">Código QR</p>
-      <h2 class="qr-dialog__title" id="qrTitle">Escanea para abrir la biblioteca</h2>
-      <div class="qr-dialog__code" id="qrCode" role="img" aria-label="Código QR"></div>
-      <p class="qr-dialog__url" id="qrUrl"></p>
-      <p class="qr-dialog__hint" id="qrHint"></p>
-      <button class="btn btn--dark btn--block" value="cerrar">Cerrar</button>
-    </form>
-  </dialog>
 
   <!-- ===================== PIE ===================== -->
   <footer class="footer">
@@ -508,10 +360,10 @@
         </div>
         <nav aria-label="Pie de página">
           <ul class="footer__nav">
-            <li><a href="#biblioteca">Biblioteca</a></li>
+            <li><a href="biblioteca.html">Biblioteca</a></li>
+            <li><a href="fuentes.html">Fuentes recomendadas</a></li>
             <li><a href="#proyectos">Proyectos</a></li>
-            <li><a href="#videos">Enlaces</a></li>
-            <li><a href="#aviso">Aviso legal</a></li>
+            <li><a href="biblioteca.html#aviso">Aviso legal</a></li>
             <li><a href="#contacto">Contacto</a></li>
           </ul>
         </nav>
@@ -532,6 +384,6 @@
 
   <!-- Primero los datos (lo que se edita cada 4 meses), luego la lógica -->
   <script src="js/datos.js?v=9"></script>
-  <script src="js/main.js?v=21"></script>
+  <script src="js/main.js?v=22"></script>
 </body>
 </html>

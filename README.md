@@ -5,7 +5,9 @@ Primer prototipo del sitio, hecho a partir de la entrevista con el profesor: sim
 ## Archivos
 
 ```
-index.html     → estructura de la página
+index.html     → inicio: portada, proyectos, sobre mí y contacto
+biblioteca.html → biblioteca: buscador, filtros, materias, QR, impresión y aviso legal
+fuentes.html   → fuentes recomendadas: videos, sitios y revistas
 css/styles.css → diseño
 js/datos.js    → ⭐ materias, archivos, proyectos y enlaces (lo único que se edita)
 js/main.js     → buscador, filtros, menú y formulario
@@ -17,6 +19,16 @@ sitemap.xml    → mapa del sitio para buscadores
 scripts/revisar-enlaces.mjs → revisa que los enlaces funcionen antes de publicar
 site.webmanifest → nombre e ícono al agregar el sitio a la pantalla de inicio
 ```
+
+## Páginas
+
+El sitio tiene tres páginas que comparten encabezado, pie, estilo y `js/datos.js`:
+
+- **Inicio** (`index.html`): portada, accesos rápidos a la biblioteca, proyectos, sobre mí y contacto.
+- **Biblioteca** (`biblioteca.html`): todo el material por materia, con buscador, filtros, códigos QR, impresión y el aviso de derechos de autor.
+- **Fuentes recomendadas** (`fuentes.html`): los enlaces de `ENLACES`.
+
+Los enlaces y códigos QR anteriores a la separación (`…/?materia=finanzas`, `…/#biblioteca`) siguen funcionando: el inicio los manda a la biblioteca con el mismo filtro. Si cambias el encabezado o el pie, cámbialo en las tres páginas.
 
 ## Actualizar el material cada 4 meses
 
