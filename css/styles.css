@@ -1279,3 +1279,65 @@ body.menu-open .to-top { opacity: 0; pointer-events: none; }
   .next-step { grid-template-columns: 1fr auto; align-items: center; padding: 24px 28px; }
 }
 @media print { .next-step { display: none !important; } }
+
+
+/* =========================================================
+   FUENTES RECOMENDADAS (fuentes.html)
+   Filtro por categoría y un bloque por categoría.
+   ========================================================= */
+.fuentes__filtro { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+.fuentes__filtro[hidden] { display: none; }
+.fuentes { display: grid; gap: 40px; margin-top: 20px; }
+.fuentes__grupo[hidden] { display: none; }
+/* Tarjetas de una misma fila con la misma altura */
+.links > li { display: grid; }
+/* Mientras el código arma las listas, se reserva su espacio para que
+   lo de abajo (aviso, pie) no salte al cargar */
+.js:not(.listo) .files, .js:not(.listo) .fuentes { min-height: 100vh; }
+.fuentes__head { margin-bottom: 16px; }
+.fuentes__head h2 { font-family: var(--serif); font-size: 1.75rem; line-height: 1.15; margin-bottom: 4px; }
+.fuentes__n { margin-left: 4px; font-family: var(--sans); font-size: .875rem; font-weight: 600; color: var(--subtle); vertical-align: 4px; font-variant-numeric: tabular-nums; }
+.fuentes__head p { margin: 0; max-width: 60ch; color: var(--muted); font-size: .9375rem; }
+.fuentes + .next-step { margin-top: 48px; }
+@media (min-width: 720px) {
+  .fuentes { gap: 56px; }
+  .fuentes__head h2 { font-size: 2rem; }
+}
+
+/* =========================================================
+   TRANSICIÓN ENTRE PÁGINAS
+   En navegadores compatibles, al pasar de una página a otra el
+   encabezado se queda en su lugar y el contenido cambia con un fundido.
+   Los demás cambian de página como siempre.
+   ========================================================= */
+@view-transition { navigation: auto; }
+.header { view-transition-name: encabezado; }
+::view-transition-old(root) { animation: vt-sale .16s var(--ease) both; }
+::view-transition-new(root) { animation: vt-entra .3s var(--ease) both; }
+@keyframes vt-sale { to { opacity: 0; } }
+@keyframes vt-entra { from { opacity: 0; transform: translateY(10px); } }
+@media (prefers-reduced-motion: reduce) {
+  @view-transition { navigation: none; }
+}
+
+/* Entrada de los títulos principales sin retrasar la carga percibida:
+   empiezan casi invisibles (no en 0) para que el navegador los cuente
+   como pintados desde el primer momento. */
+@keyframes entra-titulo { from { opacity: .01; transform: translateY(14px); } }
+@media screen {
+  .js .hero__title, .js .hero__lead { animation-name: entra-titulo; }
+  .js .section--pagina > .container > .section__head { animation: entra-titulo .6s var(--ease) backwards .05s; }
+}
+
+/* =========================================================
+   AVISO SIN CONEXIÓN
+   ========================================================= */
+.sin-red {
+  position: fixed; z-index: 60; left: 16px; bottom: calc(16px + env(safe-area-inset-bottom));
+  max-width: calc(100% - 150px); margin: 0; padding: 10px 16px; border-radius: 999px;
+  border: 1px solid rgba(245, 244, 240, .16);
+  background: var(--navy-950); color: var(--on-dark); font-size: .8125rem; font-weight: 600; line-height: 1.35;
+  box-shadow: 0 10px 22px -10px rgba(11, 20, 36, .45);
+}
+.sin-red[hidden] { display: none; }
+@media print { .sin-red { display: none !important; } }

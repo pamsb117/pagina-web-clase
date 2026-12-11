@@ -78,14 +78,41 @@ const PROYECTOS = [
   { titulo: 'Consultoría y casos reales',      periodo: 'Consultoría',  descripcion: 'Experiencias de consultoría empresarial trabajadas en clase como estudios de caso.', url: 'https://openstax.org/details/books/entrepreneurship', enlaceTexto: 'Ver casos (OpenStax, en inglés)', ejemplo: true }
 ];
 
-/* ---------- VIDEOS Y ENLACES ----------
-   tipo: "Video" | "Sitio" | "Revista"
-   idioma: opcional, p. ej. 'En inglés'
-   ejemplo: true → etiqueta «Ejemplo» (bórralo cuando esté el material real)
+/* ---------- FUENTES RECOMENDADAS ----------
+   Se muestran en fuentes.html, agrupadas por categoría.
+   CATEGORIAS_FUENTES: el orden de la lista es el orden en la página;
+     corto es el nombre del botón de filtro (cabe mejor en el celular).
+   En cada enlace:
+     categoria: id de una categoría de CATEGORIAS_FUENTES
+     tipo: "Video" | "Curso" | "Sitio" | "Revista"
+     idioma: opcional, p. ej. 'En inglés'
+     ejemplo: true → etiqueta «Ejemplo» (bórralo cuando esté el material real)
    Los enlaces vacíos no se muestran.                       */
+const CATEGORIAS_FUENTES = [
+  { id: 'cursos',   corto: 'Cursos',   nombre: 'Videos y cursos',        descripcion: 'Clases y cursos abiertos para repasar o ir más allá de lo visto en el aula.' },
+  { id: 'datos',    corto: 'Datos',    nombre: 'Datos e indicadores',    descripcion: 'Cifras oficiales para trabajos, análisis y proyectos.' },
+  { id: 'revistas', corto: 'Revistas', nombre: 'Revistas y artículos',   descripcion: 'Investigación académica de acceso abierto para consultar y citar.' },
+  { id: 'empresa',  corto: 'Normas',   nombre: 'Normatividad y empresa', descripcion: 'Leyes, impuestos y trámites que toda empresa en México debe conocer.' }
+];
+
 const ENLACES = [
-  { titulo: 'Clases grabadas',                       tipo: 'Video',   fuente: 'Khan Academy', idioma: 'En inglés', url: 'https://www.khanacademy.org/economics-finance-domain/core-finance', ejemplo: true },
-  { titulo: 'Indicadores económicos de México',      tipo: 'Sitio',   fuente: 'INEGI',   url: 'https://www.inegi.org.mx/' },
-  { titulo: 'Revistas académicas de acceso abierto', tipo: 'Revista', fuente: 'Redalyc', url: 'https://www.redalyc.org/' },
-  { titulo: 'Artículos científicos en español',      tipo: 'Revista', fuente: 'SciELO',  url: 'https://scielo.org/es/' }
+  // Videos y cursos
+  { categoria: 'cursos',   titulo: 'Clases grabadas',                      tipo: 'Video',   fuente: 'Khan Academy',       idioma: 'En inglés', url: 'https://www.khanacademy.org/economics-finance-domain/core-finance', ejemplo: true },
+  { categoria: 'cursos',   titulo: 'Cursos abiertos de universidades',     tipo: 'Curso',   fuente: 'MIT OpenCourseWare', idioma: 'En inglés', url: 'https://ocw.mit.edu/' },
+  { categoria: 'cursos',   titulo: 'Educación financiera',                 tipo: 'Sitio',   fuente: 'CONDUSEF',           url: 'https://www.condusef.gob.mx/' },
+  // Datos e indicadores
+  { categoria: 'datos',    titulo: 'Indicadores económicos de México',     tipo: 'Sitio',   fuente: 'INEGI',              url: 'https://www.inegi.org.mx/' },
+  { categoria: 'datos',    titulo: 'Tipo de cambio, tasas e inflación',    tipo: 'Sitio',   fuente: 'Banco de México',    url: 'https://www.banxico.org.mx/' },
+  { categoria: 'datos',    titulo: 'Directorio de empresas en México',     tipo: 'Sitio',   fuente: 'DENUE · INEGI',      url: 'https://www.inegi.org.mx/app/mapa/denue/' },
+  { categoria: 'datos',    titulo: 'Datos económicos por país',            tipo: 'Sitio',   fuente: 'Banco Mundial',      url: 'https://datos.bancomundial.org/' },
+  // Revistas y artículos
+  { categoria: 'revistas', titulo: 'Revistas académicas de acceso abierto', tipo: 'Revista', fuente: 'Redalyc',           url: 'https://www.redalyc.org/' },
+  { categoria: 'revistas', titulo: 'Artículos científicos en español',     tipo: 'Revista', fuente: 'SciELO',             url: 'https://scielo.org/es/' },
+  { categoria: 'revistas', titulo: 'Buscador de artículos y tesis',        tipo: 'Revista', fuente: 'Google Académico',   url: 'https://scholar.google.com/?hl=es' },
+  { categoria: 'revistas', titulo: 'Artículos de revistas hispanas',       tipo: 'Revista', fuente: 'Dialnet',            url: 'https://dialnet.unirioja.es/' },
+  // Normatividad y empresa
+  { categoria: 'empresa',  titulo: 'Impuestos y obligaciones fiscales',    tipo: 'Sitio',   fuente: 'SAT',                url: 'https://www.sat.gob.mx/' },
+  { categoria: 'empresa',  titulo: 'Leyes federales vigentes',             tipo: 'Sitio',   fuente: 'Cámara de Diputados', url: 'https://www.diputados.gob.mx/LeyesBiblio/index.htm' },
+  { categoria: 'empresa',  titulo: 'Normas y decretos publicados',         tipo: 'Sitio',   fuente: 'Diario Oficial de la Federación', url: 'https://www.dof.gob.mx/' },
+  { categoria: 'empresa',  titulo: 'Trámites y apoyos para empresas',      tipo: 'Sitio',   fuente: 'Secretaría de Economía', url: 'https://www.gob.mx/se' }
 ];

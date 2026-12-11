@@ -6,6 +6,8 @@
 (function () {
   'use strict';
 
+  // Ruta de este archivo, para registrar el modo sin conexión (sw.js está en la raíz)
+  const SCRIPT_SRC = document.currentScript ? document.currentScript.src : '';
   const $ = (s, c = document) => c.querySelector(s);
   const $$ = (s, c = document) => Array.from(c.querySelectorAll(s));
   const esc = (t) => String(t).replace(/[&<>"']/g, (ch) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]));
@@ -30,7 +32,7 @@
 
   const TIPOS = { libro: 'Libro', presentacion: 'Presentación', curso: 'Curso', taller: 'Taller' };
   const icon = (name, cls = 'ico') => `<svg class="${cls}" aria-hidden="true"><use href="#i-${name}"/></svg>`;
-  const ICONO_ENLACE = { Video: 'video', Sitio: 'sitio', Revista: 'revista' };
+  const ICONO_ENLACE = { Video: 'video', Curso: 'curso', Sitio: 'sitio', Revista: 'revista' };
   const materiaPorId = Object.fromEntries(MATERIAS.map((m) => [m.id, m]));
   const tieneUrl = (x) => Boolean((x.url || '').trim());
   const plural = (n, uno, varios) => `${n} ${n === 1 ? uno : varios}`;
@@ -208,21 +210,66 @@
       </div>`;
   }
 
-  /* ---------- Videos y enlaces ---------- */
-  const linksList = $('#links');
-  if (linksList) {
-  linksList.innerHTML = ENLACES.filter((l) => l.url).map((l) => `
-    <li>
-      <a href="${esc(l.url)}" target="_blank" rel="noopener noreferrer">
-        <span class="links__icon">${icon(ICONO_ENLACE[l.tipo] || 'sitio')}</span>
-        <span class="links__text"><strong>${esc(l.titulo)}${l.ejemplo ? ' <span class="tag">Ejemplo</span>' : ''}</strong><small>${[l.tipo, l.fuente, l.idioma].filter(Boolean).map(esc).join(' · ')}</small></span>
-        <span class="links__go">${icon('externo')}</span>
-      </a>
-    </li>`).join('');
+  /* ---------- Fuentes recomendadas (fuentes.html) ---------- */
+  const linksBox = $('#links');
+  if (linksBox) {
+    const cats = (typeof CATEGORIAS_FUENTES !== 'undefined' ? CATEGORIAS_FUENTES : [])
+      .map((c) => ({ ...c, enlaces: ENLACES.filter((l) => tieneUrl(l) && l.categoria === c.id) }))
+      .filter((c) => c.enlaces.length);
+    const total = cats.reduce((n, c) => n + c.enlaces.length, 0);
+    const itemEnlace = (l) => `
+      <li>
+        <a href="${esc(l.url)}" target="_blank" rel="noopener noreferrer">
+          <span class="links__icon">${icon(ICONO_ENLACE[l.tipo] || 'sitio')}</span>
+          <span class="links__text"><strong>${esc(l.titulo)}${l.ejemplo ? ' <span class="tag">Ejemplo</span>' : ''}</strong><small>${[l.tipo, l.fuente, l.idioma].filter(Boolean).map(esc).join(' · ')}</small></span>
+          <span class="links__go">${icon('externo')}<span class="sr-only"> (se abre en una pestaña nueva)</span></span>
+        </a>
+      </li>`;
+    linksBox.innerHTML = cats.map((c) => `
+      <section class="fuentes__grupo" data-cat="${esc(c.id)}" aria-labelledby="cat-${esc(c.id)}">
+        <div class="fuentes__head">
+          <h2 id="cat-${esc(c.id)}">${esc(c.nombre)} <span class="fuentes__n">${c.enlaces.length}</span></h2>
+          <p>${esc(c.descripcion)}</p>
+        </div>
+        <ul class="links${c.enlaces.length % 3 === 0 ? ' links--3' : ''}">${c.enlaces.map(itemEnlace).join('')}</ul>
+      </section>`).join('');
 
-  // 3, 6, 9… enlaces se acomodan en 3 columnas; el resto, en 2
-  const nEnlaces = ENLACES.filter((l) => l.url).length;
-  linksList.classList.toggle('links--3', nEnlaces % 3 === 0);
+    const catBox = $('#catChips');
+    const count = $('#fuentesCount');
+    if (catBox && cats.length > 1) {
+      catBox.innerHTML = [{ id: '', corto: 'Todas', nombre: 'Todas las categorías', enlaces: { length: total } }, ...cats].map((c) => `
+        <button class="chip" type="button" data-cat="${esc(c.id)}" aria-pressed="false"${c.corto && c.corto !== c.nombre ? ` title="${esc(c.nombre)}"` : ''}><span class="chip__label">${esc(c.corto || c.nombre)}</span> <span class="chip__n">${c.enlaces.length}</span></button>`).join('');
+      const grupos = $$('.fuentes__grupo', linksBox);
+      const setCat = (id, animar) => {
+        if (!cats.some((c) => c.id === id)) id = '';
+        $$('.chip', catBox).forEach((b) => {
+          const on = b.dataset.cat === id;
+          b.classList.toggle('is-active', on);
+          b.setAttribute('aria-pressed', String(on));
+        });
+        let i = 0;
+        grupos.forEach((g) => {
+          const ver = !id || g.dataset.cat === id;
+          g.hidden = !ver;
+          g.classList.remove('group--new');
+          if (ver && animar) { void g.offsetWidth; g.style.setProperty('--i', i++); g.classList.add('group--new'); }
+        });
+        const cat = cats.find((c) => c.id === id);
+        count.textContent = cat
+          ? `${plural(cat.enlaces.length, 'fuente', 'fuentes')} de ${cat.nombre.toLowerCase()}`
+          : `${plural(total, 'fuente', 'fuentes')} en ${cats.length} categorías`;
+        const url = new URL(location.href);
+        if (id) url.searchParams.set('cat', id); else url.searchParams.delete('cat');
+        history.replaceState(history.state, '', url);
+      };
+      catBox.addEventListener('click', (e) => {
+        const b = e.target.closest('.chip');
+        if (b) setCat(b.dataset.cat, true);
+      });
+      setCat(new URLSearchParams(location.search).get('cat') || '', false);
+    } else if (catBox) {
+      catBox.hidden = true;
+    }
   }
 
   /* Todo lo de la biblioteca solo corre en la página que la tiene */
@@ -817,4 +864,26 @@
     ok.hidden = false;
   });
   }
+
+  /* ---------- Modo sin conexión ----------
+     sw.js guarda una copia de las páginas para que abran sin internet.
+     Si se pierde la señal, un aviso discreto lo indica.                */
+  if ('serviceWorker' in navigator && SCRIPT_SRC && (location.protocol === 'https:' || location.hostname === 'localhost')) {
+    window.addEventListener('load', () => {
+      navigator.serviceWorker.register(new URL('../sw.js', SCRIPT_SRC)).catch(() => {});
+    });
+  }
+  // Listas ya armadas: se libera el espacio reservado (ver .listo en styles.css)
+  document.documentElement.classList.add('listo');
+
+  const avisoRed = document.createElement('p');
+  avisoRed.className = 'sin-red';
+  avisoRed.setAttribute('role', 'status');
+  avisoRed.hidden = true;
+  avisoRed.textContent = 'Sin conexión: estás viendo la copia guardada.';
+  document.body.appendChild(avisoRed);
+  const pintarRed = () => { avisoRed.hidden = navigator.onLine; };
+  window.addEventListener('online', pintarRed);
+  window.addEventListener('offline', pintarRed);
+  pintarRed();
 })();

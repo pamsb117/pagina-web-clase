@@ -67,7 +67,9 @@
   <link rel="preload" href="fonts/inter-variable.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="fonts/instrument-serif.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="fonts/instrument-serif-italic.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="css/styles.css?v=29">
+  <link rel="stylesheet" href="css/styles.css?v=30">
+  <script src="js/datos.js?v=10" defer></script>
+  <script src="js/main.js?v=23" defer></script>
   <script>document.documentElement.classList.add('js');try{var t=localStorage.getItem('tema');if(t==='claro'||t==='oscuro')document.documentElement.setAttribute('data-tema',t)}catch(e){}</script>
 </head>
 <body>
@@ -254,8 +256,8 @@
           <div class="about__side">
           <!-- Retrato (solo en celular y tableta; en escritorio ya está en la portada) -->
           <picture class="about__photo reveal">
-            <source srcset="img/omar-hernandez.webp" type="image/webp">
-            <img src="img/omar-hernandez.jpg" alt="Retrato de Omar Agustín Hernández González" width="900" height="1002" loading="lazy">
+            <source srcset="img/omar-hernandez-600.webp 600w, img/omar-hernandez.webp 900w" sizes="(min-width: 720px) 45vw, 100vw" type="image/webp">
+            <img src="img/omar-hernandez.jpg" srcset="img/omar-hernandez-600.jpg 600w, img/omar-hernandez.jpg 900w" sizes="(min-width: 720px) 45vw, 100vw" alt="Retrato de Omar Agustín Hernández González" width="900" height="1002" loading="lazy">
           </picture>
           <figure class="quote reveal">
             <blockquote>
@@ -383,7 +385,5 @@
   </footer>
 
   <!-- Primero los datos (lo que se edita cada 4 meses), luego la lógica -->
-  <script src="js/datos.js?v=9"></script>
-  <script src="js/main.js?v=22"></script>
 </body>
 </html>
