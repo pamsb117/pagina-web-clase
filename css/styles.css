@@ -1139,7 +1139,8 @@ body.menu-open .to-top { opacity: 0; pointer-events: none; }
 }
 @media (min-width: 1024px) {
   .hero__photo img { box-shadow: var(--neu-out-lg); }
-  .hero__photo figcaption { background: var(--paper) !important; box-shadow: var(--neu-out-sm) !important; }
+  /* Sin brillo: solo una sombra suave hacia abajo */
+  .hero__photo figcaption { background: var(--paper) !important; box-shadow: 0 6px 16px -8px rgba(11, 20, 36, .35) !important; }
   .hero__photo figcaption strong { color: var(--ink); }
   .hero__photo figcaption span { color: var(--muted); }
 }
