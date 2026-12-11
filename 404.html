@@ -2,6 +2,8 @@
 <html lang="es">
 <head>
   <meta charset="UTF-8">
+  <!-- Base de las rutas: /pagina-web-clase/ en GitHub Pages y / en Netlify -->
+  <script>document.write('<base href="' + (location.pathname.indexOf('/pagina-web-clase/') === 0 ? '/pagina-web-clase/' : '/') + '">');</script>
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>Página no encontrada · Omar Agustín Hernández González</title>
   <meta name="robots" content="noindex">
@@ -10,14 +12,14 @@
   <meta name="theme-color" content="#0E1420" media="(prefers-color-scheme: dark)">
   <meta name="color-scheme" content="light dark">
   <!--
-    GitHub Pages muestra esta página cuando alguien abre una dirección que no
-    existe dentro del sitio. Como puede aparecer en cualquier ruta, todos los
-    enlaces y archivos usan la ruta completa /pagina-web-clase/…
+    GitHub Pages y Netlify muestran esta página cuando alguien abre una dirección
+    que no existe dentro del sitio. Como puede aparecer en cualquier ruta, el
+    <base> de arriba fija la raíz del sitio y los enlaces son relativos a ella.
   -->
-  <link rel="icon" type="image/png" sizes="32x32" href="/pagina-web-clase/img/favicon-32.png">
-  <link rel="preload" href="/pagina-web-clase/fonts/inter-variable.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="/pagina-web-clase/fonts/instrument-serif-italic.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/pagina-web-clase/css/styles.css?v=33">
+  <link rel="icon" type="image/png" sizes="32x32" href="img/favicon-32.png">
+  <link rel="preload" href="fonts/inter-variable.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/instrument-serif-italic.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/styles.css?v=33">
   <style>
     .p404 { min-height: calc(100dvh - var(--header-h)); display: flex; align-items: center; }
     .p404 .hero__inner { width: 100%; }
@@ -44,7 +46,7 @@
 
   <header class="header">
     <div class="container header__inner">
-      <a href="/pagina-web-clase/" class="brand">
+      <a href="./" class="brand">
         <span class="brand__mark" aria-hidden="true">OH</span>
         <span class="brand__text">
           <strong>Omar Hernández</strong>
@@ -65,11 +67,11 @@
             Todo el material sigue en la biblioteca.
           </p>
           <div class="hero__actions">
-            <a href="/pagina-web-clase/biblioteca.html" class="btn btn--light">
+            <a href="biblioteca.html" class="btn btn--light">
               Ir a la biblioteca
               <svg class="ico" aria-hidden="true"><use href="#i-flecha"/></svg>
             </a>
-            <a href="/pagina-web-clase/" class="btn btn--ghost-light">Página principal</a>
+            <a href="./" class="btn btn--ghost-light">Página principal</a>
           </div>
 
           <div id="p404Materias" hidden>
@@ -81,14 +83,14 @@
     </section>
   </main>
 
-  <script src="/pagina-web-clase/js/datos.js?v=10"></script>
+  <script src="js/datos.js?v=10"></script>
   <script>
     // Accesos directos a cada materia, con la misma lista que usa la biblioteca
     (function () {
       if (typeof MATERIAS === 'undefined' || !MATERIAS.length) return;
       var esc = function (t) { return String(t).replace(/[&<>"']/g, function (c) { return '&#' + c.charCodeAt(0) + ';'; }); };
       document.getElementById('p404Lista').innerHTML = MATERIAS.map(function (m) {
-        return '<li><a href="/pagina-web-clase/biblioteca.html?materia=' + encodeURIComponent(m.id) + '">' + esc(m.nombre) +
+        return '<li><a href="biblioteca.html?materia=' + encodeURIComponent(m.id) + '">' + esc(m.nombre) +
           '<svg class="ico" aria-hidden="true"><use href="#i-flecha"/></svg></a></li>';
       }).join('');
       document.getElementById('p404Materias').hidden = false;
