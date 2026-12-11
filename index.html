@@ -67,7 +67,7 @@
   <link rel="preload" href="fonts/inter-variable.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="fonts/instrument-serif.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="fonts/instrument-serif-italic.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="css/styles.css?v=31">
+  <link rel="stylesheet" href="css/styles.css?v=32">
   <script src="js/datos.js?v=10" defer></script>
   <script src="js/main.js?v=23" defer></script>
   <script>document.documentElement.classList.add('js');try{var t=localStorage.getItem('tema');if(t==='claro'||t==='oscuro')document.documentElement.setAttribute('data-tema',t)}catch(e){}</script>
@@ -298,19 +298,17 @@
           <p class="eyebrow eyebrow--light">Contacto</p>
           <h2>¿Dudas o <em>sugerencias?</em></h2>
           <p class="section__sub">
-            Tu opinión ayuda a mejorar este sitio: dime si algo no se entiende, si falta material o si un archivo no abre.
+            Dime si algo no se entiende, si falta material o si un archivo no abre.
           </p>
-          <ul class="contact__points">
-            <li><svg class="ico" aria-hidden="true"><use href="#i-correo"/></svg>Se abre tu app de correo con el mensaje listo.</li>
-            <li><svg class="ico" aria-hidden="true"><use href="#i-reloj"/></svg><span id="contactUpdate">El material se actualiza cada cuatro meses.</span></li>
-          </ul>
           <div class="contact__mail">
             <span>¿Prefieres escribir directo?</span>
             <p><a class="mail-direct" href="#"></a> <button type="button" class="copy-btn copy-btn--dark" data-copy>Copiar</button></p>
           </div>
+          <p class="contact__update"><svg class="ico" aria-hidden="true"><use href="#i-reloj"/></svg><span id="contactUpdate">El material se actualiza cada cuatro meses.</span></p>
         </div>
 
         <form class="form reveal" id="contactForm" novalidate>
+          <div class="form__row">
           <div class="field">
             <label for="nombre">Nombre</label>
             <input id="nombre" name="nombre" type="text" autocomplete="name" placeholder="Tu nombre completo" required>
@@ -328,9 +326,10 @@
             </select>
             <small class="error" aria-live="polite"></small>
           </div>
+          </div>
           <div class="field">
             <label for="mensaje">Mensaje</label>
-            <textarea id="mensaje" name="mensaje" rows="5" placeholder="Escribe tu mensaje" required></textarea>
+            <textarea id="mensaje" name="mensaje" rows="3" placeholder="Escribe tu mensaje" required></textarea>
             <small class="error" aria-live="polite"></small>
           </div>
 

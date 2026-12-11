@@ -1342,3 +1342,24 @@ body.menu-open .to-top { opacity: 0; pointer-events: none; }
 }
 .sin-red[hidden] { display: none; }
 @media print { .sin-red { display: none !important; } }
+
+/* =========================================================
+   CONTACTO COMPACTO
+   ========================================================= */
+.contact { gap: 28px; }
+.contact__mail { margin-top: 20px; padding-top: 0; border-top: 0; }
+.contact__update { display: flex; gap: 10px; align-items: flex-start; margin: 20px 0 0; font-size: .875rem; color: var(--on-dark-muted); }
+.contact__update .ico { width: 18px; height: 18px; margin-top: 2px; }
+.form { gap: 14px; }
+.form__row { display: grid; gap: 14px; }
+.field { gap: 6px; }
+.field textarea { min-height: 104px; }
+.error:empty { display: none; }
+.form__hint { margin: -4px 0 0; }
+@media (min-width: 720px) {
+  .form__row { grid-template-columns: 1fr 1fr; }
+  .form { padding: 28px; }
+}
+@media (min-width: 1024px) {
+  .contact { gap: 64px; align-items: center; }
+}
